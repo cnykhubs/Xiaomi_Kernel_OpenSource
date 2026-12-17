@@ -1,4 +1,4 @@
-name: Copy Surya stock dump into this branch
+name: Import Surya stock audit files
 
 on:
   workflow_dispatch:
@@ -55,15 +55,35 @@ jobs:
           test -s "$RUNNER_TEMP/surya-stock/bootRE/ikconfig"
           test -d "$RUNNER_TEMP/surya-stock/vendor/lib/modules"
           test -d "$RUNNER_TEMP/surya-stock/dtbodts"
-          # Fail before staging if GitHub would reject an ordinary Git blob.
-          # No files are silently omitted or transformed into LFS pointers.
-          oversized="$(find "$RUNNER_TEMP/surya-stock" -path "$RUNNER_TEMP/surya-stock/.git" -prune -o -type f -size +100000000c -print -quit)"
-          if [[ -n "$oversized" ]]; then
-            echo "::error::A stock file exceeds GitHub's 100 MB regular Git limit; no files were imported."
-            exit 1
-          fi
+          # Copy only audit-relevant paths; never present this as the full dump.
+          # rsync skips individual files larger than GitHub's regular Git limit.
           mkdir -p "$dest"
-          rsync -a --exclude='/.git' "$RUNNER_TEMP/surya-stock/" "$dest/"
+          cd "$RUNNER_TEMP/surya-stock"
+          paths=(bootRE/ikconfig boot bootdts dtbo dtbodts vendor/lib/modules
+                 vendor/etc/fstab.default vendor/etc/init/hw/init.target.rc)
+          {
+            echo 'Subset for stock compatibility audit; not a complete ROM dump.'
+            echo "Source: https://gitlab.com/Android-Dumps/poco/surya at $source_commit"
+            echo 'Selected paths:'
+            printf '  %s\n' "${paths[@]}"
+            echo 'Missing selected paths:'
+            for path in "${paths[@]}"; do
+              if [[ ! -e "$path" && ! -L "$path" ]]; then
+                printf '  %s\n' "$path"
+              fi
+            done
+            echo 'Files larger than 100000000 bytes (omitted):'
+            for path in "${paths[@]}"; do
+              if [[ -e "$path" && ! -L "$path" ]]; then
+                find "$path" -type f -size +100000000c -print
+              fi
+            done
+          } > "$dest/IMPORT-MANIFEST.txt"
+          for path in "${paths[@]}"; do
+            if [[ -e "$path" || -L "$path" ]]; then
+              rsync -aR --max-size=100000000 --exclude='.git' "$path" "$dest/"
+            fi
+          done
           echo "Stock source commit: $source_commit"
           du -sh "$dest"
 
@@ -80,6 +100,6 @@ jobs:
             exit 1
           fi
           git diff --cached --stat
-          git commit -m 'Import Surya MIUI 14 stock dump snapshot'
+          git commit -m 'Import Surya MIUI 14 stock audit subset'
           # No force push: if this branch changed while cloning, fail safely.
           git push origin HEAD:refs/heads/arena/4e725e92-xiaomi-kernel-opensource

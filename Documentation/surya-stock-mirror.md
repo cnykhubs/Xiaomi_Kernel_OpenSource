@@ -1,27 +1,22 @@
-# Copy the Surya stock dump into this branch
+# Import stock Surya audit files
 
-The workflow `.github/workflows/mirror-surya-stock.yml` imports a **snapshot**
-of GitLab's `Android-Dumps/poco/surya` into the dedicated folder
-`stock-surya-V14.0.1.0.SJGMIXM/` on
-`arena/4e725e92-xiaomi-kernel-opensource`. It does not replace the kernel tree,
-create a branch, or mirror Git history. It verifies the source branch resolves
-to commit `47617823f73a3288ee5d42c611e0e22a339512ab` and checks that ikconfig,
-modules and decompiled DTBOs are present.
+The workflow `.github/workflows/mirror-surya-stock.yml` copies **only an audit
+subset**, not the complete ROM dump or Git history, from GitLab's
+`Android-Dumps/poco/surya` to `stock-surya-V14.0.1.0.SJGMIXM/` on this branch.
+It verifies source commit `47617823f73a3288ee5d42c611e0e22a339512ab` and
+selects `bootRE/ikconfig`, `boot`, `bootdts`, `dtbo`, `dtbodts`,
+`vendor/lib/modules`, and selected fstab/init files. Any files over 100 MB are
+omitted, and missing paths and omitted files are recorded in
+`IMPORT-MANIFEST.txt`. This does not select the DT actually used by a phone.
 
-The workflow runs when its workflow file is pushed on this branch, and supports
-manual dispatch when GitHub makes it available. GitHub requires a
-`workflow_dispatch` workflow to also exist on the default branch for manual
-dispatch; this session does not change the default branch. A failed push event
-run can be retried using **Re-run jobs** in Actions. The workflow requests the
-built-in `GITHUB_TOKEN` with `contents: write`; repository Actions settings and
-branch protection must allow it to push.
+Pushing a change to the workflow on this branch starts it automatically. It
+also supports manual dispatch if present on the default branch, as required by
+GitHub. A failed run can be retried using **Re-run jobs**. The built-in
+`GITHUB_TOKEN` needs `contents: write`; repository Actions settings and branch
+protection must permit the push. No Git LFS or separate GitHub App is required.
 
-It refuses to overwrite an existing destination folder, and pushes without
-force, so a concurrent branch update results in failure rather than data loss.
-The source is external data and is never executed by this workflow. The folder
-may significantly increase repository size. GitHub rejects regular Git files
-over 100 MB; the workflow fails before committing rather than omitting them.
-Repository size, push limits, LFS, disk space, time or network access may also
-prevent a complete copy. Check the Actions result and source commit before
-considering the snapshot present. An unsuccessful job does not prove the stock
-dump has been imported.
+The workflow refuses to overwrite an existing destination folder and never
+force-pushes. If the branch changes during import, its push fails safely.
+GitHub storage, push limits, disk space, network or permissions may still cause
+failure; verify the Actions result and manifest before relying on the copy.
+The stock files are external data and are never executed by the workflow.
