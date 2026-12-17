@@ -15,6 +15,34 @@ This is an initial static audit against the corrected dump, not proof of boot, e
 * The [stock boot image metadata](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/boot/img_info) reports gzip, boot image page size 4096, DTB size 3274651, and `androidboot.usbcontroller=a600000.dwc3`. The command line and DTB size differ from the wrong dump. Boot image page size is a packaging property; preserve this ROM's own metadata when a boot image is eventually assembled.
 * The stock config enables binderfs, fs-verity, incremental FS and F2FS inline encryption. The corresponding Kconfig symbols are absent from the current source. Whether each is exercised by this ROM requires further investigation; absence does not by itself prove a boot failure.
 
+## Further source comparison
+
+* The corrected stock `ikconfig` has `CONFIG_EXT4_FS_POSIX_ACL=y`. The
+  previously generated config had it disabled. This branch now requests it in
+  `sdmsteppe-perf_defconfig`; a fresh configuration generation confirmed it
+  and `CONFIG_FS_POSIX_ACL=y`. This aligns a filesystem feature, not a complete
+  mount or security-label test. F2FS POSIX ACL and tmpfs xattrs were already
+  enabled in the generated config.
+* [Stock `modules.dep`](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/vendor/lib/modules/modules.dep)
+  lists a dependency chain from `audio_machine_talos.ko` through modules
+  including `audio_q6`, `audio_apr`, `audio_q6_notifier`, `audio_q6_pdr`, and
+  `audio_snd_event`. Stock `init.target.rc` requests audio modules in
+  `early-init`. The availability of ALSA core is not proof this device-specific
+  stack works. These filenames have no corresponding `audio_machine_talos` or
+  `audio_wglink` source files in this checkout; that observation does not prove
+  no equivalent exists elsewhere or that stock modules cannot load.
+* The generated config enforces module signatures and modversions. Public stock
+  module filenames and dependencies are known, but their actual signer, vermagic
+  and symbol CRCs, and the candidate kernel's exported symbols and certificate,
+  have not been extracted and compared. This environment has not loaded a stock
+  binary module; do not claim that a specific module is accepted or rejected.
+* The corrected dump contains multiple decompiled base trees and overlays. One
+  [SDMMAGPIE QRD overlay](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/dtbodts/09_dtbdump_qcom,sdmmagpie-qrd.dts)
+  identifies board ID `0xb` and MSM ID `0x16d`, whereas the earlier, different
+  dump included an IDP overlay with board ID `0x22`. This does not identify the
+  overlay chosen on the actual phone; preserve the corrected dump's images and
+  determine selection before replacing any DTB/DTBO.
+
 ## Next validation
 
 1. Determine which fstab the stock init/fs_mgr actually reads and how `ice` and `wrappedkey` are translated into kernel calls, key types and on-disk policies. Trace the target's vold/keymaster and UFS interfaces; do not infer a policy version from the previous ROM.
