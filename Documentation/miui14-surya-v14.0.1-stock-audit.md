@@ -52,6 +52,22 @@ This is an initial static audit against the corrected dump, not proof of boot, e
   overlay chosen on the actual phone; preserve the corrected dump's images and
   determine selection before replacing any DTB/DTBO.
 
+## Reproducible complete configuration comparison
+
+`scripts/compare-kconfig.py` compares the full stock `bootRE/ikconfig` with a
+freshly generated candidate `.config`, reporting both changed values and
+symbols absent from either file. Example after placing the stock file locally:
+
+```
+python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.config
+python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.config --prefix CONFIG_F2FS
+```
+
+This is a comparison tool, not a compatibility test. The full stock ikconfig
+has not yet been downloaded to the build workspace, so a complete diff has
+**not** been performed. Unit tests exercise parser and CLI edge cases with
+synthetic files; they do not test the kernel or ROM.
+
 ## Next validation
 
 1. Determine which fstab the stock init/fs_mgr actually reads and how `ice` and `wrappedkey` are translated into kernel calls, key types and on-disk policies. Trace the target's vold/keymaster and UFS interfaces; do not infer a policy version from the previous ROM.
