@@ -29,3 +29,5 @@ Sediakan file ikconfig stock lengkap, biner modul dan DT/DTBO dari dump target d
 
 - Pemulihan workspace sesi: HEAD diselaraskan secara mixed dengan branch remote tanpa mengubah berkas; lima file di direktori bernama `target` berbeda dari HEAD dan tetap tidak disentuh. Jangan sertakan perubahan tersebut dalam commit audit tanpa pemeriksaan.
 - Tes `python3 -m unittest discover -s scripts/tests -v`: 3 lulus pada sesi audit ini.
+
+- Workflow mirror dump GitLab ke repository GitHub terpisah ditambahkan di `.github/workflows/mirror-surya-stock.yml`; manual, butuh konfigurasi GitHub App dan tujuan khusus. Belum dijalankan; mirror bukan bukti file sudah tersedia atau cocok. Panduan: `Documentation/surya-stock-mirror.md`.
