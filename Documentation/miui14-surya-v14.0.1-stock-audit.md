@@ -569,3 +569,26 @@ the earlier vmlinux-only comparison because module exports are now included.
 All stock modules still fail the candidate `module_layout` check and their
 signatures fail against this build's key. Do not replace modules in the ROM or
 flash this image on the basis of this static build.
+
+### Explicit stock init module requests and WLAN evidence
+
+`scripts/audit-init-module-coverage.py` checks only explicit `insmod` and the
+specific `vendor_modprobe -a -d /vendor/lib/modules` form in the imported
+`init.target.rc`. `audit/surya-init-candidate-module-coverage.tsv` records 31
+requests (30 unique names): 28 audio requests in `early-init` including a
+duplicate, and three `insmod` requests in `on boot` for WLAN, exfat and
+mi_memory. Only exfat has the same basename in the ten built candidate
+modules; none of the other requested names matches `modules.order` or
+`modules.builtin`. This does not resolve aliases, imports, dependency closure
+or differently named built-ins and does not prove functional equivalence.
+Two parser tests cover comments, duplicates and ignored forms.
+
+The stock base record corresponding to extracted index 11 contains
+`qcom,icnss@18800000` with compatible `qcom,icnss` and WLAN properties; the
+`bt_wcn3990` node with `qca,wcn3990` describes Bluetooth, and must not be used
+as evidence of a WLAN driver binding. The candidate has ICNSS built in but
+stock init explicitly inserts `qca_cld3_wlan.ko`; ICNSS alone is not shown
+to replace that WLAN host driver. Candidate MAC80211 is disabled, and the
+existing ath10k transport options do not establish a drop-in replacement.
+See `audit/surya-wlan-init-static.log`. Runtime board selection, firmware
+requirements and Wi-Fi behavior remain unverified.
