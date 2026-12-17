@@ -1,0 +1,2 @@
+Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab
+8ac21fcb554fa8c0ee15d95094fcbf99e5c58dce9d09fcead34685d01a95785a  stock-surya-V14.0.1.0.SJGMIXM/vendor/lib64/libcryptfshwcommon.so
