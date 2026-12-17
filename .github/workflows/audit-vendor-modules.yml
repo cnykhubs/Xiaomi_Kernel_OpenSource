@@ -32,9 +32,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p stock-modules reports
+          printf '::notice::Artifact files: %s\n' "$(find audit -type f | sort | tr '\n' ' ')"
           for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
             gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/cnykhubs/Xiaomi_Kernel_OpenSource/contents/stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/$module?ref=d98822856296828f2f2010396337d56d866a5154" > "stock-modules/$module"
+              "repos/cnykhubs/Xiaomi_Kernel_OpenSource/contents/stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/$module?ref=d98822856296828f2f2010396337d56d866a5154" > "stock-modules/$module" 2> api-error.txt || {
+                echo "::error::GitHub API download failed for $module: $(cat api-error.txt)"
+                exit 1
+              }
           done
           (cd stock-modules && sha256sum -c <<'SUMS'
           7bbd48d0b0d2ce4f4fc306f2c02bb4997eacf6905fb23f7251479363b2fe9633  mi_memory.ko
@@ -45,8 +49,10 @@ jobs:
           )
           symvers=audit/out/Module.symvers
           release=audit/out/include/config/kernel.release
-          test -s "$symvers"
-          test -s "$release"
+          if [ ! -s "$symvers" ] || [ ! -s "$release" ]; then
+            echo "::error::Build artifact does not contain expected $symvers and $release"
+            exit 1
+          fi
           : > reports/summary.txt
           for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
             set +e
