@@ -186,11 +186,11 @@ vold/keymaster implementations, encryption policy and real device behavior
 remain unverified. Do not format data or fake support for an unknown mount
 option.
 
-Stock `STATIC_USERMODEHELPER=y` with an empty path differs from candidate
-`n`. The candidate `kernel/umh.c` shows that an empty static path causes
-`call_usermodehelper_exec` to return without launching a helper. Changing this
-is security- and behavior-sensitive; assess the ROM's helper dependencies and
-test instead of automatically flipping the option based only on a config diff.
+Stock `STATIC_USERMODEHELPER=y` with an empty path differed from the original
+candidate `n`. It is now aligned in the defconfig after a bounded build and
+CRC comparison; see the follow-up below. In the candidate `kernel/umh.c` the
+empty path makes `call_usermodehelper_exec` return without launching a helper.
+This is behavior-sensitive and still requires runtime validation.
 
 ## Binary DT and boot cross-check
 
@@ -390,8 +390,8 @@ to the lost earlier build output.
 Additional differences meriting investigation include stock `CONFIG_PSI=y`,
 `CONFIG_BPF_JIT=y`, `CONFIG_TASK_DELAY_ACCT=y`, `CONFIG_UTS_NS=y`,
 `CONFIG_NETFILTER_XT_TARGET_DSCP=y` and `CONFIG_USB_CONFIGFS_F_UAC2/UVC=y`
-versus candidate `n`; stock `STATIC_USERMODEHELPER=y` with an empty path
-versus candidate `n`; and stock `DEBUG_FS=n` versus candidate `y`. These are
+versus candidate `n`; and stock `DEBUG_FS=n` versus candidate `y`. The static
+usermode helper difference from that historical snapshot is now aligned. These are
 not blanket instructions to toggle features: interfaces, dependencies,
 security and device behavior require individual review. Stock also names
 `TOUCHSCREEN_NT36xxx_HOSTDL_SPI_J20C`, while the candidate has the older
@@ -603,3 +603,33 @@ static spot-check of literals, not a mount test, proof of equivalent option
 parsing or data safety, or authorization to replace the ROM's module. The
 candidate module must be signed with its matching build's key before use; the
 signed copy used in this analysis was temporary and is not a deployment artifact.
+
+### Stock static usermode-helper alignment
+
+The dump's ikconfig specifies `CONFIG_STATIC_USERMODEHELPER=y` and an empty
+`CONFIG_STATIC_USERMODEHELPER_PATH`. The candidate implementation assigns
+that path in `kernel/umh.c` and returns without launching a program when it is
+empty. This includes the kernel's `request_module` path (`kernel/kmod.c`); it
+does **not** prevent Android init from explicitly starting its own modprobe
+command. Both stock and candidate configs have firmware-loader user-helper
+options enabled; these settings alone do not determine runtime behavior.
+
+An isolated configuration build followed by a defconfig build both succeeded
+for `Image.gz-dtb modules` with warnings. The generated config from the edited
+defconfig equals the experimental config; the 11,588 common vmlinux/module
+exports have identical CRCs to the immediately preceding baseline build (no
+added or removed entries), with `module_layout=0x984aa0ed`. Stock module
+imports still have 1,167 matches, 1,469 mismatches and 53 absent in the
+combined candidate symvers. The current stock comparison contains 241 textual
+config differences. Exact outputs: `audit/surya-umh-experiment*`,
+`audit/surya-umh-defconfig*`, `audit/surya-current-candidate.config`,
+`audit/surya-current-stock-config-diff.tsv` and
+`audit/surya-stock-vs-umh-defconfig-crcs.tsv`. Earlier 243-difference artifacts
+are historical, not overwritten.
+
+This matches the stock config and candidate source's helper semantics; it
+does not prove the stock kernel's implementation is identical, validate
+firmware or automatic module-loading paths, or imply boot safety. The stock
+audio and WLAN module, signing, DT and encryption blockers remain. The same
+five pre-existing modifications in disabled NVMe/target drivers were present
+during the build; runtime remains untested.
