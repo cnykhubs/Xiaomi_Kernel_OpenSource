@@ -54,6 +54,11 @@ This is an initial static audit against the corrected dump, not proof of boot, e
 
 ## Additional ROM interface checks
 
+* Stock `ikconfig` disables forced module unloading but retains ordinary module
+  unloading, MODVERSIONS and signature enforcement. The defconfig now matches
+  those settings; a fresh configuration generation confirmed each. This does
+  not establish that any stock binary module can load.
+
 * The corrected stock `init.target.rc` explicitly `insmod`s
   `qca_cld3_wlan.ko`, `exfat.ko`, and `mi_memory.ko` at boot. A matching
   `modules.load` entry alone does not mean these modules can load on this
