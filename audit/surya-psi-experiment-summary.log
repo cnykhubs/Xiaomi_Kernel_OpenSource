@@ -1,0 +1,14 @@
+Experimental isolated config: PSI=y TASK_DELAY_ACCT=y ANDROID_LOW_MEMORY_KILLER=n, no source/defconfig edits
+Stock references: audit/surya-lmkd-static.log
+Proton Clang: 9fb011b183fe7e69b04b873ef6533b4b077e3c5e
+029816a8e7d9e6cd4a4a4f2e11c8912bdfba5c80
+5 pre-existing target/NVMe source modifications present; CONFIG_NVME_TARGET and CONFIG_TARGET_CORE disabled; reproducibility limitation
+BUILD_EXIT=0 (see surya-psi-experiment-build.log)
+f4b6f9896228af5ea5f39df3c9ebd86a581aa1de1e9620b3941193fce1499780  /tmp/surya-psi-build/arch/arm64/boot/Image.gz-dtb
+725208082d5fdcc7f74db23104ba079363d707a7c512edabd7fcc8ec75b6c7ff  audit/surya-psi-experiment-Module.symvers
+8f2957e8e1f3337b665666b2353f188464290c819e69f147445852ef4f5aed8d  audit/surya-psi-experiment.config
+module_layout experiment: 0x54464ef1, baseline: 0x984aa0ed, stock: 0x6968ee15
+Stock versus experiment: 1152 match, 1468 mismatch, 69 not in vmlinux symvers
+Compared with baseline: 1414 of 2689 consumer entries have changed candidate CRC; comparison classification unchanged for all entries
+Signer generated separately; not stock signer; no inference from cert alone
+No boot, device, module load or PSI runtime tests; experiment is not flashable deliverable

@@ -477,3 +477,30 @@ module subset, not proof of successful loading or matching the candidate
 kernel: the candidate rejects the common `module_layout` CRC and does not
 trust their stock signer. Stock vmlinux exports and runtime ordering were not
 verified by this comparison.
+
+### Low-memory manager and isolated PSI experiment
+
+The exact dump's lmkd executable, lmkd init service and two build.prop files
+were imported; see `LMKD-IMPORT-MANIFEST.txt` and `audit/surya-lmkd-static.log`.
+The binary contains references to PSI monitors, vmpressure and the in-kernel
+lowmemorykiller interface. The system property file sets
+`ro.lmk.psi_complete_stall_ms=35`; the vendor property file sets
+`ro.lmk.use_minfree_levels=true`. Only these two property files were inspected;
+property precedence, runtime values and selected branches are not proven.
+Stock config has `PSI=y`, `TASK_DELAY_ACCT=y` and
+`ANDROID_LOW_MEMORY_KILLER=n`; the baseline has the opposite values. The
+candidate tree implements PSI including pollable triggers.
+
+An isolated clean-output Proton Clang build changed only those three settings
+and completed successfully (exit 0). Config, log, Module.symvers, public
+build certificate and stock CRC comparison are in `audit/surya-psi-experiment*`
+and `audit/surya-stock-vs-psi-experiment-crcs.tsv`. The experimental
+`module_layout` CRC `0x54464ef1` differs from both stock `0x6968ee15` and
+baseline `0x984aa0ed`. Across 2,689 stock import entries, 1,414 candidate
+CRC values changed relative to the baseline, but the aggregate match/
+mismatch/absent classes remain 1,152/1,468/69. The two builds use separate
+certificates and source worktree had five pre-existing modifications in
+disabled NVMe/target drivers; this limits reproducibility claims. The build
+does **not** establish running lmkd/PSI behavior or module compatibility.
+No defconfig change was made based only on this experiment; more runtime and
+ABI evidence is needed before adopting it. Never flash this output.
