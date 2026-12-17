@@ -434,3 +434,16 @@ set `CONFIG_QSEECOM=y`. Neither a device path nor a symbol establishes which
 branch is used for this UFS-backed device, the actual ioctl ABI, or whether
 file-encryption wrapped keys follow this HAL path. No data access or device
 modification was attempted.
+
+### Stock kernel gzip payload
+
+`scripts/audit-arm64-gzip-image.py` verifies a single gzip stream with no
+trailing bytes, checks the decompressed ARM64 Image header, and scans all
+payload bytes for FDT magic. Stock `boot/kernel` decompresses to 35,305,488
+bytes and has **zero** occurrences of uncompressed FDT magic, so it contains
+no uncompressed FDT inside that payload. The gzip stream itself has no bytes
+appended after it. Complete hashes and header fields are recorded in
+`audit/surya-stock-gzip-payload.log`; three synthetic tests cover the parser.
+This does not rule out other encodings or prove the bootloader's selection of
+the separately dumped `boot/dtb.img` and overlays, nor does it make a
+candidate image safe to flash.

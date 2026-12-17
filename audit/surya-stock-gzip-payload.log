@@ -1,0 +1,10 @@
+input: stock-surya-V14.0.1.0.SJGMIXM/boot/kernel
+gzip bytes: 14617138
+gzip sha256: 6843f0f98d3f7e3ba80e6458ad63b474868179dccb8e1b98b7b797750565ab13
+payload bytes: 35305488
+payload sha256: 531a2a76bbd6f70fd4db45ef7d78f2a892ff57f2cb5813117fe77cd8ee31df88
+ARM64 Image: text_offset=0x80000 image_size=0x284a000 flags=0xa
+FDT magic hits: 0
+FDT magic offsets: none
+Note: magic hits alone do not validate FDT; no hits excludes an uncompressed FDT in this payload.
+This does not establish bootloader DT selection, overlay application, or flash safety.
