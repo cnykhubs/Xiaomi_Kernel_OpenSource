@@ -22,7 +22,7 @@ Stock inputs:
 | `/system`, `/system_ext`, `/product`, `/vendor`: ext4, logical partitions and AVB | Defconfig enables ext4, device mapper and dm-verity/FEC. | Components exist; this does not verify first-stage partition creation, verity keys, device tree, or the built configuration. |
 | `/metadata`, `/cache`, `/vendor/dsp`, `/mnt/vendor/persist`: ext4; firmware and removable storage: vfat | Defconfig enables ext4 and vfat. | Filesystem drivers are configured; mount options, block nodes and security labels remain to be tested. |
 | Zram: `zramsize=50%,zram_backingdev_size=512M` | `CONFIG_ZRAM=y`; `CONFIG_ZRAM_WRITEBACK` is absent from the defconfig and its Kconfig default is `n`. | Both stock `ikconfig` and the newly generated `.config` have `CONFIG_ZRAM_WRITEBACK` disabled, despite the fstab entry. Do not enable it merely based on fstab; stock init/vold behavior remains to be checked. |
-| UFS sysfs path includes `1d84000.ufshc`; USB controller command line is `a600000.dwc3` | Qualcomm UFS, UFS ICE and DWC3 MSM are enabled; `atoll.dtsi` and `atoll-usb.dtsi` contain corresponding controller addresses. | Address and configuration evidence only; the actual selected DTB/DTBO and driver operation are not validated. |
+| UFS sysfs path includes `1d84000.ufshc`; USB controller command line is `a600000.dwc3` | Qualcomm UFS, UFS ICE and DWC3 MSM are enabled; the source also contains SDMMAGPIE controller nodes. | Address and configuration evidence only; the actual selected DTB/DTBO and driver operation are not validated. |
 | Boot image reports gzip, page size 4096 and offsets in `boot/img_info` | These are boot image packaging properties, not proof of the kernel's memory page size or DTB selection. | Preserve the stock packaging parameters when constructing an image; no image has been built or inspected. |
 
 ## Required work before claiming MIUI 14 compatibility
@@ -73,6 +73,51 @@ identical implementations or ABIs. The stock kernel is 4.14.180, not the
   the fstab's `zram_backingdev_size` alone does not justify changing it.
   Both have `CONFIG_QTI_PDC_SDMMAGPIE=y`, and both have `CONFIG_EXFAT_FS=m`.
   Module binary/version compatibility remains unverified.
+
+## Additional stock init, crypto and hardware tracing
+
+* [Stock `vendor/etc/fstab.qcom`](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/vendor/etc/fstab.qcom)
+  has the same relevant `/data` and swap entries as the boot ramdisk fstab.
+  [Stock `init.target.rc`](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/vendor/etc/init/hw/init.target.rc)
+  calls `mount_all --early`, waits for keymaster before `mount_all --late`,
+  and calls `swapon_all /vendor/etc/fstab.qcom` on boot completion. This
+  establishes the intended sequence, not whether any particular operation
+  succeeds on this kernel.
+* The same init file writes `lz4` to `/sys/block/zram0/comp_algorithm`, while
+  its own stock `ikconfig` has `CONFIG_CRYPTO_LZ4` disabled. The generated
+  config here also disables it. In this tree `zcomp_available_algorithm()`
+  checks registered compressors and the store returns `-EINVAL` when unavailable.
+  Do not infer successful LZ4 selection or change stock behavior solely from
+  the init line; an unobserved stock module or runtime behavior may matter.
+* The legacy source has a materially different crypto data path:
+  `fs/crypto/fscrypt_ice.c` selects hardware processing for regular files using
+  `FS_ENCRYPTION_MODE_PRIVATE`; `keyinfo.c` requires an inline-capable queue
+  for that mode and derives a key; `fs/f2fs/data.c` manages legacy BIO crypto
+  metadata, and `drivers/md/dm-default-key.c` sets its default key only when
+  BIO key/skip fields allow. These are observations about this tree, **not**
+  evidence that the stock v2 optimized IV, key derivation, metadata encryption,
+  or DUN layout are supported. All must match before touching existing data.
+* Both the stock and generated configs enable `CONFIG_MODVERSIONS` and enforce
+  module signatures (`CONFIG_MODULE_SIG_FORCE=y`, SHA-512). They also enable
+  `EXFAT_FS=m`. Matching those flags does not make stock `.ko` files loadable:
+  signing certificate trust, version magic and symbol CRCs still need actual
+  comparison. Do not disable signature enforcement as a substitute for that
+  verification. Module locations and the stock signing certificate have not
+  been established by this audit.
+* [Stock USB init](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/vendor/etc/init/hw/init.qcom.usb.rc)
+  creates configfs functions for mass storage, MTP, PTP, accessory, audio,
+  MIDI, FunctionFS and Qualcomm GSI, and names `a600000.dwc3`. The generated
+  config enables the corresponding gadget function families; it does not
+  establish that their ABI or runtime operation matches stock.
+* The stock [decompiled DT overlay](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/dtbodts/01_dtbdump_qcom,sdmmagpie-idp.dts)
+  identifies `qcom,sdmmagpie-idp`, board ID `<0x22 0x0>` and MSM ID
+  `<0x16d 0x0>`. The source `sdmmagpie-idp-overlay.dts` declares the same
+  identifiers (`34`, `365`). This corrects the earlier use of Atoll source
+  nodes as a proxy for board matching. Identifier agreement does not verify
+  the full compiled DTB/DTBO, peripherals, fixups or overlay selection.
+* Stock and generated configs both specify 4 KiB ARM64 pages, eight CPUs and
+  `HZ=100`. These are config matches, not a kernel ABI or module compatibility
+  guarantee.
 
 Stock kernel binary and runtime logs have not been analyzed here. The fstab and
 image metadata are necessary evidence but cannot prove the ROM boots, or that
