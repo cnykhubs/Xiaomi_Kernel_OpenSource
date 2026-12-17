@@ -9,7 +9,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - [done] Build inkremental Proton Clang `Image.gz-dtb` berhasil (exit 0), log `audit/surya-build-5.log`; beberapa warning DTC tetap ada. Ini bukan bukti kompatibilitas atau keamanan flash.
 - [done] Diff config tekstual lengkap: 243 perbedaan (27 nilai berbeda, 175 absent di kandidat, 41 absent di stock), bukti `audit/surya-stock-config-diff.tsv`, config kandidat dan log. Tindak lanjut perilaku/ABI tetap perlu review, bukan dianggap cocok.
 - [blocked] DTB/DTBO: inventory stock (16 FDT) dan kandidat QRD/IDP dicatat, build DTBs sukses dengan warnings; percobaan fdtoverlay gagal `FDT_ERR_BADOVERLAY`, penyebab dan DT terpilih belum diketahui. Semantic diff dan uji kamera terhalang format/DT runtime; lihat `audit/surya-stock-dt-comparison.log`.
-- [doing] Sertifikat, vermagic, CRC dan dependency modul: biner stock kini tersedia lokal; kompatibilitas signer dan CRC kandidat belum terbukti.
+- [doing] Sertifikat, vermagic, CRC dan dependency modul: audit biner stock; bangun ulang kandidat untuk `Module.symvers` dan sertifikat agar perbandingan CRC/signer dapat dilakukan. Lima file `target` berstatus modified tetap tidak disentuh dan harus dicatat sebagai batas reproducibility.
 - [blocked] Enkripsi `ice,wrappedkey`: perilaku vold/keymaster dan policy data perangkat belum terbukti; implementasi spekulatif berisiko kehilangan data. Analisis awal di dokumentasi audit.
 - [blocked] ABI tagged address, binderfs, fs-verity, incremental FS dan vibrator: perbedaan diketahui, tetapi implementasi/persyaratan userspace lengkap serta pengujian perangkat belum tersedia; lihat audit.
 - [blocked] Uji boot, unlock, driver, OTA dan suspend: perangkat yang dapat dipulihkan dan backup belum tersedia.
@@ -25,7 +25,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Analisis vermagic, signature dan CRC modul stock yang telah diimpor; bandingkan dengan build kandidat jika tersedia. DT semantic diff memerlukan pemahaman format overlay dan bukti pemilihan perangkat. Tinjau perbedaan config berdampak secara terpisah. Jangan flash atau format data tanpa backup dan persetujuan.
+Bangun ulang kandidat dengan Proton Clang untuk `Module.symvers` dan sertifikat sambil menganalisis vermagic, signature dan CRC modul stock. DT semantic diff memerlukan pemahaman format overlay dan bukti pemilihan perangkat. Tinjau perbedaan config berdampak secara terpisah. Jangan flash atau format data tanpa backup dan persetujuan.
 
 - Pemulihan workspace sesi: HEAD diselaraskan secara mixed dengan branch remote tanpa mengubah berkas; lima file di direktori bernama `target` berbeda dari HEAD dan tetap tidak disentuh. Jangan sertakan perubahan tersebut dalam commit audit tanpa pemeriksaan.
 - Tes `python3 -m unittest discover -s scripts/tests -v`: 3 lulus pada sesi audit ini.
