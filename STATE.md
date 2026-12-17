@@ -7,8 +7,8 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - [done] Pastikan identitas dump, fstab, konfigurasi sebagian, daftar modul dan metadata boot; bukti ada di `Documentation/miui14-surya-v14.0.1-stock-audit.md`.
 - [done] Samakan opsi DM snapshot/BOW, ext4 ACL, zram writeback dan module force-unload yang didukung source dengan konfigurasi stock; generasi konfigurasi berhasil.
 - [done] Build inkremental Proton Clang `Image.gz-dtb` berhasil (exit 0), log `audit/surya-build-5.log`; beberapa warning DTC tetap ada. Ini bukan bukti kompatibilitas atau keamanan flash.
-- [doing] Diff config lengkap: ikconfig stock sudah tersedia di `stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig`; output candidate build lama hilang dari `/tmp`, perlu regenerasi konfigurasi Proton Clang sebelum pembandingan.
-- [todo] Pencocokan DTB/DTBO: file stock kini tersedia lokal; identitas pilihan bootloader perangkat belum diketahui, warning DTC dan perubahan QRD perlu dicocokkan serta diuji.
+- [done] Diff config tekstual lengkap: 243 perbedaan (27 nilai berbeda, 175 absent di kandidat, 41 absent di stock), bukti `audit/surya-stock-config-diff.tsv`, config kandidat dan log. Tindak lanjut perilaku/ABI tetap perlu review, bukan dianggap cocok.
+- [doing] Pencocokan DTB/DTBO: file stock kini tersedia lokal; identitas pilihan bootloader perangkat belum diketahui, warning DTC dan perubahan QRD perlu dicocokkan serta diuji.
 - [todo] Sertifikat, vermagic, CRC dan dependency modul: biner stock kini tersedia lokal; kompatibilitas signer dan CRC kandidat belum terbukti.
 - [blocked] Enkripsi `ice,wrappedkey`: perilaku vold/keymaster dan policy data perangkat belum terbukti; implementasi spekulatif berisiko kehilangan data. Analisis awal di dokumentasi audit.
 - [blocked] ABI tagged address, binderfs, fs-verity, incremental FS dan vibrator: perbedaan diketahui, tetapi implementasi/persyaratan userspace lengkap serta pengujian perangkat belum tersedia; lihat audit.
@@ -25,9 +25,11 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Regenerasi config kandidat Proton Clang, jalankan comparator terhadap ikconfig yang sudah diimpor, lalu analisis biner modul dan DT sesuai checklist; bukti pemilihan DT perangkat masih dibutuhkan. Jangan flash atau format data tanpa backup dan persetujuan.
+Bandingkan struktur biner stock `boot/dtb.img`, overlay DTBO dan sumber kandidat; bukti pemilihan DT perangkat masih dibutuhkan. Lalu analisis biner dan sertifikat modul. Tinjau perbedaan config berdampak secara terpisah. Jangan flash atau format data tanpa backup dan persetujuan.
 
 - Pemulihan workspace sesi: HEAD diselaraskan secara mixed dengan branch remote tanpa mengubah berkas; lima file di direktori bernama `target` berbeda dari HEAD dan tetap tidak disentuh. Jangan sertakan perubahan tersebut dalam commit audit tanpa pemeriksaan.
 - Tes `python3 -m unittest discover -s scripts/tests -v`: 3 lulus pada sesi audit ini.
 
 - Workflow impor snapshot dump GitLab ke folder `stock-surya-V14.0.1.0.SJGMIXM/` pada branch ini menggantikan rencana repository terpisah. Job 49997269878 berhasil clone dump, tetapi membatalkan impor sebelum commit karena ada file melebihi batas 100 MB regular GitHub. Pengguna memilih subset audit yang muat dalam Git biasa, bukan Git LFS dan bukan mirror lengkap. Workflow dipersempit ke ikconfig, modul, DT, boot/fstab/init; berkas di atas 100 MB dicatat sebagai omitted dalam manifest. Job 49997965575 sukses dan menghasilkan commit `47370f03d` pada branch ini; subset sebesar 55 MB ada di workspace. Workflow menolak menimpa folder, memverifikasi commit sumber, dan tidak force-push. Panduan: `Documentation/surya-stock-mirror.md`.
+
+- Config kandidat diregenerasi dengan Proton Clang 13 commit `9fb011b183fe7e69b04b873ef6533b4b077e3c5e`; config dan diff disimpan di `audit/`. Kandidat baru belum dibuktikan identik dengan config output build sebelumnya.

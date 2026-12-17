@@ -159,10 +159,36 @@ python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.conf
 python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.config --prefix CONFIG_F2FS
 ```
 
-This is a comparison tool, not a compatibility test. The full stock ikconfig
-has not yet been downloaded to the build workspace, so a complete diff has
-**not** been performed. Unit tests exercise parser and CLI edge cases with
+This is a comparison tool, not a compatibility test. The stock ikconfig has since been imported; see the complete comparison below. Unit tests exercise parser and CLI edge cases with
 synthetic files; they do not test the kernel or ROM.
+
+## Full generated configuration comparison
+
+The stock `bootRE/ikconfig` imported from dump commit
+`47617823f73a3288ee5d42c611e0e22a339512ab` was compared against a newly
+generated candidate using Proton Clang 13 (`kdrag0n/proton-clang` commit
+`9fb011b183fe7e69b04b873ef6533b4b077e3c5e`) and
+`vendor/sdmsteppe-perf_defconfig`. The configuration command succeeded in
+`audit/surya-config-comparison.log`; the candidate is
+`audit/surya-candidate.config` and all differences are in
+`audit/surya-stock-config-diff.tsv`.
+
+There are 243 symbol differences: 27 have values present in both files, 175
+are absent from the candidate and 41 are absent from stock. Absence is not
+the same as `n` and can reflect Kconfig version, dependency visibility or a
+renamed feature. This is a complete textual comparison, not proof of complete
+behavioral compatibility. The newly generated config is not claimed identical
+to the lost earlier build output.
+
+Additional differences meriting investigation include stock `CONFIG_PSI=y`,
+`CONFIG_BPF_JIT=y`, `CONFIG_TASK_DELAY_ACCT=y`, `CONFIG_UTS_NS=y`,
+`CONFIG_NETFILTER_XT_TARGET_DSCP=y` and `CONFIG_USB_CONFIGFS_F_UAC2/UVC=y`
+versus candidate `n`; stock `STATIC_USERMODEHELPER=y` with an empty path
+versus candidate `n`; and stock `DEBUG_FS=n` versus candidate `y`. These are
+not blanket instructions to toggle features: interfaces, dependencies,
+security and device behavior require individual review. Stock also names
+`TOUCHSCREEN_NT36xxx_HOSTDL_SPI_J20C`, while the candidate has the older
+`TOUCHSCREEN_NT36xxx_HOSTDL_SPI`; names alone do not show equivalence.
 
 ## Next validation
 
