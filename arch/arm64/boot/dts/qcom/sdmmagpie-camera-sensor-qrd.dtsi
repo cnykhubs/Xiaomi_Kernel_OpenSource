@@ -71,9 +71,9 @@
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk0_active
-				&cam_sensor_rear_active>;
+				&pm8009_cam_sensor_rear_active>;
 		pinctrl-1 = <&cam_sensor_mclk0_suspend
-				&cam_sensor_rear_suspend>;
+				&pm8009_cam_sensor_rear_suspend>;
 		gpios = <&tlmm 13 0>,
 			<&pm8009_gpios 1 0>;
 		gpio-reset = <1>;
@@ -144,9 +144,9 @@
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk2_active
-				 &cam_sensor_front_active>;
+				 &pm8009_cam_sensor_front_active>;
 		pinctrl-1 = <&cam_sensor_mclk2_suspend
-				 &cam_sensor_front_suspend>;
+				 &pm8009_cam_sensor_front_suspend>;
 		gpios = <&tlmm 15 0>,
 			<&pm8009_gpios 4 0>;
 		gpio-reset = <1>;
@@ -188,9 +188,9 @@
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk0_active
-				&cam_sensor_rear_active>;
+				&pm8009_cam_sensor_rear_active>;
 		pinctrl-1 = <&cam_sensor_mclk0_suspend
-				&cam_sensor_rear_suspend>;
+				&pm8009_cam_sensor_rear_suspend>;
 		gpios = <&tlmm 13 0>,
 			<&pm8009_gpios 1 0>;
 		gpio-reset = <1>;
@@ -271,9 +271,9 @@
 		gpio-no-mux = <0>;
 		pinctrl-names = "cam_default", "cam_suspend";
 		pinctrl-0 = <&cam_sensor_mclk2_active
-				 &cam_sensor_front_active>;
+				 &pm8009_cam_sensor_front_active>;
 		pinctrl-1 = <&cam_sensor_mclk2_suspend
-				 &cam_sensor_front_suspend>;
+				 &pm8009_cam_sensor_front_suspend>;
 		gpios = <&tlmm 15 0>,
 			<&pm8009_gpios 4 0>;
 		gpio-reset = <1>;
@@ -294,13 +294,13 @@
 
 
 &pm8009_gpios {
-	cam_sensor_rear_active: cam_sensor_rear_active {
+	pm8009_cam_sensor_rear_active: cam_sensor_rear_active {
 		pins = "gpio1";
 		function = "normal";
 		power-source = <1>;
 		bias-disable;
 	};
-	cam_sensor_rear_suspend: cam_sensor_rear_suspend {
+	pm8009_cam_sensor_rear_suspend: cam_sensor_rear_suspend {
 		pins = "gpio1";
 		function = "normal";
 		power-source = <1>;
@@ -320,13 +320,13 @@
 		bias-pull-down;
 	};
 
-	cam_sensor_front_active: cam_sensor_front_active {
+	pm8009_cam_sensor_front_active: cam_sensor_front_active {
 		pins = "gpio4";
 		function = "normal";
 		power-source = <1>;
 		bias-disable;
 	};
-	cam_sensor_front_suspend: cam_sensor_front_suspend {
+	pm8009_cam_sensor_front_suspend: cam_sensor_front_suspend {
 		pins = "gpio4";
 		function = "normal";
 		power-source = <1>;

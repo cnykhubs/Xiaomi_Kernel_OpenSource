@@ -6,7 +6,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 - [done] Pastikan identitas dump, fstab, konfigurasi sebagian, daftar modul dan metadata boot; bukti ada di `Documentation/miui14-surya-v14.0.1-stock-audit.md`.
 - [done] Samakan opsi DM snapshot/BOW, ext4 ACL, zram writeback dan module force-unload yang didukung source dengan konfigurasi stock; generasi konfigurasi berhasil.
-- [doing] Build kernel dengan Proton Clang, simpan log dan catat hasil sebenarnya; atasi error yang dapat diselesaikan.
+- [doing] Build kernel dengan Proton Clang: build kedua menemukan error DTC duplicate label pada QRD, proses masih menyelesaikan job lain; adaptasi label kamera PM8009 untuk diuji ulang.
 - [todo] Bandingkan seluruh konfigurasi stock dan kandidat secara otomatis, bukan sampel.
 - [todo] Audit dan cocokkan DTB/DTBO yang dipilih perangkat terhadap dump.
 - [todo] Verifikasi sertifikat, vermagic, CRC simbol dan dependency modul stock terhadap kernel kandidat.
@@ -24,4 +24,4 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Tunggu build yang sudah berjalan PID 84237, jangan memulai duplikat; cek log dan hasil image, lalu catat exit/error.
+Tunggu build PID 84237 selesai, lalu validasi QRD DTB dan ulangi build. Label PM8009 pada sdmmagpie-camera-sensor-qrd.dtsi diganti untuk menghindari tabrakan dengan TLMM; referensi QRD tetap ke pin PM8009 sesuai `gpios`. Perlu verifikasi DT stock dan uji perangkat.
