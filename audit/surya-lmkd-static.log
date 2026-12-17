@@ -1,0 +1,85 @@
+Stock source commit 47617823f73a3288ee5d42c611e0e22a339512ab
+Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab
+f187aa2cf0b362685021d6a9e2e363e480246ad7c41a4812c78ffe02197866d0  stock-surya-V14.0.1.0.SJGMIXM/system/system/bin/lmkd
+699d10da07992daa374679bdf688c03ca1904b52dc173662abcb8b9da669aebc  stock-surya-V14.0.1.0.SJGMIXM/system/system/etc/init/lmkd.rc
+dfca4348ee6aedff52d6af4415eb0d51d515ce64cdfebb995174205f72727f22  stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop
+2bf44edbed274dadcd5161c74c76090a99269f1361c429a6d0a8bfe1c231c134  stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop
+=== lmkd init service ===
+service lmkd /system/bin/lmkd
+    class core
+    user lmkd
+    group lmkd system readproc
+    capabilities DAC_OVERRIDE KILL IPC_LOCK SYS_NICE SYS_RESOURCE BLOCK_SUSPEND
+    critical
+    socket lmkd seqpacket+passcred 0660 system system
+    writepid /dev/cpuset/system-background/tasks
+
+on property:lmkd.reinit=1
+    exec_background /system/bin/lmkd --reinit
+=== matching property lines (selected files only) ===
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:66:ro.config.ringtone=Ring_Synth_04.ogg
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:67:ro.config.notification_sound=pixiedust.ogg
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:68:ro.config.alarm_alert=Alarm_Classic.ogg
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:69:ro.config.sms_received_sound=FadeIn.ogg
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:70:ro.config.sms_delivered_sound=MessageComplete.ogg
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:72:ro.config.elder-ringtone=Angel.mp3
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:88:ro.config.low_ram.threshold_gb=4
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:313:ro.config.media_vol_default=10
+stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop:379:ro.lmk.psi_complete_stall_ms=35
+stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop:262:ro.config.ringtone=Ring_Synth_04.ogg
+stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop:263:ro.config.notification_sound=pixiedust.ogg
+stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop:265:ro.config.alarm_alert=Alarm_Classic.ogg
+stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop:377:ro.lmk.use_minfree_levels=true
+=== lmkd ELF needed ===
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libprocessgroup.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libpsi.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+=== relevant strings ===
+destroy_psi_monitor
+init_psi_monitor
+register_psi_monitor
+unregister_psi_monitor
+libpsi.so
+ro.lmk.psi_partial_stall_ms
+Failed to unregister psi monitor for %s memory pressure; errno=%d
+ro.lmk.use_minfree_levels
+Using in-kernel low memory killer interface
+ro.lmk.nstrat_psi_complete_ms
+/sys/module/lowmemorykiller/parameters/minfree
+PSI poll period for super critical event is changed to %dms
+ro.lmk.use_minfree_levels_dup
+PSI window size is changed to %dms
+/dev/memcg/memory.pressure_level
+ro.lmk.psi_scrit_complete_stall_ms
+Using vmpressure for memory pressure detection
+ro.lmk.psi_complete_stall_ms
+lowmemorykiller
+Kernel does not support memory pressure events or in-kernel low memory killer
+ro.lmk.psi_poll_period_scrit_ms
+ro.lmk.psi_window_size_ms
+ro.lmk.nstrat_psi_partial_ms
+ro.lmk.psi_cont_event_thresh
+/sys/module/lowmemorykiller/parameters/adj
+/proc/lowmemorykiller
+ro.lmk.use_psi
+Using psi monitors for memory pressure detection
+=== stock and candidate config ===
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:CONFIG_TASK_DELAY_ACCT=y
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:CONFIG_PSI=y
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:# CONFIG_PSI_DEFAULT_DISABLED is not set
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:CONFIG_MEMCG=y
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:CONFIG_MEMCG_SWAP=y
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:CONFIG_MEMCG_SWAP_ENABLED=y
+stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig:# CONFIG_ANDROID_LOW_MEMORY_KILLER is not set
+audit/surya-candidate.config:# CONFIG_TASK_DELAY_ACCT is not set
+audit/surya-candidate.config:# CONFIG_PSI is not set
+audit/surya-candidate.config:CONFIG_MEMCG=y
+audit/surya-candidate.config:CONFIG_MEMCG_SWAP=y
+audit/surya-candidate.config:CONFIG_MEMCG_SWAP_ENABLED=y
+audit/surya-candidate.config:CONFIG_ANDROID_LOW_MEMORY_KILLER=y
+audit/surya-candidate.config:CONFIG_ANDROID_LOW_MEMORY_KILLER_AUTODETECT_OOM_ADJ_VALUES=y
