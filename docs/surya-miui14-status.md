@@ -194,3 +194,21 @@ menambahkan sebuah flag, dan memerlukan audit keamanan serta runtime. Config
 `CONFIG_ANDROID_BINDERFS=y` berhasil diresolusi Kconfig. Jangan anggap ini
 kompatibel/aman sebelum build dan pengujian lebih lanjut. FBE belum diport,
 installer tetap dinonaktifkan.
+
+## Audit ABI modul berikutnya
+
+Sampel `audio_apr.ko` (41 CRC pada section `__versions`) disalin untuk
+pemeriksaan saja, bukan instalasi. `tools/surya-audit/compare-modversions.py`
+mengekstrak vermagic dan membandingkan CRC tiap simbol yang diimpor dengan
+`Module.symvers` dari build. Workflow menulis `module-abi-report.txt` dan
+menyertakan dump simbol serta `kernel.release` sebagai artifact diagnostik.
+Uji lokal menggunakan data CRC sintetis untuk menguji parser, bukan membuktikan
+kecocokan ABI. Perbandingan mencakup satu modul saja; CRC sama pun tidak
+membuktikan kompatibilitas lengkap, konfigurasi perangkat, atau tanda tangan.
+
+Port inline encryption rujukan LineageOS commit
+`bf54c9e71d7f9a77d3c0d81a53dc0b760d68d3bc` menyentuh 60 file (4.694 penambahan,
+141 penghapusan) di block, device mapper, UFS, fscrypt, F2FS, dan ext4. Tree
+ini juga memiliki jalur ICE/PFK lama yang aktif. Memasukkan patch sebesar itu
+sebagai perubahan kecil tanpa audit coexistence dan uji data dapat merusak data
+terenkripsi; perubahan FBE belum diterapkan dan installer tetap diblokir.

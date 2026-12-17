@@ -8,6 +8,7 @@ on:
       - Makefile
       - scripts/**
       - packaging/**
+      - tools/surya-audit/**
       - drivers/**
       - block/**
       - fs/**
@@ -75,6 +76,21 @@ jobs:
             python3 -c 'from pathlib import Path; s=Path("kernel-build.log").read_text(errors="replace").splitlines(); errors=[x for x in s if "error:" in x.lower() or "relocation R_AARCH64" in x or "undefined reference" in x]; print("::error::" + "\n".join(errors[:15]+["--- end of log ---"]+s[-15:]).replace("%", "%25").replace("\n", "%0A"))'
             exit "$status"
           fi
+      - name: Compare stock module version CRCs (diagnostic only)
+        run: |
+          set -u
+          python3 tools/surya-audit/compare-modversions.py \
+            stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/audio_apr.ko \
+            out/Module.symvers --kernel-release out/include/config/kernel.release \
+            > module-abi-report.txt 2>&1
+          status=$?
+          cat module-abi-report.txt
+          if [ "$status" -eq 2 ]; then
+            echo '::warning::Module ABI comparison could not be completed; see report.'
+          elif [ "$status" -eq 1 ]; then
+            echo '::warning::Stock module release, CRCs, or exports differ; package remains non-flashable.'
+          fi
+          exit 0
       - name: Assemble deliberately non-flashable AnyKernel3 template
         run: |
           set -euxo pipefail
@@ -99,4 +115,7 @@ jobs:
           path: |
             AnyKernel3-NOT-FLASHABLE.zip
             kernel-build.config
+            module-abi-report.txt
+            out/Module.symvers
+            out/include/config/kernel.release
           if-no-files-found: error

@@ -19,3 +19,10 @@ da50466ceabea7f49d9786497187b3f679c45296db7ed85d792a0eac5f780e83  boot/dtb.img
 `scripts/extract-ikconfig boot/kernel` produces a byte-for-byte match to
 `bootRE/ikconfig`. These hashes verify copied bytes, not the original ROM's
 chain of authenticity. Stock components may be subject to redistribution terms.
+
+One vendor module was copied from the same pinned reference commit solely for
+ABI/signature auditing (not for installation):
+
+```text
+8a494fa1372706ccc4c1dc300ddbe93aeb18eff2f8439af76fbfe6670f1e7c87  vendor/lib/modules/audio_apr.ko
+```
