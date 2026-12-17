@@ -252,3 +252,19 @@ dump simbol build. Ini membuktikan mismatch pada sampel tersebut; mengubah
 LOCALVERSION saja tidak akan memperbaiki CRC. Laporan terperinci berada di
 artifact `experimental-kernel-not-flashable` pada run itu. Hasil tidak otomatis
 berlaku bagi semua modul lain, dan tanda tangan tidak diuji sebagai cocok.
+
+## Audit lanjutan referensi dan DTBO
+
+Commit referensi yang diberikan pengguna
+`5e0a8dada006832d3c0511fdc7903c68474cad87` memang commit dasar source Android Q
+branch ini, bukan source MIUI 14 baru. Pemeriksaan fragmen dump DTBO menunjukkan
+`dtbo/00_kernel` dimulai dengan magic `d7b7ab1e`; file terakhir
+`dtbo/32_dtbdump_RUMI.dtb` berawal FDT, memiliki data trailing, serta footer
+AVB dan fingerprint stok. Fragmen tersebut bukan bukti bahwa tersedia
+`dtbo.img` utuh dengan checksum asli. Sesuai permintaan, fragmen tidak dirakit
+ulang dan ZIP tetap tidak menyentuh partisi DTBO.
+
+Workflow `Inspect stock module ABI report` hanya membaca ulang artifact run
+50069979105 untuk menampilkan nama 14 simbol CRC yang berbeda; ia tidak
+mengubah file kernel atau melakukan flash. Hasilnya merupakan audit terhadap
+satu modul dan tidak berarti seluruh modul vendor dapat digunakan.
