@@ -36,6 +36,31 @@ rollback works. Likewise `quota` in fs_mgr flags does not alone prove which
 quota mount flags or syscalls vold uses. Stock binary tracing, matching actual
 on-disk features, and safe device tests remain necessary.
 
+## Boot image packaging and generated DTBs
+
+The stock [boot metadata](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/boot/img_info)
+separately lists `kernel=kernel`, `dt=dtb.img`, `format=gzip`, page size 4096,
+`kernel_size=14617138` and `dtb_size=3274651`. This describes the unpacked
+stock image; it does not establish whether the stock kernel payload also
+contains appended DTBs, nor does it identify the selected board DT.
+
+The successful candidate target `Image.gz-dtb` is built by
+`arch/arm64/boot/Makefile` by concatenating `Image.gz` and `DTB_OBJS`. That
+makefile computes `DTB_OBJS` using `find $(obj)/dts/ -name \*.dtb` rather
+than the separately computed `DTB_LIST`; consequently it may include stale or
+unrelated DTBs in an incremental output directory and ordering is not fixed
+by an explicit board list. A successful concatenation therefore is not proof
+of the stock DTB layout, ordering or compatibility. In particular, do not
+combine this file with stock `dtb.img` or package/flash a boot image without
+first examining the stock payload, identifying the actual selected DTB/DTBO,
+and verifying the relevant bootloader image format. DTC warnings are recorded
+in `audit/surya-build-5.log` and have not been device-validated.
+
+The dump also has [vendor/etc/fstab.default](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/vendor/etc/fstab.default),
+whose `/data` and `/metadata` entries match those observed in the boot ramdisk
+`fstab.default`. This additional copy does not establish which one the ROM
+selects at each boot phase.
+
 ## Further source comparison
 
 * Stock `bootRE/ikconfig` has `CONFIG_ZRAM_WRITEBACK=y` and
