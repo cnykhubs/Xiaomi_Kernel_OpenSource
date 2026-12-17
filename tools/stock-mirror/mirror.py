@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -23,7 +24,16 @@ def request(path, query=None):
     if query:
         url += "?" + urllib.parse.urlencode(query)
     req = urllib.request.Request(url, headers={"User-Agent": "surya-stock-mirror/1"})
-    return urllib.request.urlopen(req, timeout=120)
+    for attempt in range(4):
+        try:
+            return urllib.request.urlopen(req, timeout=120)
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 or attempt == 3:
+                raise
+            retry_after = exc.headers.get("Retry-After", "")
+            delay = min(int(retry_after), 60) if retry_after.isdigit() else 10 * (2 ** attempt)
+            print("GitLab returned HTTP 429; retrying in", delay, "seconds", flush=True)
+            time.sleep(delay)
 
 
 def json_request(path, query=None):

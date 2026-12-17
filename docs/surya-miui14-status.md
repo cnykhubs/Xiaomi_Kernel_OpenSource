@@ -94,3 +94,7 @@ sesi, dan dapat dipicu manual jika GitHub mengizinkan workflow dispatch. Ia
 memerlukan Actions diaktifkan dan izin `contents: write` untuk push; runner
 GitHub harus dapat menjangkau GitLab publik. Jika GitHub menolak akses/push,
 periksa log Actions dan pengaturan izin repository.
+
+Run Actions 50044221558 gagal dengan `HTTP Error 429: Too Many Requests`
+dari GitLab. Skrip memakai retry terbatas dan `Retry-After` bila tersedia;
+rate limit dari GitLab tetap dapat menghalangi mirror.
