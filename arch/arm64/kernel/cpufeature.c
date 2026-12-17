@@ -1021,10 +1021,14 @@ static struct undef_hook ssbs_emulation_hook = {
 	.fn		= ssbs_emulation_handler,
 };
 
-static void cpu_enable_ssbs(const struct arm64_cpu_capabilities *__unused)
+static void cpu_enable_ssbs(const struct arm64_cpu_capabilities *cap)
 {
 	static bool undef_hook_registered = false;
 	static DEFINE_SPINLOCK(hook_lock);
+
+	/* Weak local capabilities may be absent on other online CPUs. */
+	if (!cap->matches(cap, SCOPE_LOCAL_CPU))
+		return;
 
 	spin_lock(&hook_lock);
 	if (!undef_hook_registered) {
