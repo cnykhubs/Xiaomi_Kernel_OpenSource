@@ -528,3 +528,44 @@ explanation for widespread changes, not a proven reconstruction of the stock
 ABI. These are build/CRC observations, not a runtime test or justification to
 load the stock modules or flash an image. The baseline comparison is not a
 single-variable control because the baseline also has LMK enabled.
+
+### Build candidate modules from the available tree
+
+The user confirmed that no additional matching stock kernel/module source is
+available. Instead of requiring it, we built `Image.gz-dtb modules` from this
+tree with Proton Clang and the original `vendor/sdmsteppe-perf_defconfig`
+(byte-for-byte identical to `audit/surya-candidate.config`). The incremental
+build finished with exit 0 and warnings (`audit/surya-candidate-modules-build.log`).
+Ten `.ko` files were built; `modules.order` and `modules.builtin` are recorded
+under `audit/surya-candidate-modules.*`. The five pre-existing changes under
+NVMe/target remained present; those configs are disabled, so this is a
+reproducibility caveat, not a completely clean worktree.
+
+`make modules` produced **unsigned** files despite `CONFIG_MODULE_SIG_ALL=y`:
+this tree's signing command runs during `modules_install`. For a non-deployment
+test, copies were signed manually in `/tmp` with the *same build's* private
+key, never stored in Git. All ten signatures verify against that build's
+public certificate (`audit/surya-candidate-modules-signature.tsv`); the exact
+DER certificate occurs once in its vmlinux file. OpenSSL `-noverify` checks
+signature integrity, not a runtime load. All 523 version entries across those
+ten modules match that build's `Module.symvers`, which includes vmlinux and
+module exports (`audit/surya-candidate-modules-vs-kernel-crcs.tsv`). This
+does not establish dependency ordering, driver behavior, firmware availability
+or compatibility with MIUI. The key is ephemeral: a future build's key and
+its modules must be handled as a matching set. No signing enforcement was
+disabled.
+
+Of the 39 names in stock `modules.load`, only `exfat.ko`, `mpq-adapter.ko`,
+`mpq-dmx-hw-plugin.ko`, and `rdbg.ko` match the ten candidate module basenames;
+none of the other 35 matches a candidate `modules.builtin` basename. Complete
+name comparison is in `audit/surya-stock-module-name-coverage.tsv`. This is
+name matching only: it does **not** prove the four behave identically or rule
+out differently named built-in functionality. The candidate tree search did
+not find stock `audio_apr` or `qca_cld3_wlan` Makefile/Kconfig definitions,
+but this is not a complete functional equivalence analysis. Comparing stock
+imports to the candidate's combined vmlinux/module `Module.symvers` yields
+1,167 matches, 1,469 mismatches and 53 missing entries; this differs from
+the earlier vmlinux-only comparison because module exports are now included.
+All stock modules still fail the candidate `module_layout` check and their
+signatures fail against this build's key. Do not replace modules in the ROM or
+flash this image on the basis of this static build.
