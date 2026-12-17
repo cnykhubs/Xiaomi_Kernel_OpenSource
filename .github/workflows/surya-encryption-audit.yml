@@ -1,0 +1,37 @@
+name: Import Surya encryption audit executables
+on:
+  push:
+    branches: [arena/4e725e92-xiaomi-kernel-opensource]
+    paths: [.github/workflows/surya-encryption-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-audit-input:
+    if: github.ref == 'refs/heads/arena/4e725e92-xiaomi-kernel-opensource'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/4e725e92-xiaomi-kernel-opensource
+      - name: Fetch pinned stock executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='https://gitlab.com/Android-Dumps/poco/surya/-/raw/47617823f73a3288ee5d42c611e0e22a339512ab'
+          dest=stock-surya-V14.0.1.0.SJGMIXM
+          paths=('system/system/bin/vold' 'vendor/bin/hw/vendor.qti.hardware.cryptfshw@1.0-service-qti')
+          for path in "${paths[@]}"; do
+            test ! -e "$dest/$path"
+            mkdir -p "$dest/$(dirname "$path")"
+            curl --fail --location --retry 2 --max-time 90 "$base/$path" -o "$dest/$path"
+            test "$(head -c4 "$dest/$path" | od -An -tx1 | tr -d ' \n')" = '7f454c46'
+            test "$(stat -c%s "$dest/$path")" -lt 100000000
+          done
+          { echo 'Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab'; sha256sum "${paths[@]/#/$dest/}"; } > "$dest/ENCRYPTION-IMPORT-MANIFEST.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- "$dest/ENCRYPTION-IMPORT-MANIFEST.txt" "${paths[@]/#/$dest/}"
+          git commit -m 'Import stock encryption executables for audit'
+          git push origin HEAD:refs/heads/arena/4e725e92-xiaomi-kernel-opensource
