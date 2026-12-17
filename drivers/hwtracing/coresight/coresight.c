@@ -218,7 +218,7 @@ static int coresight_enable_sink(struct coresight_device *csdev, u32 mode)
 
 	/* Validate the mode even when another session already owns the sink. */
 	if (sink_ops(csdev)->enable) {
-		if (first) {
+		if (first && !IS_ERR_OR_NULL(csdev->reg_clk)) {
 			ret = coresight_enable_reg_clk(csdev);
 			if (ret)
 				return ret;
