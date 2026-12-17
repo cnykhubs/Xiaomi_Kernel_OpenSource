@@ -1,82 +1,75 @@
-name: Mirror Surya stock dump
+name: Copy Surya stock dump into this branch
 
-# Manual only: --mirror can overwrite and delete refs in the destination.
 on:
   workflow_dispatch:
-    inputs:
-      destination:
-        description: 'Dedicated destination repository (owner/repository)'
-        required: true
-        type: string
-      confirmation:
-        description: 'Type MIRROR to confirm the destination refs may be overwritten or deleted'
-        required: true
-        type: string
+  push:
+    branches:
+      - arena/4e725e92-xiaomi-kernel-opensource
+    paths:
+      - .github/workflows/mirror-surya-stock.yml
 
-permissions: {}
+permissions:
+  contents: write
 
 jobs:
   mirror:
+    if: github.ref == 'refs/heads/arena/4e725e92-xiaomi-kernel-opensource'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     concurrency:
-      group: surya-stock-mirror
+      group: surya-stock-copy
       cancel-in-progress: false
     steps:
-      - name: Validate dedicated destination
-        id: destination
-        env:
-          DESTINATION: ${{ inputs.destination }}
-          CONFIRMATION: ${{ inputs.confirmation }}
-          CURRENT_REPOSITORY: ${{ github.repository }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "$CONFIRMATION" != MIRROR ]]; then
-            echo 'Confirmation must be MIRROR.' >&2
-            exit 1
-          fi
-          if [[ ! "$DESTINATION" =~ ^[A-Za-z0-9]([A-Za-z0-9-]{0,37}[A-Za-z0-9])?/[A-Za-z0-9_.-]+$ ]] || [[ "$DESTINATION" == *..* ]]; then
-            echo 'Destination must be owner/repository.' >&2
-            exit 1
-          fi
-          if [[ "${DESTINATION,,}" == "${CURRENT_REPOSITORY,,}" ]]; then
-            echo 'Refusing to mirror over this kernel repository.' >&2
-            exit 1
-          fi
-          echo "owner=${DESTINATION%%/*}" >> "$GITHUB_OUTPUT"
-          echo "repository=${DESTINATION#*/}" >> "$GITHUB_OUTPUT"
-
-      - name: Authenticate GitHub App for the destination only
-        id: app-token
-        uses: actions/create-github-app-token@v1
+      - name: Check out this branch
+        uses: actions/checkout@v4
         with:
-          app-id: ${{ vars.MIRROR_APP_ID }}
-          private-key: ${{ secrets.MIRROR_APP_PRIVATE_KEY }}
-          owner: ${{ steps.destination.outputs.owner }}
-          repositories: ${{ steps.destination.outputs.repository }}
+          ref: arena/4e725e92-xiaomi-kernel-opensource
+          fetch-depth: 1
 
-      - name: Clone source and mirror refs
-        env:
-          DESTINATION: ${{ inputs.destination }}
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+      - name: Obtain the specified stock dump
         shell: bash
         run: |
           set -euo pipefail
-          git clone --mirror https://gitlab.com/Android-Dumps/poco/surya.git surya-stock.git
-          cd surya-stock.git
-          # Verify the requested ROM branch exists before touching the destination.
-          git show-ref --verify --quiet refs/heads/V14.0.1.0.SJGMIXM
-          git remote add destination "https://github.com/${DESTINATION}.git"
-          # Supply authentication through environment-based git config; keep it
-          # out of the remote URL and mask its encoded form in the Actions log.
-          auth="$(printf 'x-access-token:%s' "$APP_TOKEN" | base64 -w0)"
-          echo "::add-mask::$auth"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0='http.https://github.com/.extraheader'
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
-          # Preserve LFS objects, if the source uses them, before updating refs.
-          git lfs fetch --all origin
-          git lfs push --all destination
-          git push --mirror destination
-          echo 'Mirror completed. GitHub repository default branch may need to be set to V14.0.1.0.SJGMIXM separately.'
+          dest="$GITHUB_WORKSPACE/stock-surya-V14.0.1.0.SJGMIXM"
+          if [[ -e "$dest" || -L "$dest" ]]; then
+            echo 'Destination already exists; refusing to overwrite it.' >&2
+            exit 1
+          fi
+          git clone --depth 1 --branch V14.0.1.0.SJGMIXM \
+            https://gitlab.com/Android-Dumps/poco/surya.git "$RUNNER_TEMP/surya-stock"
+          source_commit="$(git -C "$RUNNER_TEMP/surya-stock" rev-parse HEAD)"
+          if [[ "$source_commit" != 47617823f73a3288ee5d42c611e0e22a339512ab ]]; then
+            echo "Unexpected source commit: $source_commit; refusing to copy." >&2
+            exit 1
+          fi
+          test -s "$RUNNER_TEMP/surya-stock/bootRE/ikconfig"
+          test -d "$RUNNER_TEMP/surya-stock/vendor/lib/modules"
+          test -d "$RUNNER_TEMP/surya-stock/dtbodts"
+          # Fail before staging if GitHub would reject an ordinary Git blob.
+          # No files are silently omitted or transformed into LFS pointers.
+          oversized="$(find "$RUNNER_TEMP/surya-stock" -path "$RUNNER_TEMP/surya-stock/.git" -prune -o -type f -size +100000000c -print -quit)"
+          if [[ -n "$oversized" ]]; then
+            echo "GitHub's 100 MB per-file limit prevents a complete regular-Git copy: $oversized" >&2
+            exit 1
+          fi
+          mkdir -p "$dest"
+          rsync -a --exclude='/.git' "$RUNNER_TEMP/surya-stock/" "$dest/"
+          echo "Stock source commit: $source_commit"
+          du -sh "$dest"
+
+      - name: Commit stock copy without replacing kernel files
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest='stock-surya-V14.0.1.0.SJGMIXM'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --force -- "$dest"
+          if git diff --cached --quiet; then
+            echo 'No stock files staged; refusing an empty commit.' >&2
+            exit 1
+          fi
+          git diff --cached --stat
+          git commit -m 'Import Surya MIUI 14 stock dump snapshot'
+          # No force push: if this branch changed while cloning, fail safely.
+          git push origin HEAD:refs/heads/arena/4e725e92-xiaomi-kernel-opensource

@@ -1,33 +1,27 @@
-# Mirror stock Surya dump
+# Copy the Surya stock dump into this branch
 
-`.github/workflows/mirror-surya-stock.yml` mirrors the GitLab repository
-`Android-Dumps/poco/surya` to a **separate, dedicated GitHub repository**.
-It checks that source branch `V14.0.1.0.SJGMIXM` exists before pushing and
-refuses the kernel repository as the destination.
+The workflow `.github/workflows/mirror-surya-stock.yml` imports a **snapshot**
+of GitLab's `Android-Dumps/poco/surya` into the dedicated folder
+`stock-surya-V14.0.1.0.SJGMIXM/` on
+`arena/4e725e92-xiaomi-kernel-opensource`. It does not replace the kernel tree,
+create a branch, or mirror Git history. It verifies the source branch resolves
+to commit `47617823f73a3288ee5d42c611e0e22a339512ab` and checks that ikconfig,
+modules and decompiled DTBOs are present.
 
-**Warning:** `git push --mirror` force-updates and deletes destination refs to
-match the source. Use an empty repository dedicated to this mirror; do not use
-a repository with work that must be preserved. The job is manual and requires
-typing `MIRROR` for every run. It does not change the kernel branch.
+The workflow runs when its workflow file is pushed on this branch, and supports
+manual dispatch when GitHub makes it available. GitHub requires a
+`workflow_dispatch` workflow to also exist on the default branch for manual
+dispatch; this session does not change the default branch. A failed push event
+run can be retried using **Re-run jobs** in Actions. The workflow requests the
+built-in `GITHUB_TOKEN` with `contents: write`; repository Actions settings and
+branch protection must allow it to push.
 
-## Setup and run
-
-1. Create a dedicated empty destination repository. Install a GitHub App with
-   **Contents: Read and write** access to that repository only.
-2. In this kernel repository's GitHub Actions settings, set repository variable
-   `MIRROR_APP_ID` to the app ID and repository secret `MIRROR_APP_PRIVATE_KEY`
-   to its private key. Configure these only in GitHub's settings, not in chat.
-3. Run **Mirror Surya stock dump** from the Actions tab, choose the branch with
-   the workflow, enter `owner/repository` as destination and type `MIRROR`.
-   GitHub requires a `workflow_dispatch` workflow to exist on the repository's
-   default branch before it can be dispatched; if this branch is not the
-   default, the workflow must also be present on the default branch. This
-   session does not alter the default branch.
-4. Check the job log and verify the source branch and target repository after
-   completion. Set the destination's default branch to `V14.0.1.0.SJGMIXM` if
-   needed; Git does not mirror GitHub's repository settings.
-
-The job attempts to mirror Git LFS objects too. GitHub file-size, storage,
-repository rules, branch protection, permission, time, or network limits may
-prevent a full mirror. An unsuccessful job must not be treated as a complete
-copy. No source files, user data, or private credentials are embedded here.
+It refuses to overwrite an existing destination folder, and pushes without
+force, so a concurrent branch update results in failure rather than data loss.
+The source is external data and is never executed by this workflow. The folder
+may significantly increase repository size. GitHub rejects regular Git files
+over 100 MB; the workflow fails before committing rather than omitting them.
+Repository size, push limits, LFS, disk space, time or network access may also
+prevent a complete copy. Check the Actions result and source commit before
+considering the snapshot present. An unsuccessful job does not prove the stock
+dump has been imported.
