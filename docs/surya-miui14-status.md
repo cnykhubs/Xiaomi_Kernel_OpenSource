@@ -178,3 +178,19 @@ enkripsi dan pengujian image yang belum kompatibel dapat merusak/mengunci
 data; tidak aman menghasilkan installer fungsional atau menyarankan fastboot
 boot sekarang. Perubahan kode perangkat, signing, dan kompatibilitas firmware
 memerlukan audit dan uji dengan data cadangan yang sudah diverifikasi.
+
+## Port binderfs eksperimental
+
+Binderfs dan integrasi binder diambil dari source 4.14.246
+`LineageOS/android_kernel_xiaomi_surya` commit
+`1e8108ad1ad01d73738f49fe287dd521370fec73`, bukan diklaim sebagai source
+stok Xiaomi 4.14.190. File `binder.c`, `binder_internal.h`, `binderfs.c`,
+`binderfs.h` UAPI serta definisi Kconfig/Makefile diambil sebagai satu set;
+makro `DEFINE_SHOW_ATTRIBUTE` dan `BINDERFS_SUPER_MAGIC` ditambahkan sebagai
+dependensi. `binder_alloc.c` tidak diganti karena perbedaannya bukan bagian
+yang diperlukan untuk referensi fungsi binderfs yang diperiksa. Perubahan
+`binder.c` juga membawa perbedaan binder lain dari tree tersebut; bukan sekadar
+menambahkan sebuah flag, dan memerlukan audit keamanan serta runtime. Config
+`CONFIG_ANDROID_BINDERFS=y` berhasil diresolusi Kconfig. Jangan anggap ini
+kompatibel/aman sebelum build dan pengujian lebih lanjut. FBE belum diport,
+installer tetap dinonaktifkan.
