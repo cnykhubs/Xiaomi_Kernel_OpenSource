@@ -316,3 +316,8 @@ dengan `Module.symvers` build yang sudah ada tanpa mem-flash atau memasukkan
 modul tambahan ke branch. Simbol yang tidak terdapat pada `Module.symvers`
 build itu dapat juga disediakan modul lain: tidak boleh langsung disimpulkan
 hilang dari keseluruhan sistem vendor.
+
+Run audit tambahan 50078556171 gagal saat mengambil `mi_memory.ko` dengan
+error asli `transform: short source buffer` dari `gh api` pada runner. Path
+artifact build terbukti benar. Pengunduhan binari diganti menjadi `curl` ke
+GitHub API dengan header raw; checksum tetap wajib cocok sebelum audit.

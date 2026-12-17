@@ -34,8 +34,10 @@ jobs:
           mkdir -p stock-modules reports
           printf '::notice::Artifact files: %s\n' "$(find audit -type f | sort | tr '\n' ' ')"
           for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
-            gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/cnykhubs/Xiaomi_Kernel_OpenSource/contents/stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/$module?ref=d98822856296828f2f2010396337d56d866a5154" > "stock-modules/$module" 2> api-error.txt || {
+            curl --fail --silent --show-error --retry 2 \
+              --header "Authorization: Bearer $GH_TOKEN" \
+              --header 'Accept: application/vnd.github.raw+json' \
+              "https://api.github.com/repos/cnykhubs/Xiaomi_Kernel_OpenSource/contents/stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/$module?ref=d98822856296828f2f2010396337d56d866a5154" > "stock-modules/$module" 2> api-error.txt || {
                 echo "::error::GitHub API download failed for $module: $(cat api-error.txt)"
                 exit 1
               }
