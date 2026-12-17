@@ -101,7 +101,8 @@ def main():
     for name, old, new in mismatch:
         print('MISMATCH %s stock=%08x built=%08x' % (name, old, new))
     for name in missing:
-        print('NOT_EXPORTED', name)
+        print('NOT_IN_BUILD_SYMVERS', name)
+    print('Missing from this build symvers is not proof of absence from other modules.')
     print('Diagnostic only: signature and runtime ABI are not verified.')
     return 1 if mismatch or missing or (a.kernel_release and vermagics[0].split()[0] != release) else 0
 

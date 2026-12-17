@@ -1,0 +1,73 @@
+name: Audit additional stock vendor modules
+
+on:
+  push:
+    branches: [arena/320d4019-xiaomi-kernel-opensource]
+    paths:
+      - .github/workflows/audit-vendor-modules.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/arena/320d4019-xiaomi-kernel-opensource'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test audit parser
+        run: python3 tools/surya-audit/test_compare_modversions.py -v
+      - name: Download existing kernel symbol diagnostics
+        uses: actions/download-artifact@v4
+        with:
+          name: experimental-kernel-not-flashable
+          run-id: 50069979105
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Audit four additional stock modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p stock-modules reports
+          for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/cnykhubs/Xiaomi_Kernel_OpenSource/contents/stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/$module?ref=d98822856296828f2f2010396337d56d866a5154" > "stock-modules/$module"
+          done
+          (cd stock-modules && sha256sum -c <<'SUMS'
+          7bbd48d0b0d2ce4f4fc306f2c02bb4997eacf6905fb23f7251479363b2fe9633  mi_memory.ko
+          88a92154e5652dec52823eb81f8c6b652c2c565db5dc98a80b4706bc4f9b31cd  exfat.ko
+          dff918c29b3694697d35c1f728037e3455cb04fbe0a3c4401c36724e0cbbfcab  audio_platform.ko
+          e78fb540f31f2ee2d09b9411454cc0492bb453f99d94bb6014cfc5aada04ef82  qca_cld3_wlan.ko
+          SUMS
+          )
+          symvers=audit/out/Module.symvers
+          release=audit/out/include/config/kernel.release
+          test -s "$symvers"
+          test -s "$release"
+          : > reports/summary.txt
+          for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
+            set +e
+            python3 tools/surya-audit/compare-modversions.py "stock-modules/$module" "$symvers" --kernel-release "$release" > "reports/$module.txt" 2>&1
+            status=$?
+            set -e
+            if [ "$status" -eq 2 ]; then
+              cat "reports/$module.txt"
+              exit 1
+            fi
+            printf '%s: ' "$module" >> reports/summary.txt
+            grep '^symbol CRCs:' "reports/$module.txt" >> reports/summary.txt
+            grep '^MISMATCH module_layout ' "reports/$module.txt" >> reports/summary.txt || true
+          done
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          text = Path('reports/summary.txt').read_text().strip()
+          print('::notice::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extra-vendor-module-abi-reports
+          path: reports/
+          if-no-files-found: error

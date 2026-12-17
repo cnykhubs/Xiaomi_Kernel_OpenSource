@@ -293,3 +293,26 @@ Run [50077284002](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/r
 menjalankan kelima tes parser dan inspeksi artifact dengan sukses. Workflow
 inspeksi mengambil artifact dari run yang dipin; artifact GitHub dapat
 kedaluwarsa, jadi kegagalan unduh di kemudian hari bukan bukti CRC berubah.
+
+## Audit lanjutan FBE dan modul
+
+`git apply --check` terhadap patch referensi LineageOS inline encryption
+`bf54c9e71d7f9a77d3c0d81a53dc0b760d68d3bc` gagal pada tree ini, di antaranya:
+
+```text
+error: patch failed: block/blk-core.c:35
+error: drivers/md/dm-default-key.c: already exists in working directory
+error: patch failed: drivers/scsi/ufs/ufshcd.c:1409
+error: fs/crypto/keyring.c: No such file or directory
+error: fs/crypto/keysetup.c: No such file or directory
+error: patch failed: fs/f2fs/data.c:712
+```
+
+Ini diagnosis awal, bukan upaya patch parsial. Perbedaan fscrypt, F2FS, UFS,
+dan `dm-default-key` harus dipahami bersama agar tidak merusak data FBE; patch
+belum diterapkan. Workflow audit tambahan mengunduh empat modul referensi pada
+commit GitHub yang dipin, memverifikasi SHA-256, lalu membandingkan CRC mereka
+dengan `Module.symvers` build yang sudah ada tanpa mem-flash atau memasukkan
+modul tambahan ke branch. Simbol yang tidak terdapat pada `Module.symvers`
+build itu dapat juga disediakan modul lain: tidak boleh langsung disimpulkan
+hilang dari keseluruhan sistem vendor.

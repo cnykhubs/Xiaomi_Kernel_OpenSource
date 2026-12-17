@@ -56,7 +56,7 @@ class ModuleAuditTest(unittest.TestCase):
             result = self.run_audit(symvers)
             self.assertEqual(result.returncode, 1)
             self.assertIn('MISMATCH module_layout', result.stdout)
-            self.assertIn('NOT_EXPORTED system_wq', result.stdout)
+            self.assertIn('NOT_IN_BUILD_SYMVERS system_wq', result.stdout)
 
     def test_reject_truncated_input(self):
         with tempfile.TemporaryDirectory() as folder:
