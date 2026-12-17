@@ -1,0 +1,47 @@
+name: Audit fscrypt interfaces (read only)
+
+on:
+  push:
+    branches: [arena/320d4019-xiaomi-kernel-opensource]
+    paths:
+      - .github/workflows/audit-fscrypt-interfaces.yml
+      - tools/surya-audit/audit-fscrypt-interfaces.py
+      - tools/surya-audit/test_audit_fscrypt_interfaces.py
+      - tools/surya-audit/extract-ikheaders.py
+      - tools/surya-audit/compare-stock-headers.py
+      - fs/crypto/**
+      - include/linux/fscrypt.h
+      - include/uapi/linux/fscrypt.h
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/arena/320d4019-xiaomi-kernel-opensource'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract stock header archive without unpacking
+        run: |
+          python3 tools/surya-audit/extract-ikheaders.py \
+            stock-surya-V14.0.1.0.SJGMIXM/boot/kernel /tmp/surya-kheaders.tar.xz
+      - name: Test inventory
+        run: python3 tools/surya-audit/test_audit_fscrypt_interfaces.py -v
+      - name: Compare selected interfaces
+        run: |
+          set +e
+          python3 tools/surya-audit/audit-fscrypt-interfaces.py \
+            /tmp/surya-kheaders.tar.xz > fscrypt-interface-report.txt 2>&1
+          status=$?
+          set -e
+          cat fscrypt-interface-report.txt
+          test "$status" -eq 1
+          grep -q '^RESULT: BLOCKED$' fscrypt-interface-report.txt
+          echo '::warning::Static interface inventory is blocked; it is not a safety certification.'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fscrypt-interface-inventory-not-a-safety-certification
+          path: fscrypt-interface-report.txt
+          if-no-files-found: error

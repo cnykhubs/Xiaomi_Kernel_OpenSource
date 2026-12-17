@@ -655,3 +655,47 @@ ran against the same build's saved config and reported `RESULT: BLOCKED`:
 `BLK_INLINE_ENCRYPTION` and `FS_ENCRYPTION_INLINE_CRYPT` remain absent, and
 wrapped-key/data compatibility is unvalidated. Successful CI means the checks
 ran as intended, not that the candidate is safe. No phone test is authorized.
+
+### FBE port prerequisites: v2/key management and legacy PFK
+
+The incompatibility is broader than enabling two Kconfig symbols. In the stock
+IKHEADERS, `include/uapi/linux/fscrypt.h` contains v2-policy, add/remove key
+ioctl, and hardware-wrapped-key flag definitions. Stock headers also contain
+inline-crypto, block-crypto, and keyslot raw-secret derivation interfaces. The
+candidate lacks eight corresponding markers in the selected files (seven files
+are absent or lack the given path; `include/linux/fscrypt.h` exists but lacks
+its selected marker). This is a **raw source-token inventory**: a missing file
+or token in a selected path does not prove absence elsewhere, and a marker does
+not establish an implemented or safe code path. It also does not tell us which
+policy is actually used on this phone's `/data`.
+
+There is a concrete prerequisite mismatch in the reference patch history.
+The large reference integration commit
+[`bf54c9e71d7f9a77d3c0d81a53dc0b760d68d3bc`](https://github.com/LineageOS/android_kernel_xiaomi_surya/commit/bf54c9e71d7f9a77d3c0d81a53dc0b760d68d3bc)
+modifies `fs/crypto/keyring.c`, `keysetup.c` and `keysetup_v1.c`, which are not
+present in the Q candidate tree; its history already included fscrypt v2 policy
+support such as
+[`92d36e381429b16696adf7ef1ef5fa4abadd010b`](https://github.com/LineageOS/android_kernel_xiaomi_surya/commit/92d36e381429b16696adf7ef1ef5fa4abadd010b).
+Its immediate parent
+[`1924eafba64de230be7237f21f6101e7f259b376`](https://github.com/LineageOS/android_kernel_xiaomi_surya/commit/1924eafba64de230be7237f21f6101e7f259b376)
+removed the legacy per-file-key hardware framework (GitHub records +108/-6142
+lines). The candidate, conversely, still has `fs/crypto/fscrypt_ice.c` and an
+existing `dm-default-key.c`. These histories explain why the integration patch
+cannot simply be applied to this tree; they do not prove the reference's
+implementation matches MIUI stock or that removing PFK is safe. A viable port
+would need a coherent, reviewed replacement across key lifecycle, fscrypt
+policies, F2FS, dm, block crypto and UFS/ICE, with existing-data and wrapped-key
+validation—not just selected files or altered CRCs.
+
+Reproduce the focused inventory (requires the previously extracted trusted
+stock archive):
+
+```sh
+python3 tools/surya-audit/test_audit_fscrypt_interfaces.py -v
+python3 tools/surya-audit/audit-fscrypt-interfaces.py /tmp/surya-headers-audit.tar.xz
+```
+
+The inventory returns exit 1 for `BLOCKED` and also for `INCONCLUSIVE`, because
+matching markers alone cannot certify safety. Workflow
+`audit-fscrypt-interfaces.yml` runs this check read-only. The installer remains
+blocked; do not boot the candidate against existing data.
