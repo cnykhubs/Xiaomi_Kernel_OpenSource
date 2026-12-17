@@ -642,3 +642,16 @@ graph if the reconstruction does not match the selected evidence. This still
 uses the current checkout's candidate translation unit/headers, so a changed
 source tree may make the check fail for an older artifact; it cannot recreate
 an arbitrary historic build automatically.
+
+The PAN-enabled candidate build [50093009290](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50093009290)
+completed successfully with the stock public module certificate embedded. Its
+`audio_apr.ko` comparison remains **27 of 41 matching, 14 different, 0 missing**;
+the build release is `4.14.117-perf-g7a6219198`, not the stock 4.14.190
+release. Diagnostic [50095808551](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50095808551)
+reconstructed stock `6968ee15` and PAN-enabled candidate `049b4cb9` and verified
+both against that build's ABI report. FBE audit
+[50095808481](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50095808481)
+ran against the same build's saved config and reported `RESULT: BLOCKED`:
+`BLK_INLINE_ENCRYPTION` and `FS_ENCRYPTION_INLINE_CRYPT` remain absent, and
+wrapped-key/data compatibility is unvalidated. Successful CI means the checks
+ran as intended, not that the candidate is safe. No phone test is authorized.
