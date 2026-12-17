@@ -546,3 +546,20 @@ members after validating paths, sizes and the pinned archive SHA-256; symlinks
 are skipped. It does not touch or flash a phone. Workflow
 `audit-module-layout.yml` additionally compares against the pinned build report;
 a successful diagnostic would **not** mean the kernel is safe to boot.
+
+The diagnostic workflow [50092039833](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50092039833)
+passed: it regenerated autoconf from the pinned build config without changing
+that config, reproduced both CRCs, checked the candidate against the pinned
+build report, and uploaded its detailed type report. This validates that
+specific diagnostic run, not the kernel's safety.
+
+One local **preprocessor-only counterfactual** illustrates the limitation of
+single-option fixes. Stock has `CONFIG_ARM64_SW_TTBR0_PAN=y`; the candidate
+config used here does not. Adding only that define to a temporary copy of
+candidate `autoconf.h` (not changing the repository or building a kernel)
+made the `thread_info` symtypes text match the stock reconstruction, but the
+simulated candidate CRC became `049b4cb9`, still not the stock `6968ee15`.
+This is not a real kernel build, and it does not establish whether enabling the
+option is safe or appropriate; it demonstrates that this single config change
+alone does not reproduce the stock module CRC. Other observed type differences
+and the independent FBE blocker remain.
