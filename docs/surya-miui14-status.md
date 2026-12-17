@@ -147,3 +147,14 @@ boot sementara masih dapat memodifikasi/migrasi data lewat Android dan bukan
 jaminan aman: gunakan backup teruji, dan jangan lanjut bila enkripsi atau
 pemulihan tidak pasti. Periksa log boot, modul, kamera, fingerprint, sensor,
 charging dan temperatur sebelum mempertimbangkan tindakan permanen.
+
+Build Actions 50047335275 melewati DTC tetapi gagal saat link, di antaranya:
+`drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_stop_db_channel+0x8): dangerous relocation: unsupported relocation`.
+Log juga tersimpan sebagai artifact `kernel-build-log` pada run itu. Mengingat
+kernel ini memakai link relocatable dan Proton menyertakan binutils 2.36.1,
+workflow berikutnya mencoba binutils AOSP yang dibundel pada commit
+`5e030eafe024784a73cdf47e6936ac0dbfc763dc` dari
+`LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9`.
+`ld --version` toolchain ini melaporkan `binutils-2.27-bd24d23f`, sesuai string
+toolchain stok. Ini percobaan diagnosis, belum bukti error sudah selesai;
+KASLR dan MODVERSIONS tidak dimatikan untuk menyembunyikan error.

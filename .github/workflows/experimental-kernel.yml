@@ -42,6 +42,13 @@ jobs:
           git -C /tmp/proton-clang fetch --depth=1 origin 9fb011b183fe7e69b04b873ef6533b4b077e3c5e
           git -C /tmp/proton-clang checkout --detach FETCH_HEAD
           echo /tmp/proton-clang/bin >> "$GITHUB_PATH"
+      - name: Fetch pinned AOSP cross-binutils
+        run: |
+          set -euxo pipefail
+          git init /tmp/aosp-gcc
+          git -C /tmp/aosp-gcc remote add origin https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git
+          git -C /tmp/aosp-gcc fetch --depth=1 origin 5e030eafe024784a73cdf47e6936ac0dbfc763dc
+          git -C /tmp/aosp-gcc checkout --detach FETCH_HEAD
       - name: Check defconfig input
         env:
           DEFCONFIG: ${{ inputs.defconfig || 'vendor/surya-miui14_defconfig' }}
@@ -57,15 +64,15 @@ jobs:
         run: |
           set -euxo pipefail
           clang --version
-          aarch64-linux-gnu-ld --version
-          args=(O="$GITHUB_WORKSPACE/out" ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-)
+          /tmp/aosp-gcc/bin/aarch64-linux-android-ld --version
+          args=(O="$GITHUB_WORKSPACE/out" ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=/tmp/aosp-gcc/bin/aarch64-linux-android- CROSS_COMPILE_ARM32=arm-linux-gnueabi-)
           make "${args[@]}" "$DEFCONFIG"
           set +e
           make -j2 "${args[@]}" Image.gz 2>&1 | tee "$GITHUB_WORKSPACE/kernel-build.log"
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -ne 0 ]; then
-            python3 -c 'from pathlib import Path; s=Path("kernel-build.log").read_text(errors="replace").splitlines(); print("::error::" + "%0A".join(s[-50:]).replace("%0A", "\n").replace("%", "%25").replace("\n", "%0A"))'
+            python3 -c 'from pathlib import Path; s=Path("kernel-build.log").read_text(errors="replace").splitlines(); errors=[x for x in s if "error:" in x.lower() or "relocation R_AARCH64" in x or "undefined reference" in x]; print("::error::" + "\n".join(errors[:15]+["--- end of log ---"]+s[-15:]).replace("%", "%25").replace("\n", "%0A"))'
             exit "$status"
           fi
       - name: Assemble deliberately non-flashable AnyKernel3 template
