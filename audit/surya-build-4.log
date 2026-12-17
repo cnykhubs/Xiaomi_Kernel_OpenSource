@@ -1,0 +1,146 @@
+make[1]: Entering directory '/tmp/surya-miui-build'
+  CHK     include/config/kernel.release
+  GEN     ./Makefile
+  UPD     include/config/kernel.release
+  CHK     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+  UPD     include/generated/utsrelease.h
+  Using /home/user/Xiaomi_Kernel_OpenSource as source for kernel
+  CHK     scripts/mod/devicetable-offsets.h
+  CHK     include/generated/timeconst.h
+  CHK     include/generated/bounds.h
+  CHK     include/generated/asm-offsets.h
+  CALL    /home/user/Xiaomi_Kernel_OpenSource/scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.o
+  CC      kernel/sys.o
+  CC      kernel/trace/trace.o
+  CC      drivers/base/firmware_class.o
+  AR      kernel/trace/built-in.o
+  CC      kernel/module.o
+  AR      drivers/base/built-in.o
+  CHK     kernel/config_data.h
+  AR      kernel/built-in.o
+  CC      drivers/platform/msm/gsi/gsi_dbg.o
+  AR      drivers/platform/msm/gsi/gsidbg.o
+  AR      drivers/platform/msm/gsi/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_usb.o
+  CC      drivers/platform/msm/ipa/ipa_clients/odu_bridge.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_mhi_client.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_uc_offload.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_wdi3.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_gsb.o
+  CC      drivers/platform/msm/ipa/ipa_clients/ipa_wigig.o
+  CC      drivers/platform/msm/ipa/ipa_clients/rndis_ipa.o
+  AR      drivers/platform/msm/ipa/ipa_clients/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal.o
+  CC      drivers/usb/gadget/function/f_gsi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_reg.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_fltrt.o
+  AR      drivers/usb/gadget/function/usb_f_gsi.o
+  AR      drivers/usb/gadget/function/built-in.o
+  AR      drivers/usb/gadget/built-in.o
+  AR      drivers/usb/built-in.o
+  CC      drivers/platform/msm/ipa/test/ipa_ut_framework.o
+  CC      drivers/platform/msm/ipa/test/ipa_test_example.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.o
+  CC      drivers/platform/msm/ipa/test/ipa_test_mhi.o
+/home/user/Xiaomi_Kernel_OpenSource/drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_hw_stats.c:234:12: warning: cast to smaller integer type 'int' from 'void *' [-Wvoid-pointer-to-int-cast]
+        int num = (int)(params);
+                  ^~~~~~~~~~~~~
+1 warning generated.
+  CC      drivers/platform/msm/ipa/ipa_v3/ipahal/ipahal_nat.o
+  AR      drivers/platform/msm/ipa/ipa_v3/ipahal/ipa_hal.o
+  AR      drivers/platform/msm/ipa/ipa_v3/ipahal/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa.o
+  CC      drivers/platform/msm/ipa/test/ipa_test_dma.o
+  CC      drivers/platform/msm/ipa/test/ipa_test_hw_stats.o
+  CC      drivers/platform/msm/ipa/test/ipa_pm_ut.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.o
+  CC      drivers/platform/msm/ipa/test/ipa_test_wdi3.o
+/home/user/Xiaomi_Kernel_OpenSource/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c:715:24: warning: cast to smaller integer type 'enum ipa_ip_type' from 'void *' [-Wvoid-pointer-to-enum-cast]
+        enum ipa_ip_type ip = (enum ipa_ip_type)file->private_data;
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/Xiaomi_Kernel_OpenSource/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c:811:24: warning: cast to smaller integer type 'enum ipa_ip_type' from 'void *' [-Wvoid-pointer-to-enum-cast]
+        enum ipa_ip_type ip = (enum ipa_ip_type)file->private_data;
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/Xiaomi_Kernel_OpenSource/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c:979:24: warning: cast to smaller integer type 'enum ipa_ip_type' from 'void *' [-Wvoid-pointer-to-enum-cast]
+        enum ipa_ip_type ip = (enum ipa_ip_type)file->private_data;
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/Xiaomi_Kernel_OpenSource/drivers/platform/msm/ipa/ipa_v3/ipa_debugfs.c:1050:24: warning: cast to smaller integer type 'enum ipa_ip_type' from 'void *' [-Wvoid-pointer-to-enum-cast]
+        enum ipa_ip_type ip = (enum ipa_ip_type)file->private_data;
+                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  AR      drivers/platform/msm/ipa/test/ipa_ut_mod.o
+  AR      drivers/platform/msm/ipa/test/built-in.o
+  CC      drivers/platform/msm/ipa/ipa_api.o
+4 warnings generated.
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_hdr.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_flt.o
+  CC      drivers/platform/msm/ipa/ipa_rm.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_rt.o
+  CC      drivers/platform/msm/ipa/ipa_rm_dependency_graph.o
+  CC      drivers/platform/msm/ipa/ipa_rm_peers_list.o
+  CC      drivers/platform/msm/ipa/ipa_rm_resource.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_dp.o
+  CC      drivers/platform/msm/ipa/ipa_rm_inactivity_timer.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_client.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_utils.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_nat.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_intf.o
+  CC      drivers/platform/msm/ipa/ipa_v3/teth_bridge.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_interrupts.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_wdi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_dma.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_mhi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_mhi.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_uc_ntn.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_hw_stats.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_pm.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_wdi3_i.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_odl.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_wigig_i.o
+  CC      drivers/platform/msm/ipa/ipa_v3/rmnet_ipa.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service_v01.o
+  CC      drivers/platform/msm/ipa/ipa_v3/ipa_qmi_service.o
+  CC      drivers/platform/msm/ipa/ipa_v3/rmnet_ipa_fd_ioctl.o
+  AR      drivers/platform/msm/ipa/ipa_common
+  AR      drivers/platform/msm/ipa/ipa_v3/ipat.o
+  AR      drivers/platform/msm/ipa/ipa_v3/built-in.o
+  AR      drivers/platform/msm/ipa/built-in.o
+  AR      drivers/platform/msm/built-in.o
+  AR      drivers/platform/built-in.o
+  AR      drivers/built-in.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.o
+  AR      built-in.o
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+security/selinux/avc.o: in function `avc_denied':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/avc.c:985:(.text+0xf08): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `selinux_enforcing' defined in .bss.rtic section in security/selinux/hooks.o
+security/selinux/hooks.o: in function `selinux_set_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:729:(.text+0x444): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1498): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1728): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_nlmsg_perm':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:5161:(.text+0x1950): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `selinux_enforcing' defined in .bss.rtic section in security/selinux/hooks.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1a28): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x23f8): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_get_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:608:(.text+0x26f4): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x2b50): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_sb_clone_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:1012:(.text+0x2c5c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x3008): additional relocation overflows omitted from the output
+make[1]: *** [/home/user/Xiaomi_Kernel_OpenSource/Makefile:1118: vmlinux] Error 1
+make[1]: Leaving directory '/tmp/surya-miui-build'
+make: *** [Makefile:146: sub-make] Error 2
+BUILD_EXIT=2

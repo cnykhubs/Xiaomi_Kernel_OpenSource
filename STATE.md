@@ -6,7 +6,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 - [done] Pastikan identitas dump, fstab, konfigurasi sebagian, daftar modul dan metadata boot; bukti ada di `Documentation/miui14-surya-v14.0.1-stock-audit.md`.
 - [done] Samakan opsi DM snapshot/BOW, ext4 ACL, zram writeback dan module force-unload yang didukung source dengan konfigurasi stock; generasi konfigurasi berhasil.
-- [doing] Build Proton Clang: build kedua gagal QRD duplicate labels; sesudah adaptasi label build ketiga berhasil mengompilasi QRD DTB tetapi gagal link vmlinux (CRC `gsi_write_channel_scratch` tidak dihasilkan, relokasi gagal). Genksyms sekarang menghasilkan CRC setelah deklarasi packed dipindah ke akhir union; build penuh ulang diperlukan, CRC modul stock belum diketahui.
+- [doing] Build Proton Clang: build kedua gagal QRD duplicate labels; sesudah adaptasi label build ketiga berhasil mengompilasi QRD DTB tetapi gagal link vmlinux (CRC `gsi_write_channel_scratch` tidak dihasilkan, relokasi gagal). Genksyms sekarang menghasilkan CRC setelah deklarasi packed dipindah ke akhir union; build keempat melewati error CRC, tetapi gagal pada relokasi SELinux `.bss.rtic`; CRC modul stock belum diketahui.
 - [todo] Bandingkan seluruh konfigurasi stock dan kandidat secara otomatis, bukan sampel.
 - [todo] Audit dan cocokkan DTB/DTBO yang dipilih perangkat terhadap dump.
 - [todo] Verifikasi sertifikat, vermagic, CRC simbol dan dependency modul stock terhadap kernel kandidat.
@@ -24,4 +24,4 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Ulangi build setelah perbaikan deklarasi union packed: pengujian object menghasilkan CRC `a60c09e6`, tetapi belum dibandingkan dengan modul stock. Periksa apakah error linker lain tetap terjadi, lalu validasi QRD DTB. Label PM8009 diganti agar tidak bertabrakan dengan TLMM; referensi QRD tetap pada PM8009 sesuai `gpios`, tetapi kesesuaian stock dan perangkat belum terbukti.
+Uji build setelah memindahkan RTIC BSS ke rentang kernel yang diinisialisasi: sebelumnya section diletakkan setelah debug sections di alamat nol dan di luar `_end`; build keempat gagal relokasi. Validasi layout, keamanan RTIC dan QRD DTB; CRC GSI belum dibandingkan stock. Label PM8009 diganti agar tidak bertabrakan dengan TLMM; referensi QRD tetap pada PM8009 sesuai `gpios`, tetapi kesesuaian stock dan perangkat belum terbukti.

@@ -220,7 +220,13 @@ SECTIONS
 	__pecoff_data_rawsize = ABSOLUTE(. - __initdata_begin);
 	_edata = .;
 
-	BSS_SECTION(0, 0, 0)
+	__bss_start = .;
+	.bss.rtic (NOLOAD) : {
+		RTIC_BSS
+	}
+	SBSS(0)
+	BSS(0)
+	__bss_stop = .;
 
 	. = ALIGN(PAGE_SIZE);
 	idmap_pg_dir = .;
@@ -245,9 +251,6 @@ SECTIONS
 
 	HEAD_SYMBOLS
 
-	.bss : {			/* bss segment		*/
-         RTIC_BSS
-	}
 }
 
 /*
