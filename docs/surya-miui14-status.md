@@ -409,3 +409,49 @@ berhasil menjalankan lima tes audit dan menghasilkan `RESULT: BLOCKED` pada
 config build 50080215516: dua opsi inline crypto stok tidak aktif/tersedia,
 wrapped key dan kompatibilitas data terenkripsi belum teruji. Keberhasilan job
 berarti pemeriksaan berjalan, **bukan** bahwa kernel aman untuk boot.
+
+### Stock embedded headers: targeted ABI investigation
+
+The checked-in stock `boot/kernel` contains a gzip-compressed Image with an
+embedded IKHEADERS XZ tar stream at decompressed offset `0x1194718`. The stream
+is 3,260,412 bytes, SHA-256
+`05c8b3586cd51fe45dbadc1ceaaa3452716a1a050d5de29fc591f2e1c7247d8a`,
+and has 8,567 tar entries. Its generated `utsrelease.h` identifies the stock
+`4.14.190-perf-g9365b7d6fb08` release. This is evidence about the supplied dump,
+not authentication of the firmware or a complete kernel source tree. Five tar
+members are symlinks, including absolute targets: **do not blindly extract**.
+
+Reproduce with Python 3.9+ (the output must not already exist):
+
+```sh
+python3 tools/surya-audit/test_extract_ikheaders.py -v
+python3 tools/surya-audit/test_compare_stock_headers.py -v
+python3 tools/surya-audit/extract-ikheaders.py \
+  stock-surya-V14.0.1.0.SJGMIXM/boot/kernel /tmp/surya-headers-audit.tar.xz
+python3 tools/surya-audit/compare-stock-headers.py \
+  /tmp/surya-headers-audit.tar.xz /path/to/build/.config
+```
+
+The extractor writes only the identified compressed stream and does not unpack
+its members. The comparison opens individual regular members, rejects links and
+duplicates for those members, and must only be used on a trusted, verified
+archive. With the locally generated candidate configuration, all 1,768 enabled
+stock ikconfig values agree with the archive's generated autoconf definitions.
+The selected `module`, `module_layout`, `modversion_info`, `kernel_param`,
+`kernel_symbol`, `tracepoint`, and `device` struct bodies match local text after
+comment removal and line trimming. The 14 CONFIG names directly present in
+`struct module` also have matching stock/candidate values. This does **not**
+compare preprocessed transitive types, compiler attributes, genksyms output,
+actual layouts, or CRCs; it does not explain the observed module CRC mismatch.
+
+A full brace-aware comparison finds that **`struct bio` differs**: stock has
+`bi_crypt_context` under `CONFIG_BLK_INLINE_ENCRYPTION` and its default-key
+field; the candidate has different PFK/default-key fields and lacks that stock
+field. An earlier exploratory comparison that reported these bodies identical
+was wrong: it stopped at the first nested `};`. This reinforces the existing
+FBE blocker, but does not alone establish the cause of any particular module CRC.
+The correct fix requires a coherent, reviewed encryption/storage implementation,
+not copying an isolated structure or enabling a missing config flag. The build
+run [50084815610](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50084815610)
+also completed successfully; a successful build does not remove these blockers.
+No flashable or safe-to-boot image is released, and the installer stays blocked.
