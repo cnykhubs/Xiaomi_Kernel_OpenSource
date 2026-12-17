@@ -90,3 +90,24 @@ workflow mirror GitLab sudah berhasil.
 * Boot, data dan keamanan: perbedaan versi kernel, ABI dan tanda tangan modul,
   binderfs, enkripsi, AVB serta layout boot dapat menyebabkan bootloop, gagal
   dekripsi atau kehilangan data. Jangan flash artefak eksperimental.
+
+## Lanjutan build dan batas keamanan
+
+Sampel `audio_apr.ko` stok (SHA-256
+`8a494fa1372706ccc4c1dc300ddbe93aeb18eff2f8439af76fbfe6670f1e7c87`)
+memuat `vermagic=4.14.190-perf-g9365b7d6fb08 SMP preempt mod_unload
+modversions aarch64` dan memiliki trailer tanda tangan modul. Source ini
+4.14.117. Mengubah LOCALVERSION tidak dapat mengubah angka sublevel 117, dan
+memalsukan nomor versi tidak menjamin CRC `MODVERSIONS`, ABI atau kunci tanda
+tangan modul. Karena itu nomor versi tidak dipalsukan.
+
+Binderfs, inline encryption dan driver J20C tidak diimplementasikan hanya
+dengan menambah opsi config: kode Kconfig yang diperlukan tidak ada di tree.
+Inline encryption yang salah berisiko merusak atau membuat data FBE tak dapat
+diakses. Sampai port lengkap dan validasi tersedia, installer tetap dinonaktifkan.
+
+Build dicoba melalui workflow dengan Proton Clang dari commit
+`9fb011b183fe7e69b04b873ef6533b4b077e3c5e`; workflow berjalan saat di-push.
+Mesin lokal tidak memiliki clang, bc, header OpenSSL maupun cross compiler;
+`apt-get update` gagal mengakses deb.debian.org. Hasil build Actions harus
+dilihat dari run aktual, tidak diasumsikan sukses.

@@ -1,6 +1,11 @@
 name: Experimental kernel build (not flashable)
 
 on:
+  push:
+    branches: [arena/320d4019-xiaomi-kernel-opensource]
+    paths:
+      - .github/workflows/experimental-kernel.yml
+      - arch/arm64/configs/vendor/surya-miui14_defconfig
   workflow_dispatch:
     inputs:
       defconfig:
@@ -22,9 +27,17 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-14 binutils-aarch64-linux-gnu binutils-arm-linux-gnueabi gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi bc bison flex libssl-dev libelf-dev make python3 zip
+      - name: Fetch pinned Proton Clang
+        run: |
+          set -euxo pipefail
+          git init /tmp/proton-clang
+          git -C /tmp/proton-clang remote add origin https://github.com/kdrag0n/proton-clang.git
+          git -C /tmp/proton-clang fetch --depth=1 origin 9fb011b183fe7e69b04b873ef6533b4b077e3c5e
+          git -C /tmp/proton-clang checkout --detach FETCH_HEAD
+          echo /tmp/proton-clang/bin >> "$GITHUB_PATH"
       - name: Check defconfig input
         env:
-          DEFCONFIG: ${{ inputs.defconfig }}
+          DEFCONFIG: ${{ inputs.defconfig || 'vendor/surya-miui14_defconfig' }}
         run: |
           set -eu
           case "$DEFCONFIG" in
@@ -33,14 +46,21 @@ jobs:
           test -f "arch/arm64/configs/$DEFCONFIG"
       - name: Configure and build Image.gz
         env:
-          DEFCONFIG: ${{ inputs.defconfig }}
+          DEFCONFIG: ${{ inputs.defconfig || 'vendor/surya-miui14_defconfig' }}
         run: |
           set -euxo pipefail
-          clang-14 --version
+          clang --version
           aarch64-linux-gnu-ld --version
-          args=(O="$GITHUB_WORKSPACE/out" ARCH=arm64 CC=clang-14 CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-)
+          args=(O="$GITHUB_WORKSPACE/out" ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi-)
           make "${args[@]}" "$DEFCONFIG"
-          make -j"$(nproc)" "${args[@]}" Image.gz
+          set +e
+          make -j2 "${args[@]}" Image.gz 2>&1 | tee "$GITHUB_WORKSPACE/kernel-build.log"
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
+            python3 -c 'from pathlib import Path; s=Path("kernel-build.log").read_text(errors="replace").splitlines(); print("::error::" + "%0A".join(s[-50:]).replace("%0A", "\n").replace("%", "%25").replace("\n", "%0A"))'
+            exit "$status"
+          fi
       - name: Assemble deliberately non-flashable AnyKernel3 template
         run: |
           set -euxo pipefail
@@ -52,6 +72,12 @@ jobs:
           chmod 755 /tmp/anykernel3/anykernel.sh
           (cd /tmp/anykernel3 && zip -qr "$GITHUB_WORKSPACE/AnyKernel3-NOT-FLASHABLE.zip" .)
           cp out/.config kernel-build.config
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kernel-build-log
+          path: kernel-build.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: experimental-kernel-not-flashable
