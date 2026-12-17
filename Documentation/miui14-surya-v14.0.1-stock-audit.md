@@ -17,6 +17,15 @@ This is an initial static audit against the corrected dump, not proof of boot, e
 
 ## Further source comparison
 
+* Stock `bootRE/ikconfig` has `CONFIG_ZRAM_WRITEBACK=y` and
+  `CONFIG_MIUI_ZRAM_MEMORY_TRACKING=y`, unlike the old, incorrect dump.
+  `CONFIG_ZRAM_WRITEBACK` is implemented here and is now requested in the
+  defconfig; configuration generation confirms it is enabled. The stock
+  MIUI-specific memory tracking symbol is not defined in this source. The
+  fstab specifies `zramsize=1073741824` but not a backing-device argument;
+  whether stock userspace configures one elsewhere and whether the existing
+  writeback code matches stock remain unverified. No runtime test has run.
+
 * The corrected stock `ikconfig` has `CONFIG_EXT4_FS_POSIX_ACL=y`. The
   previously generated config had it disabled. This branch now requests it in
   `sdmsteppe-perf_defconfig`; a fresh configuration generation confirmed it
