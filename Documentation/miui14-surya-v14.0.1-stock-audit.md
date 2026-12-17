@@ -162,6 +162,36 @@ python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.conf
 This is a comparison tool, not a compatibility test. The stock ikconfig has since been imported; see the complete comparison below. Unit tests exercise parser and CLI edge cases with
 synthetic files; they do not test the kernel or ROM.
 
+## Imported init and candidate encryption/checkpoint interfaces
+
+The imported stock `boot/ramdisk/init` is an AArch64 ELF binary. Its printable
+strings include `checkpoint=fs`, `checkpoint=block`, `wrappedkey`,
+`wrappedkey_v0`, `fileencryption=`, `inlinecrypt_optimized`, and the message
+`Kernel does not support checkpoint=disable:[n]%, trying without.` These
+strings show code or data exists in this binary, not that a particular branch
+runs on this device or that the listed option is passed to the kernel. In
+particular, the actual target fstab uses `inlinecrypt`, not
+`inlinecrypt_optimized`; do not substitute one for the other.
+
+The candidate F2FS parser accepts `checkpoint=enable` and
+`checkpoint=disable` literally, but rejects a `disable:[n]%` suffix. The init
+string suggests a possible fallback path, but strings alone cannot establish
+when it is taken, whether it is safe for this ROM's OTA rollback, or what
+mount calls occur. Likewise, candidate `CONFIG_PFK_WRAPPED_KEY_SUPPORTED` is
+`n`. In this tree the only references found to that symbol are its Kconfig
+entry and two other boards' defconfigs; merely enabling that flag is not
+evidence that wrapped keys, stock ioctl sequences or on-disk data will work.
+See `audit/surya-userspace-static.log` for the bounded static evidence. The
+vold/keymaster implementations, encryption policy and real device behavior
+remain unverified. Do not format data or fake support for an unknown mount
+option.
+
+Stock `STATIC_USERMODEHELPER=y` with an empty path differs from candidate
+`n`. The candidate `kernel/umh.c` shows that an empty static path causes
+`call_usermodehelper_exec` to return without launching a helper. Changing this
+is security- and behavior-sensitive; assess the ROM's helper dependencies and
+test instead of automatically flipping the option based only on a config diff.
+
 ## Binary DT and boot cross-check
 
 The imported `boot/kernel` is exactly one gzip stream with no trailing bytes

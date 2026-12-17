@@ -1,0 +1,51 @@
+Stock init file SHA256:
+76ca188b2c60e98e158c446ba9b4a8b4dd4c3ef8561cf55bb12f90cbeb2f06db  stock-surya-V14.0.1.0.SJGMIXM/boot/ramdisk/init
+Stock init literal evidence (strings only):
+checkpoint=fs
+checkpoint=block
+inlinecrypt_optimized
+fileencryption=
+wrappedkey_v0
+wrappedkey
+Kernel does not support checkpoint=disable:[n]%, trying without.
+Candidate F2FS checkpoint parser:
+			name = match_strdup(&args[0]);
+			if (!name)
+				return -ENOMEM;
+
+			if (strlen(name) == 6 &&
+					!strncmp(name, "enable", 6)) {
+				clear_opt(sbi, DISABLE_CHECKPOINT);
+			} else if (strlen(name) == 7 &&
+					!strncmp(name, "disable", 7)) {
+				set_opt(sbi, DISABLE_CHECKPOINT);
+			} else {
+				kvfree(name);
+				return -EINVAL;
+			}
+			kvfree(name);
+Candidate wrapped-key option references outside generated audit:
+arch/arm64/configs/vendor/sm8150_defconfig:783:CONFIG_PFK_WRAPPED_KEY_SUPPORTED=y
+arch/arm64/configs/vendor/sm8150-perf_defconfig:696:CONFIG_PFK_WRAPPED_KEY_SUPPORTED=y
+security/pfe/Kconfig:28:config PFK_WRAPPED_KEY_SUPPORTED
+Candidate usermode helper:
+	if (!sub_info)
+		goto out;
+
+	INIT_WORK(&sub_info->work, call_usermodehelper_exec_work);
+
+#ifdef CONFIG_STATIC_USERMODEHELPER
+	sub_info->path = CONFIG_STATIC_USERMODEHELPER_PATH;
+#else
+	sub_info->path = path;
+#endif
+	sub_info->argv = argv;
+	}
+
+	/*
+	 * If there is no binary for us to call, then just return and get out of
+	 * here.  This allows us to set STATIC_USERMODEHELPER_PATH to "" and
+	 * disable all call_usermodehelper() calls.
+	 */
+	if (strlen(sub_info->path) == 0)
+		goto out;
