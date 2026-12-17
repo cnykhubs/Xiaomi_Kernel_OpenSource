@@ -52,6 +52,31 @@ This is an initial static audit against the corrected dump, not proof of boot, e
   overlay chosen on the actual phone; preserve the corrected dump's images and
   determine selection before replacing any DTB/DTBO.
 
+## Additional ROM interface checks
+
+* The corrected stock `init.target.rc` explicitly `insmod`s
+  `qca_cld3_wlan.ko`, `exfat.ko`, and `mi_memory.ko` at boot. A matching
+  `modules.load` entry alone does not mean these modules can load on this
+  kernel. The exact modules need signature, vermagic, symbol CRC and runtime
+  checks. WLAN/SD-card/MIUI memory interfaces cannot be declared working.
+* That init file grants access to vibrator calibration nodes `cali`,
+  `cali_save`, `f0_save`, `osc_save` and `osc_cali` beneath I2C device 3-005a.
+  In this tree `drivers/misc/aw8624_haptic/aw8624.c` declares four of those
+  attributes, but no `cali_save`. This is a concrete interface difference,
+  not proof that this driver is selected or that a missing chmod stops boot.
+  Do not invent an alias: semantics, actual DT binding, binary access patterns
+  and permissions of the stock J20C driver must be checked first.
+* Correct stock `ikconfig` reports `CONFIG_ARM64_TAGGED_ADDR_ABI=y`. This
+  checkout does not expose that symbol and searches did not find the tagged
+  address control prctls; it does contain some address-untagging helpers.
+  Those helpers alone are not proof of equivalent Android userspace ABI.
+  The necessary backport and runtime expectations remain to be assessed.
+* The corrected stock `ikconfig` reports `CONFIG_ARM64_SW_TTBR0_PAN=y`, while
+  the generated config currently leaves it disabled. The source contains that
+  Kconfig option. It changes sensitive ARM64 user-access behavior, so it has
+  not been switched solely on the basis of the name; review with the upstream
+  ARM64 changes and perform build and device testing before alignment.
+
 ## Reproducible complete configuration comparison
 
 `scripts/compare-kconfig.py` compares the full stock `bootRE/ikconfig` with a
