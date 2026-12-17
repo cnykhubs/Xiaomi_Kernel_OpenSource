@@ -625,3 +625,11 @@ reference* paths to differing shared definitions. For example it traces
 `module_layout -> module -> trace_event_call -> perf_event -> task_struct ->
 thread_info`. These paths help prioritize investigation but are not proof that
 each type's change independently causes a CRC mismatch or unsafe execution.
+
+The read-only FBE workflow now accepts a completed experimental build run ID
+when manually dispatched, records that ID in its report, and otherwise retains
+its pinned default. This allows the config of the new PAN-enabled build to be
+audited rather than silently reusing an older artifact. A local audit of the
+PAN-enabled *generated config* still reports `RESULT: BLOCKED` for the same
+missing inline-crypto options and unvalidated wrapped-key/data compatibility;
+this is not yet a report from the in-progress full build.

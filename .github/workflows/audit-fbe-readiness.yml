@@ -9,6 +9,12 @@ on:
       - tools/surya-audit/test_fbe_readiness.py
       - stock-surya-V14.0.1.0.SJGMIXM/vendor/etc/fstab.default
   workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: 'Completed experimental build run ID to audit'
+        required: true
+        default: '50080215516'
+        type: string
 
 permissions:
   actions: read
@@ -26,17 +32,20 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: experimental-kernel-not-flashable
-          run-id: 50080215516
+          run-id: ${{ inputs.build_run_id || '50080215516' }}
           github-token: ${{ github.token }}
           path: audit
       - name: Report blockers (not a safety certification)
+        env:
+          BUILD_RUN_ID: ${{ inputs.build_run_id || '50080215516' }}
         run: |
           set -u
+          printf 'source build run: %s\n' "$BUILD_RUN_ID" > fbe-readiness-report.txt
           set +e
           python3 tools/surya-audit/check-fbe-readiness.py \
             stock-surya-V14.0.1.0.SJGMIXM/vendor/etc/fstab.default \
             stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig \
-            audit/kernel-build.config > fbe-readiness-report.txt 2>&1
+            audit/kernel-build.config >> fbe-readiness-report.txt 2>&1
           status=$?
           set -e
           cat fbe-readiness-report.txt
