@@ -7,12 +7,12 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - [done] Pastikan identitas dump, fstab, konfigurasi sebagian, daftar modul dan metadata boot; bukti ada di `Documentation/miui14-surya-v14.0.1-stock-audit.md`.
 - [done] Samakan opsi DM snapshot/BOW, ext4 ACL, zram writeback dan module force-unload yang didukung source dengan konfigurasi stock; generasi konfigurasi berhasil.
 - [done] Build inkremental Proton Clang `Image.gz-dtb` berhasil (exit 0), log `audit/surya-build-5.log`; beberapa warning DTC tetap ada. Ini bukan bukti kompatibilitas atau keamanan flash.
-- [doing] Bandingkan seluruh konfigurasi stock dan kandidat secara otomatis, bukan sampel.
-- [todo] Audit dan cocokkan DTB/DTBO yang dipilih perangkat terhadap dump.
-- [todo] Verifikasi sertifikat, vermagic, CRC simbol dan dependency modul stock terhadap kernel kandidat.
-- [todo] Audit dan implementasikan kompatibilitas enkripsi `ice,wrappedkey`, keymaster, vold, fscrypt dan storage, termasuk data yang sudah ada.
-- [todo] Audit ABI ARM64 tagged address, binderfs, fs-verity, incremental FS dan interface vibrator MIUI.
-- [todo] Uji boot, unlock, driver, OTA dan suspend pada perangkat yang dapat dipulihkan; belum ada perangkat yang terhubung.
+- [blocked] Diff config lengkap: ikconfig target dapat dibaca sebagai halaman terpotong, tetapi file mentah lengkap belum tersedia lokal dan akses langsung ke host GitLab dari sandbox dibatasi; comparator membutuhkan file lengkap.
+- [blocked] Pencocokan DTB/DTBO terpilih: identitas pilihan bootloader perangkat dan biner stock belum tersedia lokal; warning DTC dan perubahan QRD perlu dicocokkan serta diuji.
+- [blocked] Sertifikat, vermagic, CRC dan dependency modul: biner modul stock belum tersedia lokal untuk pemeriksaan; kompatibilitas signer dan CRC belum terbukti.
+- [blocked] Enkripsi `ice,wrappedkey`: perilaku vold/keymaster dan policy data perangkat belum terbukti; implementasi spekulatif berisiko kehilangan data. Analisis awal di dokumentasi audit.
+- [blocked] ABI tagged address, binderfs, fs-verity, incremental FS dan vibrator: perbedaan diketahui, tetapi implementasi/persyaratan userspace lengkap serta pengujian perangkat belum tersedia; lihat audit.
+- [blocked] Uji boot, unlock, driver, OTA dan suspend: perangkat yang dapat dipulihkan dan backup belum tersedia.
 
 ## Temuan dan batasan
 
@@ -24,4 +24,4 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Ambil ikconfig stock lengkap dari dump target dan jalankan scripts/compare-kconfig.py terhadap konfigurasi kandidat; jangan menganggap sampel sebagai diff lengkap. Setelah itu lanjutkan DT, modul, ABI dan enkripsi; perubahan RTIC/QRD dan CRC GSI memerlukan verifikasi perangkat serta stock.
+Sediakan file ikconfig stock lengkap, biner modul dan DT/DTBO dari dump target di workspace serta bukti pemilihan DT perangkat; jalankan comparator, analisis biner dan lanjutkan audit sesuai checklist. Jangan flash atau format data tanpa backup dan persetujuan.
