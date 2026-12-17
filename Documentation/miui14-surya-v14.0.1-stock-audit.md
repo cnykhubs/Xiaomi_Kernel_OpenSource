@@ -652,3 +652,29 @@ behavior would create a new, untested configuration and could break tracing.
 No Kconfig change was made. Evidence and commands are recorded in
 `audit/surya-debugfs-tracing-static.log`; actual stock implementation and
 runtime behavior remain unknown.
+
+### Batched stock config alignment
+
+The user requested that supported adjustments be made together. The following
+values are `y` in the imported stock ikconfig and have been enabled together
+in `vendor/sdmsteppe-perf_defconfig`: `BPF_JIT`, `BPF_JIT_ALWAYS_ON`,
+`NETFILTER_XT_TARGET_DSCP`, `UTS_NS`, `VETH`, `INPUT_JOYSTICK`,
+`JOYSTICK_XPAD`, `USB_CONFIGFS_F_UAC2`, and `USB_CONFIGFS_F_UVC`. The
+generated config confirms all nine are enabled. In particular, always-on JIT
+is a security and behavior choice matching the named stock setting, not proof
+that this older tree has the same BPF ABI or JIT implementation as stock.
+
+A seven-option exploratory build and a final nine-option `Image.gz-dtb modules`
+build both completed with warnings. The final build and complete generated
+config are recorded in `audit/surya-batch-defconfig-build.log` and
+`audit/surya-batch-candidate.config`. The comparison with stock is
+`audit/surya-batch-stock-config-diff.tsv`: 205 textual differences remain,
+including unavailable/renamed options. Of 11,588 vmlinux/module exports shared
+with the previous baseline, zero CRCs changed; seven exports were added.
+`module_layout` remains `0x984aa0ed` versus stock `0x6968ee15`, and
+`audit/surya-stock-vs-batch-module-crcs.tsv` still records 1,469 mismatches,
+1,167 matches and 53 absent among stock import entries. No stock modules were
+loaded or re-signed and no runtime, USB, joystick or BPF behavior was tested.
+The same five pre-existing NVMe/target modifications remained in the worktree;
+the related config is disabled. A successful build is **not** proof of boot
+or data safety.

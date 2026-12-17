@@ -1,0 +1,450 @@
+make[1]: Entering directory '/tmp/surya-psi-build'
+  GEN     ./Makefile
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/tmp/surya-psi-build'
+make[1]: Entering directory '/tmp/surya-psi-build'
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig Kconfig
+  CHK     include/config/kernel.release
+  GEN     ./Makefile
+  CHK     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+  Using /home/user/Xiaomi_Kernel_OpenSource as source for kernel
+  CHK     scripts/mod/devicetable-offsets.h
+  CHK     include/generated/timeconst.h
+  CHK     include/generated/bounds.h
+  CHK     include/generated/asm-offsets.h
+  CALL    /home/user/Xiaomi_Kernel_OpenSource/scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+  CC      kernel/bpf/core.o
+  AR      kernel/bpf/built-in.o
+  GZIP    kernel/config_data.gz
+  CHK     kernel/config_data.h
+  UPD     kernel/config_data.h
+  CC      kernel/configs.o
+  AR      kernel/built-in.o
+  CC      net/core/sysctl_net_core.o
+  AR      net/core/built-in.o
+  CC      drivers/input/joystick/xpad.o
+  AR      drivers/input/joystick/built-in.o
+  AR      drivers/input/built-in.o
+  AR      net/built-in.o
+  AR      drivers/built-in.o
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.o
+  AR      built-in.o
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+  KSYM    .tmp_kallsyms1.o
+  KSYM    .tmp_kallsyms2.o
+  LD      vmlinux
+  SORTEX  vmlinux
+  SYSMAP  System.map
+  OBJCOPY arch/arm64/boot/Image
+  Building modules, stage 2.
+  MODPOST 10 modules
+  GZIP    arch/arm64/boot/Image.gz
+  DTC     arch/arm64/boot/dts/qcom/apq8016-sbc.dtb
+  DTC     arch/arm64/boot/dts/qcom/apq8096-db820c.dtb
+  DTC     arch/arm64/boot/dts/qcom/ipq8074-hk01.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8916-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8992-bullhead-rev-101.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8994-angler-rev-101.dtb
+  DTC     arch/arm64/boot/dts/qcom/msm8996-mtp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150-rumi.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150-qrd.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150p-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sm6150p-idp.dtb
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150p-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-usbc-minidp-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sm6150-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sm6150-cmd-mode-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155p-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+  DTC     arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb
+  DTC     arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155p-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+  DTC     arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb
+  DTC     arch/arm64/boot/dts/qcom/qcs610-iot.dtb
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-star.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (reg_format): "reg" property in /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21 has invalid length (4 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@0
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@1
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@4
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@5
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@20
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/sa6155p-v2-adp-air.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,cnss-qca-converged/chip_cfg@1/mhi_channels/mhi_chan@21
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (reg_format): "reg" property in /soc/camera-ir-led@0 has invalid length (4 bytes) (#address-cells == 1, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/qcs610-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/qcs410-iot.dtb
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/qcs410-iot.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-rumi.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  CAT     arch/arm64/boot/Image.gz-dtb
+make[1]: Leaving directory '/tmp/surya-psi-build'
+c7d6edf051c7f91a3dc3002bd3cbea67f67ca613f48590ee2835e0a60aef1543  /tmp/surya-psi-build/arch/arm64/boot/Image.gz-dtb
+BUILD_EXIT=0
