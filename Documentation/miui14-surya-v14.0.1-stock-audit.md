@@ -2,7 +2,7 @@
 
 The user corrected the stock dump to [Android-Dumps/poco/surya](https://gitlab.com/Android-Dumps/poco/surya). Its default branch is **V14.0.1.0.SJGMIXM**; its README identifies Android 12 and kernel 4.14.190. This is not the V14.0.2.0.SJGMIXM dump used in the [previous audit](miui14-surya-stock-compatibility.md). Do not transfer results between these ROMs without verification.
 
-This is an initial static audit against the corrected dump, not proof of boot, encrypted-data access, OTA or hardware compatibility. No device testing or kernel build has been performed.
+This is an initial static audit against the corrected dump, not proof of boot, encrypted-data access, OTA or hardware compatibility. An incremental `Image.gz-dtb` build succeeded; no device testing has been performed. See `STATE.md` and `audit/surya-build-5.log`.
 
 ## Confirmed stock data and comparison
 
@@ -14,6 +14,27 @@ This is an initial static audit against the corrected dump, not proof of boot, e
 * The corrected stock configuration has module signature enforcement, SHA-512 and MODVERSIONS. The generated current config has these too, but the stock module signature certificate, version magic, symbol CRCs and dependency graph have not been compared. Stock modules may fail to load against a rebuilt kernel. Do not disable signature enforcement, force-load modules or claim compatibility merely because these config flags match.
 * The [stock boot image metadata](https://gitlab.com/Android-Dumps/poco/surya/-/raw/V14.0.1.0.SJGMIXM/boot/img_info) reports gzip, boot image page size 4096, DTB size 3274651, and `androidboot.usbcontroller=a600000.dwc3`. The command line and DTB size differ from the wrong dump. Boot image page size is a packaging property; preserve this ROM's own metadata when a boot image is eventually assembled.
 * The stock config enables binderfs, fs-verity, incremental FS and F2FS inline encryption. The corresponding Kconfig symbols are absent from the current source. Whether each is exercised by this ROM requires further investigation; absence does not by itself prove a boot failure.
+
+## Fstab option boundary and checkpoint audit
+
+The columns in `boot/ramdisk/fstab.default` matter. For the `/data` line,
+`reserve_root=32768`, `resgid=1065`, `fsync_mode=nobarrier`, `discard`, and
+`inlinecrypt` are in the **mount-options** column. In this source,
+`fs/f2fs/super.c` recognizes the first four F2FS-specific options, including
+`fsync_mode=nobarrier`, but does not recognize `inlinecrypt`. `noatime`,
+`nosuid`, and `nodev` are VFS flags, not evidence of F2FS parser support.
+Parser recognition is not proof of correct filesystem or encryption behavior.
+
+By contrast, `quota`, `fileencryption=ice`, `wrappedkey` and `checkpoint=fs`
+are in the **fs_mgr flags** column. Do not assert that the literal
+`checkpoint=fs` is passed to F2FS. The candidate F2FS parser accepts only
+`checkpoint=enable` or `checkpoint=disable`, and has checkpoint handling and
+`F2FS_IOC_WRITE_CHECKPOINT`; the requested defconfig also contains
+`CONFIG_QUOTA=y` and `CONFIG_DM_BOW=y`. None of that establishes that this
+ROM's fs_mgr/vold uses the same mount/remount and rollback protocol or that OTA
+rollback works. Likewise `quota` in fs_mgr flags does not alone prove which
+quota mount flags or syscalls vold uses. Stock binary tracing, matching actual
+on-disk features, and safe device tests remain necessary.
 
 ## Further source comparison
 
