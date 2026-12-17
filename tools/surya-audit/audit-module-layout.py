@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from collections import deque
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPECTED_ARCHIVE = '05c8b3586cd51fe45dbadc1ceaaa3452716a1a050d5de29fc591f2e1c7247d8a'
@@ -33,17 +34,21 @@ def read_symtypes(path):
     return result
 
 
-def reachable(types, root):
+def reference_paths(types, root):
     if root not in types:
         raise ValueError('symbol absent from symtypes: ' + root)
-    result, pending = set(), [root]
+    paths, pending = {root: [root]}, deque([root])
     while pending:
-        name = pending.pop()
-        if name in result:
-            continue
-        result.add(name)
-        pending.extend(REFS.findall(types.get(name, '')))
-    return result
+        name = pending.popleft()
+        for dependency in REFS.findall(types.get(name, '')):
+            if dependency not in paths:
+                paths[dependency] = paths[name] + [dependency]
+                pending.append(dependency)
+    return paths
+
+
+def reachable(types, root):
+    return set(reference_paths(types, root))
 
 
 def extract_regular(archive, dest):
@@ -77,6 +82,7 @@ def main():
     parser.add_argument('archive', type=Path, help='verified XZ from extract-ikheaders.py')
     parser.add_argument('build_dir', type=Path, help='configured candidate O= directory')
     parser.add_argument('--show-types', action='store_true', help='print changed type definitions')
+    parser.add_argument('--show-paths', action='store_true', help='print shortest reference paths')
     args = parser.parse_args()
     archive, build = args.archive.resolve(), args.build_dir.resolve()
     try:
@@ -135,12 +141,16 @@ def main():
             if results['stock'][0] != stock_crc:
                 raise ValueError('stock reconstruction does not match module CRC; do not interpret differences')
             a, b = results['stock'][1], results['candidate'][1]
-            ac, bc = reachable(a, 'module_layout'), reachable(b, 'module_layout')
+            ap, bp = reference_paths(a, 'module_layout'), reference_paths(b, 'module_layout')
+            ac, bc = set(ap), set(bp)
             print('reachable type references: stock=%d candidate=%d' % (len(ac), len(bc)))
             print('shared changed definitions:')
             for name in sorted(ac & bc):
                 if a.get(name) != b.get(name):
                     print(' ', name)
+                    if args.show_paths:
+                        print('    stock path:    ', ' -> '.join(ap[name]))
+                        print('    candidate path:', ' -> '.join(bp[name]))
                     if args.show_types:
                         print('    stock:    ', a.get(name, '<absent>'))
                         print('    candidate:', b.get(name, '<absent>'))

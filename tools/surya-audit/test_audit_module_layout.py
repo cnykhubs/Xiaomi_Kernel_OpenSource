@@ -32,6 +32,12 @@ class ModuleLayoutAuditTest(unittest.TestCase):
         self.assertEqual(audit.reachable(types, 'module_layout'),
                          {'module_layout', 's#one', 's#unknown'})
 
+    def test_shortest_reference_path(self):
+        types = {'module_layout': 'module_layout s#a * s#b *',
+                 's#a': 's#a s#b *', 's#b': 's#b s#target *'}
+        self.assertEqual(audit.reference_paths(types, 'module_layout')['s#target'],
+                         ['module_layout', 's#b', 's#target'])
+
     def test_missing_root(self):
         with self.assertRaises(ValueError):
             audit.reachable({}, 'module_layout')

@@ -575,3 +575,53 @@ the module-layout reconstruction is `049b4cb9`, still different from stock
 `6968ee15`. A full build and its module report must be checked separately. The
 change must not be interpreted as resolving any storage, module, hardware, or
 boot blocker; the installer remains deliberately disabled.
+
+#### Module ABI reference triage and dependency paths
+
+A second header screen examined eleven paths associated with the transitive
+module-layout investigation. This uses the same simple comment-removal and
+line-trimming heuristic as the earlier encryption header screen; it does not
+prove identical preprocessor output or source implementations. Results, in
+number of whole header texts matching the stock archive out of these eleven:
+
+| Reference tree at pinned commit | Matching headers |
+| --- | ---: |
+| LineageOS surya `0eb6e1b55bf716318866b9aad99e893357dbf201` (18.1) | 7/11 |
+| LineageOS surya `1e8108ad1ad01d73738f49fe287dd521370fec73` (19.1) | 6/11 |
+| LineageOS surya `f0755bef30a9a411c225586ede67794396665ccb` (20) | 5/11 |
+| LineageOS surya `068edb95794506f44242c83a0971c1e794828d07` (21) | 4/11 |
+| Ardjlon surya `1cc1ca76dcd1ee4d5c2dc9394079ff12b775a42c` | 4/11 |
+| ArrowOS-Devices surya `62e5abb62caa1f300c158f4f2d2b09920bc9cf63` | 5/11 |
+| xiaomi-surya `557eb775fff7aadeb8e9e7ca46aae7e4c91086d4` | 5/11 |
+| AOSPA surya `ffac37dec2e9b9f39279c722b5f20ad050936d7f` | 4/11 |
+| HinohArata surya `d5fa98245924edd1235215598c38ea7f99ba97d3` | 3/11 |
+
+This is a small, selected sample, **not a ranking of safety or proof of stock
+source provenance**. In the 18.1 reference (its Makefile says 4.14.246),
+`module.h`, `fs.h`, `blkdev.h` and `sched.h` still differ from stock. For
+example, stock `sched.h` has `ravg.proc_load`, missing in that reference; the
+reference also has the previously noted `struct module` GPL-symbol field and
+lacks stock `CONFIG_UFSTW`'s queue field. Do not wholesale transplant it.
+
+To reproduce the eleven-header screen for that reference:
+
+```bash
+set -o pipefail
+ref=0eb6e1b55bf716318866b9aad99e893357dbf201
+mkdir -p /tmp/surya-ref18/include/linux /tmp/surya-ref18/arch/arm64/include/asm
+for p in include/linux/module.h include/linux/pm.h include/linux/cgroup-defs.h \
+  include/linux/fs.h include/linux/cred.h include/linux/trace_events.h \
+  include/linux/blk_types.h include/linux/fscrypt.h include/linux/blkdev.h \
+  include/linux/sched.h arch/arm64/include/asm/thread_info.h; do
+  gh api "repos/LineageOS/android_kernel_xiaomi_surya/contents/$p?ref=$ref" \
+    --jq '.content' | base64 -d > "/tmp/surya-ref18/$p" || exit 1
+done
+python3 tools/surya-audit/compare-reference-headers.py \
+  /tmp/surya-headers-audit.tar.xz /tmp/surya-ref18 --profile module-layout
+```
+
+`audit-module-layout.py --show-paths` now displays shortest *textual symtypes
+reference* paths to differing shared definitions. For example it traces
+`module_layout -> module -> trace_event_call -> perf_event -> task_struct ->
+thread_info`. These paths help prioritize investigation but are not proof that
+each type's change independently causes a CRC mismatch or unsafe execution.
