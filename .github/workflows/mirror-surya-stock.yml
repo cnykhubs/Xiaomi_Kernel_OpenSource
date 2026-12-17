@@ -35,11 +35,21 @@ jobs:
             echo 'Destination already exists; refusing to overwrite it.' >&2
             exit 1
           fi
-          git clone --depth 1 --branch V14.0.1.0.SJGMIXM \
-            https://gitlab.com/Android-Dumps/poco/surya.git "$RUNNER_TEMP/surya-stock"
+          # Include sanitized public clone diagnostics in the annotation so a
+          # failed run can be understood even without access to raw log files.
+          if ! git clone --depth 1 --branch V14.0.1.0.SJGMIXM \
+              https://gitlab.com/Android-Dumps/poco/surya.git "$RUNNER_TEMP/surya-stock" \
+              >"$RUNNER_TEMP/surya-clone.log" 2>&1; then
+            detail="$(tail -c 2000 "$RUNNER_TEMP/surya-clone.log")"
+            detail="${detail//'%'/'%25'}"
+            detail="${detail//$'\r'/'%0D'}"
+            detail="${detail//$'\n'/'%0A'}"
+            echo "::error title=Stock clone failed::$detail"
+            exit 1
+          fi
           source_commit="$(git -C "$RUNNER_TEMP/surya-stock" rev-parse HEAD)"
           if [[ "$source_commit" != 47617823f73a3288ee5d42c611e0e22a339512ab ]]; then
-            echo "Unexpected source commit: $source_commit; refusing to copy." >&2
+            echo "::error::Unexpected source commit: $source_commit; refusing to copy."
             exit 1
           fi
           test -s "$RUNNER_TEMP/surya-stock/bootRE/ikconfig"
@@ -49,7 +59,7 @@ jobs:
           # No files are silently omitted or transformed into LFS pointers.
           oversized="$(find "$RUNNER_TEMP/surya-stock" -path "$RUNNER_TEMP/surya-stock/.git" -prune -o -type f -size +100000000c -print -quit)"
           if [[ -n "$oversized" ]]; then
-            echo "GitHub's 100 MB per-file limit prevents a complete regular-Git copy: $oversized" >&2
+            echo "::error::A stock file exceeds GitHub's 100 MB regular Git limit; no files were imported."
             exit 1
           fi
           mkdir -p "$dest"
