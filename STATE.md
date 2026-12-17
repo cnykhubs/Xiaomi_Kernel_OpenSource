@@ -20,8 +20,8 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - Source F2FS tidak mengenali opsi mount `inlinecrypt`; belum diketahui bagaimana fs_mgr ROM meneruskannya. Jangan tambahkan opsi no-op atau menurunkan enkripsi.
 - ROM memuat modul audio dan WLAN stock; konfigurasi kandidat menegakkan signature dan MODVERSIONS. Identitas signer dan ABI modul belum dibandingkan.
 - Source stock ikconfig bisa dilihat lewat fetch halaman, namun file lengkap dan biner stock belum tersedia lokal di workspace. Perbandingan 34 simbol hanyalah sampel.
-- Build bersih pertama menghasilkan `audit/surya-config.log` dan `audit/surya-build.log`; gagal saat host tools: `/usr/bin/ld: cannot find -lcrypto`. `HOSTLDFLAGS` tidak dipakai oleh link host satu file dalam `scripts/Makefile.host`; coba taruh `-L/tmp/kernel-deps/lib` pada `HOSTCC`. Belum ada build sukses atau uji perangkat.
+- Build bersih pertama menghasilkan `audit/surya-config.log` dan `audit/surya-build.log`; gagal saat host tools: `/usr/bin/ld: cannot find -lcrypto`. `HOSTLDFLAGS` tidak dipakai oleh link host satu file dalam `scripts/Makefile.host`; solusi `-L/tmp/kernel-deps/lib` pada `HOSTCC` melewati error tersebut. Build percobaan kedua masih berjalan sebagai PID 84237 saat diperiksa; output `audit/surya-build-2.log`, exit status belum diketahui. Belum ada build sukses atau uji perangkat.
 
 ## Langkah berikutnya
 
-Lanjutkan build Proton Clang dari output sementara dengan menambahkan jalur library crypto ke HOSTCC; rekam hasil.
+Tunggu build yang sudah berjalan PID 84237, jangan memulai duplikat; cek log dan hasil image, lalu catat exit/error.
