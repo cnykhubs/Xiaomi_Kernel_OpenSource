@@ -662,9 +662,9 @@ The incompatibility is broader than enabling two Kconfig symbols. In the stock
 IKHEADERS, `include/uapi/linux/fscrypt.h` contains v2-policy, add/remove key
 ioctl, and hardware-wrapped-key flag definitions. Stock headers also contain
 inline-crypto, block-crypto, and keyslot raw-secret derivation interfaces. The
-candidate lacks eight corresponding markers in the selected files (seven files
-are absent or lack the given path; `include/linux/fscrypt.h` exists but lacks
-its selected marker). This is a **raw source-token inventory**: a missing file
+candidate lacks eight corresponding markers in the selected files (seven marker
+checks refer to absent paths; `include/linux/fscrypt.h` exists but lacks its
+selected marker). This is a **raw source-token inventory**: a missing file
 or token in a selected path does not prove absence elsewhere, and a marker does
 not establish an implemented or safe code path. It also does not tell us which
 policy is actually used on this phone's `/data`.
@@ -699,3 +699,7 @@ The inventory returns exit 1 for `BLOCKED` and also for `INCONCLUSIVE`, because
 matching markers alone cannot certify safety. Workflow
 `audit-fscrypt-interfaces.yml` runs this check read-only. The installer remains
 blocked; do not boot the candidate against existing data.
+
+Inventory workflow [50097768297](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50097768297)
+completed its tests and produced the expected `BLOCKED` report. The successful
+workflow result means the inventory ran, not that the blocker was resolved.
