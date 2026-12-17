@@ -1,0 +1,46 @@
+# Surya MIUI 14 stock compatibility audit
+
+This audit compares the source at `7a68d2621` (4.14.156 with partial
+4.14.157 backports) and `arch/arm64/configs/vendor/sdmsteppe-perf_defconfig`
+with the supplied **Surya Global V14.0.2.0.SJGMIXM, Android 12** dump. It
+is a static source review, not proof that a built kernel boots or can unlock
+existing data. No source or configuration changes are made by this audit.
+
+Stock inputs:
+
+* [boot/ramdisk/fstab.qcom](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/boot/ramdisk/fstab.qcom)
+* [boot/img_info](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/boot/img_info)
+
+## Findings
+
+| Stock requirement or observation | Source / defconfig observation | Assessment |
+| --- | --- | --- |
+| `/data`: F2FS, `inlinecrypt`, `fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized` | `fs/f2fs/super.c` has no `inlinecrypt` mount token; unknown tokens return `-EINVAL`. `fs/crypto/policy.c` rejects a policy version other than 0; `fs/crypto/keyinfo.c` rejects contexts other than format V1. | **Blocking mismatch:** v2 is not implemented by this fscrypt code. If userspace passes `inlinecrypt` unmodified to F2FS, the mount also fails. How this ROM's fs_mgr passes the flag has not been verified. Do not accept the option as a no-op or change the policy to v1: that would not implement the stock encryption format. |
+| `/data`: key directory `/metadata/vold/metadata_encryption` | The defconfig enables `CONFIG_DM_DEFAULT_KEY`; `drivers/md/dm-default-key.c` implements target version 1.0.0 and accepts exactly four arguments (`mode key dev_path start`), using Qualcomm's legacy inline encryption interface. | **Needs verification:** the dump entry indicates a metadata-encryption setup, but neither the target arguments the stock vold actually sends nor the on-disk encryption layout have been verified. Merely enabling this target does not establish compatibility. |
+| `/data`: `reserve_root=32768,resgid=1065,fsync_mode=nobarrier`, quota and filesystem checkpoint | The F2FS parser recognizes the first three options, including the `nobarrier` value. Defconfig enables F2FS and quota; F2FS has a `checkpoint=enable/disable` parser. | Source-level evidence only; the stock fs_mgr flags and checkpoint behavior must be tested end-to-end. |
+| `/system`, `/system_ext`, `/product`, `/vendor`: ext4, logical partitions and AVB | Defconfig enables ext4, device mapper and dm-verity/FEC. | Components exist; this does not verify first-stage partition creation, verity keys, device tree, or the built configuration. |
+| `/metadata`, `/cache`, `/vendor/dsp`, `/mnt/vendor/persist`: ext4; firmware and removable storage: vfat | Defconfig enables ext4 and vfat. | Filesystem drivers are configured; mount options, block nodes and security labels remain to be tested. |
+| Zram: `zramsize=50%,zram_backingdev_size=512M` | `CONFIG_ZRAM=y`; `CONFIG_ZRAM_WRITEBACK` is absent from the defconfig and its Kconfig default is `n`. | Backing-device writeback is likely unavailable with this defconfig; verify the generated `.config` and stock init/vold behavior before changing it. Zram itself is enabled. |
+| UFS sysfs path includes `1d84000.ufshc`; USB controller command line is `a600000.dwc3` | Qualcomm UFS, UFS ICE and DWC3 MSM are enabled; `atoll.dtsi` and `atoll-usb.dtsi` contain corresponding controller addresses. | Address and configuration evidence only; the actual selected DTB/DTBO and driver operation are not validated. |
+| Boot image reports gzip, page size 4096 and offsets in `boot/img_info` | These are boot image packaging properties, not proof of the kernel's memory page size or DTB selection. | Preserve the stock packaging parameters when constructing an image; no image has been built or inspected. |
+
+## Required work before claiming MIUI 14 compatibility
+
+1. Identify and integrate a complete, compatible fscrypt v2 and optimized
+   inline-encryption implementation, including key lifecycle, F2FS integration,
+   block layer and Qualcomm UFS ICE; verify compatibility with existing stock
+   data and stock userspace. The dump's fstab specifies the required behavior
+   but does not itself supply a matching implementation.
+2. Verify the exact stock vold default-key target protocol and metadata
+   encryption format. A target with the same name is not enough.
+3. Compare the actual stock DTB/DTBO, generated kernel configuration, boot image
+   and vendor module interfaces; check checkpoint and zram behavior.
+4. Build with the requested `sdmsteppe-perf_defconfig` and Proton Clang when
+   build testing is authorized. Test on a recoverable device with backups,
+   including boot, first-stage mounts, AVB, `/data` unlock after reboot and
+   credential changes, file I/O, checkpoint/OTA, USB and UFS. Never format
+   `/data` as a compatibility test without explicit authorization.
+
+Stock kernel binary and runtime logs have not been analyzed here. The fstab and
+image metadata are necessary evidence but cannot prove the ROM boots, or that
+existing encrypted user data can be decrypted.
