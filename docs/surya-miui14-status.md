@@ -279,3 +279,17 @@ atau memalsukan CRC untuk memaksa modul stok masuk.
 Parser audit memiliki lima tes otomatis untuk membaca CRC modul stok, kasus
 cocok/mismatch/missing, release yang berbeda, file ELF terpotong, dan entri
 simbol duplikat yang bertentangan. Tes tersebut tidak menggantikan uji runtime.
+
+Untuk membatasi hipotesis penyebab mismatch `module_layout`, dibandingkan
+`include/linux/module.h` source awal dengan tree referensi LineageOS 4.14.246
+commit `1e8108ad1ad01d73738f49fe287dd521370fec73`: referensi LineageOS
+memiliki field `using_gplonly_symbols` pada `struct module` yang tidak ada di
+tree ini. Itu **bukan bukti** bahwa field tersebut adalah satu-satunya penyebab
+CRC stok berbeda, karena source stok 4.14.190 belum tersedia dan config,
+header serta dependensi lain juga memengaruhi genksyms. Tidak ada field yang
+ditambahkan atau CRC dipalsukan berdasarkan perbandingan ini.
+
+Run [50077284002](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50077284002)
+menjalankan kelima tes parser dan inspeksi artifact dengan sukses. Workflow
+inspeksi mengambil artifact dari run yang dipin; artifact GitHub dapat
+kedaluwarsa, jadi kegagalan unduh di kemudian hari bukan bukti CRC berubah.
