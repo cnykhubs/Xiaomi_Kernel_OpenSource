@@ -769,3 +769,25 @@ used that same build config and returned `RESULT: BLOCKED`: the two stock
 inline-crypto options are missing, and wrapped-key and existing-data behavior
 remain unvalidated. CI success is not on-device validation; installer remains
 non-flashable and no candidate is approved for booting.
+
+### Binder transaction log: device-name lifetime
+
+The experimental binder port's transaction log kept `proc->context->name` as a
+borrowed pointer. For binderfs devices that name is dynamically allocated and
+freed when the device/proc references are released, whereas entries in the
+fixed-size transaction logs can remain readable afterward. This creates a
+potential use-after-free when the log is printed. The fix stores a bounded copy
+inside each log entry and bounds the `%s` read even if a lockless log slot is
+being rewritten. Failed-transaction entry copies include the owned array. This
+changes only kernel-internal diagnostic storage, not the binder UAPI; it uses
+additional memory for both 32-entry logs, and very long legacy names can be
+truncated. It is not a proof that the existing lockless logging scheme has no
+other data races.
+
+`test_binder_log_lifetime.py` compiles the actual entry declaration and name
+write with host stubs and AddressSanitizer; it frees the original name, checks
+that normal and copied entries retain it, and checks the output remains bounded
+for an unterminated slot. This tests the lifetime fix in isolation, not the
+running kernel, concurrent transaction-log writers/readers, or device use.
+The full kernel build is tracked separately; FBE/ABI remain blocked and the
+installer remains deliberately non-flashable.
