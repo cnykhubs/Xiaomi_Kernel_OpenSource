@@ -728,3 +728,23 @@ allocation end expressions correct. These are **static checks**, not runtime,
 namespace-concurrency, fault-injection or security validation. A full build is
 required separately. Binderfs remains experimental, and none of these fixes
 resolves the FBE/ABI blockers or authorizes booting or flashing.
+
+### Binderfs: rejected remount must not mutate options
+
+A further code audit found `binderfs_remount()` passed the live `mount_opts`
+directly to a parser that resets and modifies fields before it may return an
+error. Thus an invalid remount, or a forbidden stats-mode change, could return
+an error while still changing the live `max` option. The fix parses into a
+local structure, validates stats mode, then publishes the options under the
+same mutex used by device allocation. `show_options` takes a locked snapshot.
+This preserves the existing parser defaults and stats-mode restriction; it does
+not implement new mount semantics.
+
+A host harness compiles the **actual remount function** with stubbed kernel
+helpers and a deterministic parser, and checks that parse failure and rejected
+stats change preserve the old options, a successful remount commits new
+options, and the mutex is balanced. The pre-fix function compiled but failed
+the rejected-remount assertion; the fixed function passes. The harness does not
+exercise the actual parser, kernel VFS, locking races or a mounted binderfs.
+Full kernel build and runtime validation remain required. FBE/ABI blockers and
+the no-boot/no-flash decision remain unchanged.

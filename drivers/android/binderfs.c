@@ -320,19 +320,23 @@ static int binderfs_parse_mount_opts(char *data,
 
 static int binderfs_remount(struct super_block *sb, int *flags, char *data)
 {
-	int prev_stats_mode, ret;
+	int ret;
 	struct binderfs_info *info = sb->s_fs_info;
+	struct binderfs_mount_opts opts;
 
-	prev_stats_mode = info->mount_opts.stats_mode;
-	ret = binderfs_parse_mount_opts(data, &info->mount_opts);
+	/* A rejected remount must not change the live mount options. */
+	ret = binderfs_parse_mount_opts(data, &opts);
 	if (ret)
 		return ret;
 
-	if (prev_stats_mode != info->mount_opts.stats_mode) {
+	mutex_lock(&binderfs_minors_mutex);
+	if (info->mount_opts.stats_mode != opts.stats_mode) {
+		mutex_unlock(&binderfs_minors_mutex);
 		pr_err("Binderfs stats mode cannot be changed during a remount\n");
-		info->mount_opts.stats_mode = prev_stats_mode;
 		return -EINVAL;
 	}
+	info->mount_opts = opts;
+	mutex_unlock(&binderfs_minors_mutex);
 
 	return 0;
 }
@@ -340,11 +344,15 @@ static int binderfs_remount(struct super_block *sb, int *flags, char *data)
 static int binderfs_show_mount_opts(struct seq_file *seq, struct dentry *root)
 {
 	struct binderfs_info *info;
+	struct binderfs_mount_opts opts;
 
 	info = root->d_sb->s_fs_info;
-	if (info->mount_opts.max <= BINDERFS_MAX_MINOR)
-		seq_printf(seq, ",max=%d", info->mount_opts.max);
-	if (info->mount_opts.stats_mode == STATS_GLOBAL)
+	mutex_lock(&binderfs_minors_mutex);
+	opts = info->mount_opts;
+	mutex_unlock(&binderfs_minors_mutex);
+	if (opts.max <= BINDERFS_MAX_MINOR)
+		seq_printf(seq, ",max=%d", opts.max);
+	if (opts.stats_mode == STATS_GLOBAL)
 		seq_printf(seq, ",stats=global");
 
 	return 0;
