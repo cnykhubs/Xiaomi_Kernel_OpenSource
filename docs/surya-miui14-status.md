@@ -1,100 +1,92 @@
-# Status awal port surya ke MIUI 14
+# Status port surya ke MIUI 14
 
-Ini bukan kernel yang terverifikasi atau siap di-flash. Jangan flash artefak
-workflow. Perubahan dilakukan di branch sesi, tanpa mengubah branch asal.
+**Belum siap di-flash.** Source, driver, ABI modul, layout flash dan toolchain
+belum tervalidasi untuk MIUI 14. Tidak ada DTS/driver yang diubah. Branch
+sumber tetap tidak diubah.
 
-## Yang diketahui dari checkout
+## Referensi dan versi
 
-* Makefile menyatakan Linux 4.14.117; ini versi source, **bukan** versi boot
-  stok MIUI 14.
-* Tidak ada defconfig bernama surya di `arch/arm64/configs`. Ada
-  `vendor/atoll_defconfig` dan `vendor/atoll-perf_defconfig`, tetapi belum
-  terbukti mana yang tepat untuk perangkat/build stok. Keduanya mengaktifkan
-  IKCONFIG, modul, dan Android binder IPC; ini adalah fakta konfigurasi repo,
-  bukan hasil perbandingan dengan stok.
-* Belum ada perubahan defconfig, DTS, atau driver. DTB/DTBO stok belum tersedia
-  dan layout boot belum diverifikasi. Tidak ada klaim bahwa kernel ini dapat
-  menggunakan modul vendor stok atau menjalankan Android 12.
+`stock-surya-V14.0.1.0.SJGMIXM/PROVENANCE.md` mencatat asal dan SHA-256
+komponen terpilih dari direktori yang diberikan pengguna. Ini adalah komponen
+hasil ekstraksi, bukan `boot.img` orisinal. `scripts/extract-ikconfig` pada
+`boot/kernel` berhasil dan identik byte demi byte dengan `bootRE/ikconfig`.
 
-## Data stok yang diperlukan
+Baris `Linux version` dari kernel gzip yang didekompresi:
 
-Akses ke dump GitLab yang diberikan gagal dari lingkungan ini. Sediakan
-`boot.img` dari V14.0.1.0.SJGMIXM, serta `dtbo.img` dan, jika terpisah,
-`dtb.img`/partisi vendor boot yang relevan. Jangan memasukkan image proprietary
-ke Git. Sertakan sumber dan checksum SHA-256 untuk memastikan versinya. Jangan
-anggap `boot.img` menyertakan DTB tanpa memeriksa layout yang sebenarnya.
-
-Pada mesin yang memiliki berkas tersebut, percobaan awal:
-
-```sh
-sha256sum boot.img
-scripts/extract-ikconfig boot.img > stock.config
+```text
+Linux version 4.14.190-perf-g9365b7d6fb08 (builder@non-pangu-pod-h3gst) (clang version 10.0.7 for Android NDK, GNU ld (binutils-2.27-bd24d23f) 2.27.0.20170315) #1 SMP PREEMPT Wed Feb 15 16:46:27 CST 2023
 ```
 
-Jika ekstraksi gagal, itu **tidak membuktikan** IKCONFIG nonaktif: image mungkin
-perlu di-unpack/dekompresi, format kompresinya tidak didukung, atau image rusak.
-Gunakan alat unpack boot yang tepercaya untuk memeriksa header dan mendapatkan
-kernel, lalu ulangi `scripts/extract-ikconfig` pada kernel yang di-unpack.
-Ekstrak/dekompresi kernel sesuai formatnya dan cari `Linux version` dalam image
-hasil dekompresi (misalnya `strings <kernel-yang-sudah-didekompresi> | grep -F
-'Linux version '`). Catat seluruh baris dan asal image; jangan menyimpulkan
-versi dari source repo. Jika tidak ditemukan, laporkan sebagai tidak diketahui.
+Source repo adalah 4.14.117. Perbedaan versi dan config tidak menunjukkan
+bahwa menyalin beberapa opsi akan menjamin kompatibilitas. Referensi `img_info`
+menunjukkan kernel gzip dan komponen `dtb.img` terpisah, tetapi metadata ini
+masih perlu divalidasi terhadap boot image lengkap. DTB yang diekstrak disimpan
+sebagai referensi; DTBO utuh tidak ditemukan pada direktori yang diberikan,
+yang berisi overlay hasil ekstraksi. Jangan menganggapnya setara dtbo.img.
 
-Setelah defconfig perangkat yang benar teridentifikasi, jalankan `make
-ARCH=arm64 O=<output> <defconfig>` dengan toolchain yang sesuai untuk
-menghasilkan `.config` lengkap, kemudian bandingkan menggunakan
-`python3 scripts/diffconfig stock.config <output>/.config`. Defconfig mentah
-hanya berisi sebagian opsi: perbandingan langsung dengannya dapat menyesatkan.
-Evaluasi opsi yang tidak tersedia pada source Android 10 secara terpisah; jangan
-langsung menyalin simbol yang tidak dikenal.
+## Perbandingan config
 
-## Workflow eksperimental
+Stock mengaktifkan `ARCH_SM6150` dan `ARCH_SDMMAGPIE`; di repo,
+`vendor/sdmsteppe-perf_defconfig` adalah kandidat karena memiliki kedua opsi
+tersebut, bukan bukti bahwa file ini defconfig asli surya. Sebagai pembanding,
+`vendor/atoll-perf_defconfig` memakai `ARCH_ATOLL` dan `ARCH_SDMMAGPIE`.
 
-Jalankan `Experimental kernel build (not flashable)` secara manual dan masukkan
-path defconfig yang ada relatif ke `arch/arm64/configs`. Workflow mencoba
-clang-14 dan GNU cross-binutils di Ubuntu 22.04; toolchain ini belum terbukti
-cocok. Build belum dijalankan atau diuji. Log Actions memuat error asli bila
-build gagal. Workflow hanya menargetkan `Image.gz`, tidak membangun DTB/DTBO,
-dan jika berhasil mengemas template AnyKernel3 yang sengaja langsung keluar
-dengan error, tanpa melakukan flash. Itu **bukan installer yang siap dipakai**.
+Metode: `make O=/tmp/surya-config-check ARCH=arm64
+vendor/sdmsteppe-perf_defconfig`, lalu `python3 scripts/diffconfig
+/tmp/surya-config-check/.config stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig`.
+Konfigurasi diresolusi dengan compiler host yang tersedia, bukan clang stok;
+252 baris diff mencakup simbol yang hanya ada pada salah satu tree, nilai
+berubah dan opsi turunan. Itu bukan jumlah opsi yang aman untuk disalin.
+Perbedaan penting (kandidat -> stok):
 
-Sebelum membuat installer fungsional perlu memverifikasi format kernel, letak
-DTB (termasuk kemungkinan DTB terlampir pada kernel), partisi/slot boot,
-AVB, modul, dan mempertahankan DTB/DTBO stok. Tidak menyertakan file DTB pada
-ZIP saja tidak menjamin DTB stok terjaga jika DTB berada di dalam kernel lama.
-Penggantian installer yang dinonaktifkan memerlukan keputusan dan pengujian
-lanjutan; tidak dilakukan dalam perubahan ini.
+* `BUILD_ARM64_APPENDED_DTB_IMAGE`: y -> n; `ANDROID_LOW_MEMORY_KILLER`:
+  y -> n; `PSI`: n -> y; `DEBUG_FS` dan `DYNAMIC_DEBUG`: y -> n.
+* `BPF_JIT`, `BLK_WBT`, `DM_SNAPSHOT`, `DM_BOW`, dan `ZRAM_WRITEBACK`:
+  n -> y. Perubahan ini perlu pengujian dengan userspace stok.
+* `EXT4_FS_ENCRYPTION`: y -> n, tetapi tree ini dan stok juga berbeda dalam
+  implementasi inline encryption. Jangan menyimpulkan kompatibilitas enkripsi
+  atau mengubahnya hanya berdasarkan satu simbol.
+* Stok memiliki `ANDROID_BINDERFS`, `BLK_INLINE_ENCRYPTION`,
+  `TOUCHSCREEN_NT36xxx_HOSTDL_SPI_J20C`, dan `AW8624_HAPTIC_J20C`; simbol
+  Kconfig tersebut tidak ditemukan di source ini. Kandidat memakai varian
+  touchscreen dan haptic berbeda. Ini potensi ketidakcocokan substantif,
+  bukan sekadar perbedaan config.
+* Kedua config mengaktifkan `MODVERSIONS`, `MODULE_SIG_FORCE`, dan
+  `MODULE_SIG_ALL`. Menyamakan flag **tidak** menyamakan CRC ABI atau kunci
+  signing; modul vendor stok dapat ditolak, sekalipun kernel berhasil boot.
+
+## Defconfig eksperimental
+
+`vendor/surya-miui14_defconfig` disalin dari kandidat sdmsteppe-perf dan hanya
+menyesuaikan subset opsi umum yang ada di source ini: DTB appended off,
+LMK lama off, dynamic debug off, PSI, task delay accounting, BPF JIT,
+writeback throttling, dm snapshot/BOW, dan zram writeback on. File config hasil
+`make` berhasil dihasilkan secara lokal; perbandingan dengan stock tersisa 233
+baris. `DEBUG_FS` tetap y pada config hasil resolusi karena dipilih dependensi;
+tidak dipaksa mati. Konfigurasi ini belum diuji di build penuh atau perangkat.
+Tidak ada penghapusan/perubahan DTS, driver atau fitur enkripsi dilakukan.
+
+## Workflow dan keterbatasan
+
+`Experimental kernel build (not flashable)` menggunakan defconfig eksperimental
+sebagai default dan mencoba clang-14/GNU binutils Ubuntu. Ini bukan toolchain
+stok clang 10.0.7/binutils 2.27, dan belum terbukti cocok. Workflow hanya
+membangun Image.gz, tidak membangun DTB/DTBO; ZIP AnyKernel3 yang dihasilkan
+sengaja menolak instalasi. Tidak menyertakan DTB dalam ZIP tidak membuktikan
+DTB stok tetap utuh. Perlu validasi partisi, AVB, DTB/DTBO, modul, ramdisk dan
+format boot sebelum membuat installer yang dapat mem-flash. Build belum diuji.
+
+Workflow `Mirror selected stock boot images` sebelumnya gagal dengan `HTTP
+Error 429: Too Many Requests` dari GitLab, bahkan setelah retry. Referensi di
+atas diambil dari direktori GitHub yang diberikan pengguna, bukan klaim bahwa
+workflow mirror GitLab sudah berhasil.
 
 ## Risiko
 
-* Kamera: driver, ABI dan modul vendor dapat tidak cocok.
-* Fingerprint dan sensor: driver, firmware, modul, HAL atau konfigurasi DT
-  dapat tidak cocok.
-* Charging: driver, kontrol daya/thermal dan konfigurasi DT dapat tidak cocok;
-  kegagalan bisa berdampak pada keselamatan perangkat.
-* Boot/keamanan: format boot, DTB/DTBO, AVB, enkripsi dan modul vendor tidak
-  terverifikasi; bootloop atau kehilangan data mungkin terjadi.
-
-## Mirror image stok lewat Actions
-
-Workflow `Mirror selected stock boot images` mencoba mengakses dump GitLab
-publik pada ref yang diberikan, meresolusi ref ke commit, dan mencari hanya
-`boot.img`, `dtbo.img`, `dtb.img`, serta `vendor_boot.img`. `boot.img` wajib;
-yang lain opsional. Jika nama yang sama ditemukan lebih dari sekali, akses
-GitLab gagal, atau boot.img tidak ada, workflow berhenti tanpa commit. Unduhan
-dibatasi 90 MiB per file karena batas objek GitHub; Git LFS pointer tidak
-diterima sebagai image. Hasilnya dikomit ke `stock-dump/V14.0.1.0.SJGMIXM/`
-dengan manifest asal, ukuran, SHA-256 dan commit dump. File biner stok dapat
-memiliki batasan redistribusi/lisensi; image tersebut tidak otomatis diverifikasi
-asli atau cocok hanya karena berhasil diunduh. Mengubah branch ini tidak
-mengubah branch sumber `surya-q-oss`.
-
-Workflow berjalan saat file workflow atau skrip mirrornya dipush ke branch
-sesi, dan dapat dipicu manual jika GitHub mengizinkan workflow dispatch. Ia
-memerlukan Actions diaktifkan dan izin `contents: write` untuk push; runner
-GitHub harus dapat menjangkau GitLab publik. Jika GitHub menolak akses/push,
-periksa log Actions dan pengaturan izin repository.
-
-Run Actions 50044221558 gagal dengan `HTTP Error 429: Too Many Requests`
-dari GitLab. Skrip memakai retry terbatas dan `Retry-After` bila tersedia;
-rate limit dari GitLab tetap dapat menghalangi mirror.
+* Kamera, fingerprint, dan sensor: driver/HAL, firmware, modul serta DT dapat
+  berbeda. Touchscreen dan haptic stok memiliki simbol J20C yang tidak ada.
+* Charging/thermal: driver dan DT tidak tervalidasi; kerusakan atau kondisi
+  termal tidak aman mungkin terjadi.
+* Boot, data dan keamanan: perbedaan versi kernel, ABI dan tanda tangan modul,
+  binderfs, enkripsi, AVB serta layout boot dapat menyebabkan bootloop, gagal
+  dekripsi atau kehilangan data. Jangan flash artefak eksperimental.

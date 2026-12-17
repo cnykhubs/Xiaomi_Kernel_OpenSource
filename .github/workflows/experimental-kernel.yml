@@ -4,7 +4,8 @@ on:
   workflow_dispatch:
     inputs:
       defconfig:
-        description: 'Existing arm64 defconfig path, e.g. vendor/atoll-perf_defconfig (not verified for surya)'
+        description: 'Existing arm64 defconfig path (experimental, not verified for surya)'
+        default: 'vendor/surya-miui14_defconfig'
         required: true
         type: string
 
