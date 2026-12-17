@@ -7,6 +7,7 @@ on:
       - .github/workflows/experimental-kernel.yml
       - Makefile
       - scripts/**
+      - certs/**
       - packaging/**
       - tools/surya-audit/**
       - drivers/**
@@ -50,6 +51,8 @@ jobs:
           git -C /tmp/aosp-gcc remote add origin https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9.git
           git -C /tmp/aosp-gcc fetch --depth=1 origin 5e030eafe024784a73cdf47e6936ac0dbfc763dc
           git -C /tmp/aosp-gcc checkout --detach FETCH_HEAD
+      - name: Verify stock certificate and module signature
+        run: tools/surya-audit/verify-stock-signature.sh
       - name: Check defconfig input
         env:
           DEFCONFIG: ${{ inputs.defconfig || 'vendor/surya-miui14_defconfig' }}
@@ -76,6 +79,20 @@ jobs:
             python3 -c 'from pathlib import Path; s=Path("kernel-build.log").read_text(errors="replace").splitlines(); errors=[x for x in s if "error:" in x.lower() or "relocation R_AARCH64" in x or "undefined reference" in x]; print("::error::" + "\n".join(errors[:15]+["--- end of log ---"]+s[-15:]).replace("%", "%25").replace("\n", "%0A"))'
             exit "$status"
           fi
+      - name: Verify stock certificate was embedded in built Image.gz
+        run: |
+          set -eu
+          openssl x509 -in certs/surya-miui14-module.x509.pem -outform DER -out /tmp/surya-stock-module-cert.der
+          gzip -dc out/arch/arm64/boot/Image.gz > /tmp/surya-built-Image
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          image = Path('/tmp/surya-built-Image').read_bytes()
+          cert = Path('/tmp/surya-stock-module-cert.der').read_bytes()
+          count = image.count(cert)
+          if count != 1:
+              raise SystemExit('Expected exactly one copy of the stock certificate in the built Image; found %d' % count)
+          print('Verified stock certificate in built Image at offset %#x' % image.find(cert))
+          PYCODE
       - name: Compare stock module version CRCs (diagnostic only)
         run: |
           set -u

@@ -24,8 +24,13 @@ AFLAGS_system_certificates.o := -I$(srctree)
 quiet_cmd_extract_certs  = EXTRACT_CERTS   $(patsubst "%",%,$(2))
       cmd_extract_certs  = scripts/extract-cert $(2) $@ || ( rm $@; exit 1)
 
+ifneq ($(SYSTEM_TRUSTED_KEYS_FILENAME),)
 ifeq ($(CONFIG_SYSTEM_TRUSTED_KEYS),"verity.x509.pem")
 SYSTEM_TRUSTED_KEYS_SRCPREFIX := $(srctree)/certs/
+else ifeq ($(filter /%,$(SYSTEM_TRUSTED_KEYS_FILENAME)),)
+# Resolve relative key paths against the source tree in O= builds.
+SYSTEM_TRUSTED_KEYS_SRCPREFIX := $(srctree)/
+endif
 endif
 
 targets += x509_certificate_list
