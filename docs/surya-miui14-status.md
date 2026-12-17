@@ -810,3 +810,15 @@ binderfs operates correctly on-device. Host tests compile the actual guard with
 stubs for 255/256 boundaries and check source ordering and cleanup; kernel
 ioctl, allocation pressure, and runtime behavior still need testing. The
 independent FBE and module-ABI blockers remain.
+
+The full candidate build [50110318951](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50110318951)
+completed successfully after the log-lifetime and UAPI overflow fixes, including
+the host/AddressSanitizer regression tests. The audio module report is still
+27/41 matching, 14 different, none missing; the candidate release is
+`4.14.117-perf-g990b847c4`. Diagnostic
+[50112940579](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50112940579)
+matched the reconstructed module-layout CRCs against that build's report.
+FBE audit [50112940522](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50112940522)
+used the same build config and returned `RESULT: BLOCKED` for missing inline
+crypto and unvalidated wrapped keys/existing data. No runtime validation or
+safe-to-boot image resulted; the installer is still disabled.
