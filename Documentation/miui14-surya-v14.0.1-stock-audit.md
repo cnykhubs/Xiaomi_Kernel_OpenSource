@@ -633,3 +633,22 @@ firmware or automatic module-loading paths, or imply boot safety. The stock
 audio and WLAN module, signing, DT and encryption blockers remain. The same
 five pre-existing modifications in disabled NVMe/target drivers were present
 during the build; runtime remains untested.
+
+### Why DEBUG_FS cannot be aligned by a defconfig toggle
+
+Stock ikconfig records `TRACING=y`, `FTRACE=y`, `EVENT_TRACING=y` and
+`DEBUG_FS=n`. The candidate records tracing enabled as well but
+`DEBUG_FS=y`. In a temporary copy of the generated candidate config, setting
+`DEBUG_FS=n` and running `olddefconfig` restored `DEBUG_FS=y`: candidate
+`kernel/trace/Kconfig` has `TRACING` select `DEBUG_FS`. This is a concrete
+Kconfig difference, not evidence that stock tracing is disabled.
+
+Candidate `tracing_init_dentry()` also calls `debugfs_create_automount`;
+the `!CONFIG_DEBUG_FS` stub returns `ERR_PTR(-ENODEV)` while that caller only
+checks for a null return. The forced configuration cannot reach that path as
+currently configured, and this static observation alone is not a runtime bug
+report. Removing the select without porting and validating tracing/debugfs
+behavior would create a new, untested configuration and could break tracing.
+No Kconfig change was made. Evidence and commands are recorded in
+`audit/surya-debugfs-tracing-static.log`; actual stock implementation and
+runtime behavior remain unknown.

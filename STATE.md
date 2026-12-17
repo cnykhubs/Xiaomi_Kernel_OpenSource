@@ -75,3 +75,5 @@ User menyatakan source stock tambahan tidak tersedia. Lanjutkan memakai source d
 - ExFAT stock dan salinan modul kandidat yang ditandatangani memiliki alias `fs-exfat` dan string opsi pilihan (codepage, iocharset, namecase, errors, discard) yang sama; `audit/surya-exfat-static-comparison.log`. Ini petunjuk implementasi, bukan bukti dukungan, kompatibilitas format on-disk, atau uji mount.
 
 - STATIC_USERMODEHELPER stock y path kosong: tree kandidat dengan opsi tersebut tidak menjalankan `call_usermodehelper`, termasuk request_module lewat kernel; itu tidak melarang modprobe eksplisit oleh init. Defconfig diselaraskan dengan stock, build exit 0, 241 diff config tersisa; `audit/surya-umh-*`, `audit/surya-current-*`. Uji perangkat dan jalur driver tetap dibutuhkan.
+
+- DEBUG_FS root-cause audit berdasarkan ikconfig stock: stock TRACING=y, DEBUG_FS=n; tree kandidat TRACING memilih DEBUG_FS secara wajib. Memaksa DEBUG_FS=n pada salinan config lalu `olddefconfig` mengembalikannya y. Source tracing juga memakai debugfs automount; jangan hapus `select` tanpa port/audit tracefs menyeluruh. Bukti `audit/surya-debugfs-tracing-static.log`.

@@ -1,0 +1,67 @@
+Target: V14.0.1.0.SJGMIXM ikconfig; candidate generated config after UMH alignment
+=== stock/candidate values ===
+-- stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig
+# CONFIG_DEBUG_FS is not set
+CONFIG_EVENT_TRACING=y
+CONFIG_TRACING=y
+CONFIG_FTRACE=y
+-- audit/surya-current-candidate.config
+CONFIG_DEBUG_FS=y
+CONFIG_EVENT_TRACING=y
+CONFIG_TRACING=y
+CONFIG_FTRACE=y
+=== config experiment ===
+scripts/config --file temporary-copy -d DEBUG_FS; make olddefconfig (no source modifications)
+CONFIG_DEBUG_FS=y
+CONFIG_TRACING=y
+=== candidate forcing rule ===
+	bool
+	select DEBUG_FS
+	select RING_BUFFER
+	select STACKTRACE if STACKTRACE_SUPPORT
+	select TRACEPOINTS
+	select NOP_TRACER
+	select BINARY_PRINTF
+	select EVENT_TRACING
+	select TRACE_CLOCK
+
+config GENERIC_TRACER
+	bool
+=== candidate tracefs init assumes debugfs ===
+struct dentry *tracing_init_dentry(void)
+{
+	struct trace_array *tr = &global_trace;
+
+	/* The top level trace array uses  NULL as parent */
+	if (tr->dir)
+		return NULL;
+
+	if (WARN_ON(!tracefs_initialized()) ||
+		(IS_ENABLED(CONFIG_DEBUG_FS) &&
+		 WARN_ON(!debugfs_initialized())))
+		return ERR_PTR(-ENODEV);
+
+	/*
+	 * As there may still be users that expect the tracing
+	 * files to exist in debugfs/tracing, we must automount
+	 * the tracefs file system there, so older tools still
+	 * work with the newer kerenl.
+	 */
+	tr->dir = debugfs_create_automount("tracing", NULL,
+					   trace_automount, NULL);
+	if (!tr->dir) {
+		pr_warn_once("Could not create debugfs directory 'tracing'\n");
+		return ERR_PTR(-ENOMEM);
+	}
+
+	return NULL;
+}
+=== debugfs-off stub ===
+static inline struct dentry *debugfs_create_automount(const char *name,
+					struct dentry *parent,
+					struct vfsmount *(*f)(void *),
+					void *data)
+{
+	return ERR_PTR(-ENODEV);
+}
+The stub is static evidence only. Do not remove select without an audited tracing implementation and runtime validation.
