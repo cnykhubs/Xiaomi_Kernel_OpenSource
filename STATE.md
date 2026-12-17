@@ -24,4 +24,4 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Tunggu build PID 84237 selesai, lalu validasi QRD DTB dan ulangi build. Label PM8009 pada sdmmagpie-camera-sensor-qrd.dtsi diganti untuk menghindari tabrakan dengan TLMM; referensi QRD tetap ke pin PM8009 sesuai `gpios`. Perlu verifikasi DT stock dan uji perangkat.
+Proses terjadwal `build-kernel-surya-952f28e7` (PID 122971) menunggu PID 84237 selesai lalu menjalankan build inkremental dengan log `audit/surya-build-3.log` dan penanda `BUILD_EXIT`; jangan mulai build duplikat. Periksa hasil proses dan log setelah selesai, lalu validasi QRD DTB. Label PM8009 pada sdmmagpie-camera-sensor-qrd.dtsi diganti untuk menghindari tabrakan dengan TLMM; referensi QRD tetap ke pin PM8009 sesuai `gpios`. Perlu verifikasi DT stock dan uji perangkat.
