@@ -92,6 +92,8 @@ struct gadget_info {
 	struct usb_composite_dev cdev;
 	bool use_os_desc;
 	bool unbinding;
+	spinlock_t callback_lock;
+	bool callback_unbind;
 	char b_vendor_code;
 	char qw_sign[OS_STRING_QW_SIGN_LEN];
 #ifdef CONFIG_USB_CONFIGFS_UEVENT
@@ -1294,6 +1296,7 @@ static int configfs_composite_bind(struct usb_gadget *gadget,
 	int				ret;
 
 	/* the gi->lock is hold by the caller */
+	gi->callback_unbind = false;
 	cdev->gadget = gadget;
 	set_gadget_data(gadget, cdev);
 	ret = composite_dev_prepare(composite, cdev);
@@ -1503,19 +1506,25 @@ static void configfs_composite_unbind(struct usb_gadget *gadget)
 {
 	struct usb_composite_dev	*cdev;
 	struct gadget_info		*gi;
+	unsigned long flags;
 
 	/* the gi->lock is hold by the caller */
 
 	cdev = get_gadget_data(gadget);
 	gi = container_of(cdev, struct gadget_info, cdev);
+	spin_lock_irqsave(&gi->callback_lock, flags);
+	gi->callback_unbind = true;
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
 
 	kfree(otg_desc[0]);
 	otg_desc[0] = NULL;
 	purge_configs_funcs(gi);
 	composite_dev_cleanup(cdev);
 	usb_ep_autoconfig_reset(cdev->gadget);
+	spin_lock_irqsave(&gi->callback_lock, flags);
 	cdev->gadget = NULL;
 	set_gadget_data(gadget, NULL);
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
 }
 
 #ifdef CONFIG_USB_CONFIGFS_UEVENT
@@ -1604,20 +1613,91 @@ static void android_disconnect(struct usb_gadget *gadget)
 }
 #endif
 
+/* Serialize controller callbacks against composite teardown. */
+static struct gadget_info *configfs_callback_lock(struct usb_gadget *gadget,
+						  unsigned long *flags)
+{
+	struct usb_composite_dev *cdev = get_gadget_data(gadget);
+	struct gadget_info *gi;
+
+	if (!cdev)
+		return NULL;
+	gi = container_of(cdev, struct gadget_info, cdev);
+	spin_lock_irqsave(&gi->callback_lock, *flags);
+	if (!get_gadget_data(gadget) || gi->callback_unbind) {
+		spin_unlock_irqrestore(&gi->callback_lock, *flags);
+		return NULL;
+	}
+	return gi;
+}
+
+static int configfs_composite_setup(struct usb_gadget *gadget,
+				    const struct usb_ctrlrequest *ctrl)
+{
+	struct gadget_info *gi;
+	unsigned long flags;
+	int ret;
+
+	gi = configfs_callback_lock(gadget, &flags);
+	if (!gi)
+		return 0;
+#ifdef CONFIG_USB_CONFIGFS_UEVENT
+	ret = android_setup(gadget, ctrl);
+#else
+	ret = composite_setup(gadget, ctrl);
+#endif
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
+	return ret;
+}
+
+static void configfs_composite_disconnect(struct usb_gadget *gadget)
+{
+	struct gadget_info *gi;
+	unsigned long flags;
+
+	gi = configfs_callback_lock(gadget, &flags);
+	if (!gi)
+		return;
+#ifdef CONFIG_USB_CONFIGFS_UEVENT
+	android_disconnect(gadget);
+#else
+	composite_disconnect(gadget);
+#endif
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
+}
+
+static void configfs_composite_suspend(struct usb_gadget *gadget)
+{
+	struct gadget_info *gi;
+	unsigned long flags;
+
+	gi = configfs_callback_lock(gadget, &flags);
+	if (!gi)
+		return;
+	composite_suspend(gadget);
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
+}
+
+static void configfs_composite_resume(struct usb_gadget *gadget)
+{
+	struct gadget_info *gi;
+	unsigned long flags;
+
+	gi = configfs_callback_lock(gadget, &flags);
+	if (!gi)
+		return;
+	composite_resume(gadget);
+	spin_unlock_irqrestore(&gi->callback_lock, flags);
+}
+
 static const struct usb_gadget_driver configfs_driver_template = {
 	.bind           = configfs_composite_bind,
 	.unbind         = configfs_composite_unbind,
-#ifdef CONFIG_USB_CONFIGFS_UEVENT
-	.setup          = android_setup,
-	.reset          = android_disconnect,
-	.disconnect     = android_disconnect,
-#else
-	.setup          = composite_setup,
-	.reset          = composite_disconnect,
-	.disconnect     = composite_disconnect,
-#endif
-	.suspend	= composite_suspend,
-	.resume		= composite_resume,
+	.setup          = configfs_composite_setup,
+	.reset          = configfs_composite_disconnect,
+	.disconnect     = configfs_composite_disconnect,
+	.suspend	= configfs_composite_suspend,
+	.resume		= configfs_composite_resume,
 
 	.max_speed	= USB_SPEED_SUPER_PLUS,
 	.driver = {
@@ -1749,6 +1829,7 @@ static struct config_group *gadgets_make(
 	gi->composite.max_speed = USB_SPEED_SUPER;
 
 	mutex_init(&gi->lock);
+	spin_lock_init(&gi->callback_lock);
 	INIT_LIST_HEAD(&gi->string_list);
 	INIT_LIST_HEAD(&gi->available_func);
 
