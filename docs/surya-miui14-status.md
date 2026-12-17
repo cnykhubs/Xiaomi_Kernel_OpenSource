@@ -224,3 +224,18 @@ mengembalikan 1 untuk ketidakcocokan, sehingga `status=$?` tidak tercapai.
 Workflow sekarang menonaktifkan `-e` sementara pada pemanggilan audit, lalu
 melaporkan status sebagai diagnostik tanpa mengklaim modul kompatibel. Tidak
 ada rincian audit run tersebut yang dapat diverifikasi dari anotasinya.
+
+## Audit awal touchscreen dan haptic
+
+Sebagai bukti terbatas, overlay hasil dekompilasi dari direktori referensi
+`dtbodts/16_dtbdump_qcom,sdmmagpie-idp.dts` (Git blob
+`2b7cbb7a8fbed4517f9534e5514dafefc00a28aa`) menyebut touchscreen
+`novatek,NVT-ts-spi` dan haptic `awinic,aw8624_haptic`. Driver umum yang sudah
+aktif di defconfig eksperimental memiliki string compatible tersebut, dan
+membaca properti GPIO yang bersesuaian; driver touchscreen juga membaca
+`swrst-n8-addr` dan `spi-rd-fast-addr`. Ini hanya menunjukkan kecocokan nama
+node dan sebagian properti di satu overlay hasil ekstraksi. Tidak membuktikan
+overlay itu benar-benar dipilih pada unit surya, tidak membuktikan firmware,
+regulator, penanganan panel atau perilaku J20C cocok, dan tidak berarti driver
+stok J20C sudah diport. Tidak ada DTS atau driver hardware diubah berdasarkan
+pemeriksaan terbatas ini.
