@@ -381,3 +381,25 @@ memverifikasi ulang signature keempat modul tambahan menggunakan sertifikat yang
 sama, dan tes lokal pada payload audio yang diubah satu byte menghasilkan
 `CMS Verification failure` (exit 4), seperti yang diharapkan. Ini pengujian
 OpenSSL di host, **bukan** uji kernel keyring atau loader di perangkat.
+
+## Pemeriksaan kebutuhan FBE dari fstab stok
+
+`vendor/etc/fstab.default` dari dump yang dipin menunjukkan `/data` F2FS
+memakai opsi mount `inlinecrypt` serta opsi fs_mgr `fileencryption=ice`,
+`wrappedkey`, dan `formattable`. Ini adalah isi referensi stok, bukan bukti
+keadaan HP pengguna. Khususnya, `formattable` memperkuat alasan bahwa bahkan
+boot sementara tidak boleh dianggap read-only atau bebas risiko data.
+
+Audit Kconfig lokal untuk defconfig saat ini menunjukkan `F2FS_FS`,
+`F2FS_FS_ENCRYPTION`, dan `FS_ENCRYPTION` aktif, tetapi
+`BLK_INLINE_ENCRYPTION` dan `FS_ENCRYPTION_INLINE_CRYPT` stok belum tersedia
+pada tree/build. Dukungan wrapped key dan data terenkripsi yang sudah ada
+juga belum divalidasi. Ini bukan kesimpulan bahwa sekadar menambahkan dua
+simbol cukup: path blk-crypto/fscrypt/UFS/DM, firmware, keymaster dan perilaku
+userspace harus cocok serta diuji secara aman.
+
+`tools/surya-audit/check-fbe-readiness.py` hanya membaca fstab dan dua config;
+ia mencetak blocker, tidak mengakses perangkat, dan tidak mensertifikasi
+keamanan. Test memastikan fstab ambigu ditolak dan status tetap BLOCKED untuk
+wrapped key meskipun pilihan config disamakan. Workflow audit membaca config
+artifact build yang dipin; hasil bukan uji dekripsi atau kelayakan flash.

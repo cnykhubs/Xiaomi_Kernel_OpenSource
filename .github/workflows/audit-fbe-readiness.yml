@@ -1,0 +1,57 @@
+name: Audit stock FBE readiness (read only)
+
+on:
+  push:
+    branches: [arena/320d4019-xiaomi-kernel-opensource]
+    paths:
+      - .github/workflows/audit-fbe-readiness.yml
+      - tools/surya-audit/check-fbe-readiness.py
+      - tools/surya-audit/test_fbe_readiness.py
+      - stock-surya-V14.0.1.0.SJGMIXM/vendor/etc/fstab.default
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/arena/320d4019-xiaomi-kernel-opensource'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test read-only FBE audit
+        run: python3 tools/surya-audit/test_fbe_readiness.py -v
+      - name: Download reference build configuration
+        uses: actions/download-artifact@v4
+        with:
+          name: experimental-kernel-not-flashable
+          run-id: 50080215516
+          github-token: ${{ github.token }}
+          path: audit
+      - name: Report blockers (not a safety certification)
+        run: |
+          set -u
+          set +e
+          python3 tools/surya-audit/check-fbe-readiness.py \
+            stock-surya-V14.0.1.0.SJGMIXM/vendor/etc/fstab.default \
+            stock-surya-V14.0.1.0.SJGMIXM/bootRE/ikconfig \
+            audit/kernel-build.config > fbe-readiness-report.txt 2>&1
+          status=$?
+          set -e
+          cat fbe-readiness-report.txt
+          if [ "$status" -ne 1 ]; then
+            echo "::error::FBE audit did not produce the expected conservative BLOCKED status (exit $status)."
+            exit 1
+          fi
+          grep -q '^RESULT: BLOCKED$' fbe-readiness-report.txt
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          text = Path('fbe-readiness-report.txt').read_text().strip()
+          print('::warning::' + text.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fbe-readiness-report-not-a-safety-certification
+          path: fbe-readiness-report.txt
+          if-no-files-found: error

@@ -26,3 +26,9 @@ ABI/signature auditing (not for installation):
 ```text
 8a494fa1372706ccc4c1dc300ddbe93aeb18eff2f8439af76fbfe6670f1e7c87  vendor/lib/modules/audio_apr.ko
 ```
+
+Stock fstab reference copied from the same pinned GitHub commit:
+
+```text
+da8654d14d99fa069227c317c11790977bd25f8eb68e560470f607f0587056ee  vendor/etc/fstab.default
+```
