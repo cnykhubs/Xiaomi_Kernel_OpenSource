@@ -504,3 +504,27 @@ disabled NVMe/target drivers; this limits reproducibility claims. The build
 does **not** establish running lmkd/PSI behavior or module compatibility.
 No defconfig change was made based only on this experiment; more runtime and
 ABI evidence is needed before adopting it. Never flash this output.
+
+### Paired PSI and delay-accounting CRC experiments
+
+Two further incremental `vmlinux` builds used the same output tree, toolchain
+and experimental signing key, with LMK disabled in both. One enabled only
+`TASK_DELAY_ACCT` (delay-only); the other enabled only `PSI` (psi-only).
+Comparison with the earlier both-enabled experiment shows that changing only
+PSI changes 7,851 of 11,519 common exported-symbol CRCs; changing only
+TASK_DELAY_ACCT changes 7,851 of 11,518 common exported-symbol CRCs. The
+`module_layout` CRCs are `0xdf7efddd` and `0xb1cb1826`, respectively; neither
+matches stock `0x6968ee15`. Against the 2,689 stock import entries, each
+variant has the same 1,152 match / 1,468 mismatch / 69 absent classification
+as baseline. Matching counts do not mean the candidate CRC values are
+identical.
+
+Logs, exact configs, each generated Module.symvers and stock comparisons are
+`audit/surya-psi-single-option-build.log`, `audit/surya-{delay-only,psi-only}*`
+and `audit/surya-stock-vs-{delay-only,psi-only}-crcs.tsv`. Builds completed
+with warnings. Both code paths add fields to candidate `task_struct` under
+their respective config guards; genksyms dependency propagation is a plausible
+explanation for widespread changes, not a proven reconstruction of the stock
+ABI. These are build/CRC observations, not a runtime test or justification to
+load the stock modules or flash an image. The baseline comparison is not a
+single-variable control because the baseline also has LMK enabled.
