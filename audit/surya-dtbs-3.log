@@ -1,0 +1,19 @@
+make[1]: Entering directory '/tmp/surya-audit-config'
+  CHK     scripts/mod/devicetable-offsets.h
+  HOSTCC  scripts/sign-file
+  HOSTCC  scripts/extract-cert
+/home/user/Xiaomi_Kernel_OpenSource/scripts/extract-cert.c:21:10: fatal error: openssl/bio.h: No such file or directory
+   21 | #include <openssl/bio.h>
+      |          ^~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:102: scripts/extract-cert] Error 1
+make[2]: *** Waiting for unfinished jobs....
+/home/user/Xiaomi_Kernel_OpenSource/scripts/sign-file.c:25:10: fatal error: openssl/opensslv.h: No such file or directory
+   25 | #include <openssl/opensslv.h>
+      |          ^~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [scripts/Makefile.host:102: scripts/sign-file] Error 1
+make[1]: *** [/home/user/Xiaomi_Kernel_OpenSource/Makefile:588: scripts] Error 2
+make[1]: Leaving directory '/tmp/surya-audit-config'
+make: *** [Makefile:146: sub-make] Error 2
+DTBS_EXIT=2

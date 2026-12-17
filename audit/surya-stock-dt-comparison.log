@@ -1,0 +1,32 @@
+Stock kernel gzip and dtb.img audit
+boot/kernel: compressed=14617138 uncompressed=35305488 gzip_eof=True trailing=0 sha256=6843f0f98d3f7e3ba80e6458ad63b474868179dccb8e1b98b7b797750565ab13
+FDT index=0 offset=0 size=54818 sha256=e27f78238908d6312649013bd709b0d85b726f748273ec2cca0de7f63dcadae9
+FDT index=1 offset=54818 size=33416 sha256=cdf52e6d71fc955e170c319f7579cba660b24fce22ebe3ad04dda62e977606cf
+FDT index=2 offset=88234 size=4065 sha256=c870adec605c0109630d34f4f5207655c09bdb58f382278f5891587faa8955c6
+FDT index=3 offset=92299 size=46749 sha256=75df380a33f37803e360c7c25f181ae57a4dacdd6e1e22061470edbef0f76b97
+FDT index=4 offset=139048 size=5306 sha256=daac83fa3cf8e5ca0bc4a387cb830dd3021151197f9d60ea438c53ac546dd640
+FDT index=5 offset=144354 size=4753 sha256=aef4a1c033c98c54dfc3dbe54d18c13babe7573eb6aa04862ee7af1070832151
+FDT index=6 offset=149107 size=27476 sha256=772d4d1d2e5261bdc6dd49df09b0625429052e3420e87fbcc4a9caf89033ee85
+FDT index=7 offset=176583 size=388265 sha256=1187ebc44b42f59944d92be4ea50ab1dafacaee029b22e22e2e17fafcf21a737
+FDT index=8 offset=564848 size=394485 sha256=e45b89e74c9c664f6a73cf4872f224790633ddd1ebd08f90472fea77f975455d
+FDT index=9 offset=959333 size=358218 sha256=a3a9e9f6dd781845f9a7feac4b431f30aab180ad9c51a93bb1e83434ef0bdf18
+FDT index=10 offset=1317551 size=372233 sha256=bcbae39737a70c5d11c5e3dd939f785cac02119ebf54b109b30aa80e3d501b0e
+FDT index=11 offset=1689784 size=397814 sha256=3d9b20088083481913b9c440f11f60865cded5bde45efbc84c66bb3fa8c717d5
+FDT index=12 offset=2087598 size=397836 sha256=82b23164d0b5243a955cf5b951830a5503d70a49f5bd1a5fa5028a327286e75d
+FDT index=13 offset=2485434 size=394520 sha256=fdaacc6a808d6b7a3501a681aba8c8e8f41002f9334f594d3f0ab836df675ed9
+FDT index=14 offset=2879954 size=394524 sha256=9426dc9e6ee8b0815556bbe63cae04fa908376ee72e5f187b12b05740dfcbcbe
+FDT index=15 offset=3274478 size=173 sha256=2e8cc51a7422a9d21966e6d6c925bf69c8c5adcf6074683b3c64bdf6a804e4ad
+FDT count=16 consumed=3274651 total=3274651
+Candidate DTBs:
+a27d2e77eba243848f2b639ef1233f6334e30736d16f51b226bdea646284122e  /tmp/surya-audit-config/arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb
+12680115d9604ca8f708141d58fcf7f26634a3add6a5994907bf11821749361a  /tmp/surya-audit-config/arch/arm64/boot/dts/qcom/sdmmagpie-idp.dtb
+Candidate identifiers:
+qrd 	qcom,msm-id = <0x16d 0x0>; 	qcom,board-id = <0xb 0x0>;
+idp 	qcom,msm-id = <0x16d 0x0>; 	qcom,board-id = <0x22 0x0>;
+stock fdtoverlay on SDMMAGPIE base index 11:
+
+Failed to apply 'stock-surya-V14.0.1.0.SJGMIXM/dtbo/09_dtbdump_qcom,sdmmagpie-qrd.dtb': FDT_ERR_BADOVERLAY
+qrd exit=1
+
+Failed to apply 'stock-surya-V14.0.1.0.SJGMIXM/dtbo/16_dtbdump_qcom,sdmmagpie-idp.dtb': FDT_ERR_BADOVERLAY
+idp exit=1

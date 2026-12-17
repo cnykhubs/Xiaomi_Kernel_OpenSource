@@ -162,6 +162,35 @@ python3 scripts/compare-kconfig.py /path/to/stock-ikconfig /path/to/output/.conf
 This is a comparison tool, not a compatibility test. The stock ikconfig has since been imported; see the complete comparison below. Unit tests exercise parser and CLI edge cases with
 synthetic files; they do not test the kernel or ROM.
 
+## Binary DT and boot cross-check
+
+The imported `boot/kernel` is exactly one gzip stream with no trailing bytes
+outside that stream; this does not exclude data embedded in the decompressed
+payload. `boot/dtb.img` is 3,274,651 bytes and consists of 16 consecutive
+FDT-header-sized records; offsets, sizes and SHA-256 hashes are recorded in
+`audit/surya-stock-dt-comparison.log`. Index 11 is an SDMMAGPIE base whose
+root has MSM ID `0x16d` and board ID `0`. This inventory alone does not prove
+what the bootloader selects.
+
+A fresh `dtbs` build with Proton Clang completed with warnings; see
+`audit/surya-dtbs-5.log`. Decompiling the candidate QRD/IDP DTBs gives root
+MSM ID `0x16d` and board IDs `0xb`/`0x22`, matching the respective stock
+QRD/IDP overlay identifiers. The stock base plus overlay representation and
+the candidate complete DTBs are not directly interchangeable based on these
+identifiers alone. The stock `boot/dtb.img` and separate kernel stream differ
+structurally from blindly using the branch's `Image.gz-dtb`; do not package
+or flash without verifying the bootloader's actual format and selection.
+
+As an attempted deeper comparison, upstream `fdtoverlay` from dtc commit
+`81891f1efd3abd9b2eeba0d3ad6afc4424767351` returned `FDT_ERR_BADOVERLAY` for
+both imported QRD and IDP overlays applied to the extracted SDMMAGPIE base.
+The cause and the dump extractor's transformations are not established; this
+is not proof that the original stock device fails. Until the overlay format or
+on-device applied tree is verified, a semantic DT diff and camera pinctrl
+compatibility remain blocked. Stock QRD overlay `__symbols__` uses the
+original `cam_sensor_rear/front_*` names, while this branch renamed the PM8009
+labels to avoid duplicate labels; impact depends on actual overlay handling.
+
 ## Full generated configuration comparison
 
 The stock `bootRE/ikconfig` imported from dump commit

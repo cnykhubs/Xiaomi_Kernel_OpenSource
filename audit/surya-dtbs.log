@@ -1,0 +1,12 @@
+make[1]: Entering directory '/tmp/surya-audit-config'
+  GEN     ./Makefile
+scripts/kconfig/conf  --silentoldconfig Kconfig
+arch/arm64/Makefile:57: Detected assembler with broken .inst; disassembly will be unreliable
+  CHK     include/config/kernel.release
+Cannot use CONFIG_CC_STACKPROTECTOR_STRONG: -fstack-protector-strong not supported by compiler
+make[1]: *** [/home/user/Xiaomi_Kernel_OpenSource/Makefile:1236: prepare-compiler-check] Error 1
+make[1]: *** Waiting for unfinished jobs....
+  UPD     include/config/kernel.release
+make[1]: Leaving directory '/tmp/surya-audit-config'
+make: *** [Makefile:146: sub-make] Error 2
+DTBS_EXIT=2
