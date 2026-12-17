@@ -221,6 +221,23 @@ compatibility remain blocked. Stock QRD overlay `__symbols__` uses the
 original `cam_sensor_rear/front_*` names, while this branch renamed the PM8009
 labels to avoid duplicate labels; impact depends on actual overlay handling.
 
+### Follow-up: local fixup name ambiguity
+
+An instrumented copy of dtc/libfdt identified the immediate standard
+`FDT_ERR_BADOVERLAY`: while traversing `__local_fixups__`, lookup of the
+unqualified child `qcom,dsi-display` resolved instead to sibling
+`qcom,dsi-display@0`; the selected node lacks `qcom,dsi-display-list`. This
+happened for both stock QRD and IDP overlays. A temporary experiment changing
+libfdt to exact-only child matching made both overlay commands return success.
+The diagnostic patch and outputs are recorded in
+`audit/surya-fdtoverlay-diagnostic.patch` and
+`audit/surya-fdtoverlay-diagnostic.log`.
+
+The change affects global libfdt lookup semantics, not merely this fixup, so
+these experiment outputs are **not established to match bootloader behavior**
+and must never be flashed. They can guide a carefully scoped structural
+comparison; the actual bootloader selection and applied tree remain unverified.
+
 ## Touch and haptic DT representation
 
 The stock IDP overlay (`dtbodts/16_dtbdump_qcom,sdmmagpie-idp.dts`)

@@ -1,0 +1,9 @@
+Source: dgibson/dtc
+81891f1efd3abd9b2eeba0d3ad6afc4424767351
+Base: boot/dtb.img offset 1689784 length 397814
+Diagnostic 1: unmodified subnode matching, stderr instrumented
+qrd: missing qcom,dsi-display-list at /fragment@31/__overlay__/qcom,dsi-display@0, fixup /__local_fixups__/fragment@31/__overlay__/qcom,dsi-display; FDT_ERR_BADOVERLAY
+idp: missing qcom,dsi-display-list at /fragment@24/__overlay__/qcom,dsi-display@0, fixup /__local_fixups__/fragment@24/__overlay__/qcom,dsi-display; FDT_ERR_BADOVERLAY
+Diagnostic 2: experimental exact-only subnode name matching, both calls returned exit 0; semantics not validated
+379b84e9b60f20c869f8856003b52f807a6d246d5d4b4fe65af9e071b11850e9  /tmp/surya-09_dtbdump_qcom,sdmmagpie-qrd.dtb
+52702bf9390ce72807e019bc7b4d9b390131c1a6e4c9b39a3fc491707dfd8b8a  /tmp/surya-16_dtbdump_qcom,sdmmagpie-idp.dtb
