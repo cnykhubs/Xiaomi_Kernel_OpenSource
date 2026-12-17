@@ -1,0 +1,23 @@
+Static comparison only; printable bytes are not proof of equivalent behavior
+
+file: stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/exfat.ko sha256: 88a92154e5652dec52823eb81f8c6b652c2c565db5dc98a80b4706bc4f9b31cd
+modinfo: license=GPL, description=exFAT Filesystem Driver, alias=fs-exfat, name=exfat, depends=
+selected rodata string membership:
+  codepage=%u: present
+  iocharset=%s: present
+  namecase=%u: present
+  errors=continue: present
+  errors=panic: present
+  errors=remount-ro: present
+  discard: present
+
+file: /tmp/surya-candidate-modules-signed/exfat.ko sha256: 3fcc5bde2a28e845031413caa4061773fb3f3b3cedfee59ea682a2f0f8e3a90b
+modinfo: license=GPL, description=exFAT Filesystem Driver, alias=fs-exfat, name=exfat, depends=
+selected rodata string membership:
+  codepage=%u: present
+  iocharset=%s: present
+  namecase=%u: present
+  errors=continue: present
+  errors=panic: present
+  errors=remount-ro: present
+  discard: present

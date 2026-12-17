@@ -592,3 +592,14 @@ to replace that WLAN host driver. Candidate MAC80211 is disabled, and the
 existing ath10k transport options do not establish a drop-in replacement.
 See `audit/surya-wlan-init-static.log`. Runtime board selection, firmware
 requirements and Wi-Fi behavior remain unverified.
+
+### ExFAT static spot-check
+
+The built candidate and stock `exfat.ko` share the `.modinfo` alias `fs-exfat`,
+name and description. Both contain selected `.rodata` literals for `codepage`,
+`iocharset`, `namecase`, the three `errors` modes and `discard`; paths and
+SHA-256 values are in `audit/surya-exfat-static-comparison.log`. This is only a
+static spot-check of literals, not a mount test, proof of equivalent option
+parsing or data safety, or authorization to replace the ROM's module. The
+candidate module must be signed with its matching build's key before use; the
+signed copy used in this analysis was temporary and is not a deployment artifact.
