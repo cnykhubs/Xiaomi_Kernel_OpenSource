@@ -504,3 +504,45 @@ The storage patch remains unapplied: the previously recorded `git apply --check`
 failure affects fscrypt, F2FS, block and UFS together. No safe data-preserving
 implementation or on-device test has yet been established; do not boot the
 candidate or treat this comparison as a readiness result.
+
+### Reconstructing `module_layout` genksyms CRC (diagnostic)
+
+Using the supplied stock IKHEADERS regular files, the candidate tree's complete
+`kernel/module.c` translation unit, stock embedded autoconf, host GCC
+preprocessing, and this tree's shipped `scripts/genksyms`, the reconstructed
+stock `module_layout` CRC is `6968ee15`: exactly the imported CRC in stock
+`audio_apr.ko`. With the candidate source headers and locally generated
+candidate autoconf, the same method produces `da49e3ca`, the value in build
+[50080215516](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50080215516).
+The stock side is a **reconstruction using candidate module.c**, not the
+unavailable stock module.c or stock build toolchain. For candidate generated
+headers not present in the configured output directory, this diagnostic uses
+the stock generated-header tree as a fallback; compare to actual build evidence
+before interpreting it. Reproducing the two known CRCs supports the method for
+this symbol but neither proves original build inputs nor full ABI compatibility.
+
+The symtypes graph has 531 reachable references in the stock reconstruction and
+539 in the candidate. Twenty-two shared referenced definitions differ,
+including `thread_info`, `inode`, `super_block`, `cgroup_bpf`, `trace_event_call`,
+and `dev_pm_info`; four references appear only on the stock graph and twelve
+only on the candidate graph. Some entries are incomplete `UNKNOWN` types or
+textual macro expansions, and the graph is a heuristic over genksyms dump
+references, not an independent layout or causal proof for each changed type.
+The result shows why comparing only the top-level `struct module` body cannot
+resolve the discrepancy. It does not justify copying individual fields,
+spoofing CRCs, or loading stock modules into the candidate.
+
+Run locally with a previously extracted, hash-verified archive and a configured
+candidate `O=` directory containing `include/generated/autoconf.h`:
+
+```sh
+python3 tools/surya-audit/test_audit_module_layout.py -v
+python3 tools/surya-audit/audit-module-layout.py \
+  /tmp/surya-headers-audit.tar.xz /path/to/configured/output --show-types
+```
+
+The tool creates an isolated temporary directory and copies only regular tar
+members after validating paths, sizes and the pinned archive SHA-256; symlinks
+are skipped. It does not touch or flash a phone. Workflow
+`audit-module-layout.yml` additionally compares against the pinned build report;
+a successful diagnostic would **not** mean the kernel is safe to boot.
