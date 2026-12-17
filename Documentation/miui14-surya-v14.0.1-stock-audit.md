@@ -403,3 +403,18 @@ security and device behavior require individual review. Stock also names
 2. Compare actual stock module metadata, signatures and exported-symbol versions with a generated kernel and matching modules; determine a viable signed module strategy. Audit the entire stock audio and WLAN dependency chain.
 3. Compare this dump's DTB and DTBO with the intended build and its board-specific display, touch, camera, fingerprint, audio and haptic drivers. Previous dump DT identities do not prove this dump's device tree matches.
 4. When authorized, build with Proton Clang and the requested defconfig, then test boot, data unlock, USB, audio, WLAN, telephony, OTA/checkpoints and suspend on a recoverable device with a backup. The existing user data must not be formatted as a test without explicit authorization.
+
+### Stock vold and cryptfshw executable evidence
+
+The pinned dump's actual `system/system/bin/vold` and cryptfshw service were
+imported as audit inputs (manifest `ENCRYPTION-IMPORT-MANIFEST.txt`). Their ELF
+headers, SHA-256 hashes, dependencies and selected literal strings are in
+`audit/surya-vold-encryption-static.log`. Vold contains `wrappedkey_v0`,
+`+wrappedkey_v0`, `wrappedkey`, messages about v1/v2 fscrypt key specifiers,
+`inlinecrypt_optimized`, `ro.crypto.dm_default_key.options_format.version`,
+and a checkpoint fallback message. The service depends on `libcryptfshwhidl.so`;
+vold depends on `libcryptfs_hw.so`. These are evidence of included code paths,
+not evidence that any particular path, encryption policy version, device-mapper
+format, or fallback actually runs on this device. The candidate's legacy
+fscrypt/dm-default-key implementation cannot be certified compatible from
+strings; actual runtime and on-disk policy remain unverified.

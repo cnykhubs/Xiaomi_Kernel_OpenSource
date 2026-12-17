@@ -1,0 +1,209 @@
+Pinned source 47617823f73a3288ee5d42c611e0e22a339512ab; strings are static capability clues only
+86142bfd7aaeb25808bcbd71143b841febd5605df3824957e6c0c6d6caf37b7f  stock-surya-V14.0.1.0.SJGMIXM/system/system/bin/vold
+81f90c594bcad20e87dab9b97e3bf16da1a37f891bd22f26c91645197b3aadbc  stock-surya-V14.0.1.0.SJGMIXM/vendor/bin/hw/vendor.qti.hardware.cryptfshw@1.0-service-qti
+
+=== stock-surya-V14.0.1.0.SJGMIXM/system/system/bin/vold ELF header ===
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Position-Independent Executable file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x30000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          1074320 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         14
+  Size of section headers:           64 (bytes)
+  Number of section headers:         31
+  Section header string table index: 29
+=== NEEDED ===
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.boot@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto_utils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdiskconfig.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libext4_utils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libf2fs_sparseblock.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgsi.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware_legacy.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libincfs.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libkeyutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblogwrap.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libselinux.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsysutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.health.storage@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.hardware.health.storage-V1-ndk_platform.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.system.keystore2-V1-ndk_platform.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [android.security.maintenance-ndk_platform.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder_ndk.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libkeymint_support.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcryptfs_hw.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+=== selected literal strings ===
+Already exists, can't fscrypt_vold_create_user_key for
+,checkpoint=enable
+!fscrypt_is_native, spawning fdeEnableInternal
+Failed to open Keymaster; old keys won't be deleted from Keymaster
+ from Keymaster
+/metadata/vold/checkpoint
+cp_prepareCheckpoint called
+fscrypt_is_native, fdeEnable invalid
+resetCheckpoint
+checkpoint=fs
+ has the encryption policy
+fscrypt_init_user0
+Cannot generate a wrapped key
+Failed to initiate keymaster session
++wrappedkey_v0
+Block checkpoints and metadata encryption require ro.crypto.set_dun option
+keymaster_key_blob
+checkpoint=block
+fscrypt_fixate_newest_user_key_auth
+Evicted fscrypt key with ref
+vold.checkpoint_committed
+ms for checkpoint
+checkpoint
+fscrypt_enable_crypto got unexpected starting state:
+ro.crypto.dm_default_key.options_format.version
+adiantum
+fscrypt
+inlinecrypt_optimized
+default-key
+fscrypt_clear_user_key_auth
+keymaster_key_blob_upgraded
+Checkpoints not supported
+Installed fscrypt key with ref
+Failed to populate default-key device
+fscrypt_initialize_systemwide_keys
+persist.vold.dont_commit_checkpoint
++inlinecrypt_optimized
+Could not set up checkpoint partition, skipping!
+Could not create default-key device
+Installing fscrypt-provisioning key for
+,checkpoint=disable
+fscrypt_mount_metadata_encrypted:
+Checkpoint validation failed - attempting to roll forward
+wrappedkey_v0
+Failed to get ephemeral wrapped key
+Error searching session keyring for fscrypt-provisioning key for
+ checkpoint on
+keymaster_create_key failed
+fscrypt_prepare_user_storage for volume
+Low space for checkpointing. Commiting changes
+prepareCheckpoint
+supportsCheckpoint
+xchacha12,aes-adiantum-plain64
+fscrypt_destroy_volume_keys for volume
+Checkpoint has been committed.
+Could not write checkpoint file
+Failed to install fscrypt key to
+fscrypt_unlock_user_key
+; delaying commit due to checkpoint
+checkpoint,low_space
+Failed to find fscrypt-provisioning key for
+Invalid key specifier size for v2 encryption policy:
+needsCheckpoint
+Error sending data to keymaster signature transaction:
+The directory already has a different encryption policy.
+Failed to generate rollback-resistant key.  This is expected if keymaster doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
+Failed to insert fscrypt-provisioning key for
+supportsFileCheckpoint
+Error starting keymaster signature transaction:
+wrappedkey
+Kernel does not support checkpoint=disable:[n]%, trying without.
+system/vold/Keymaster.cpp
+system/vold/Checkpoint.cpp
+Low space for checkpointing. Rebooting
+Failed to set encryption policy of
+Failed to wait for default-key device
+startCheckpoint
+Keymaster key blob too large
+fscrypt_lock_user_key
+Failed to unlink fscrypt-provisioning key for
+dm-default-key
+fscrypt_destroy_user_key(
+fscrypt_destroy_user_storage for volume
+ from Keymaster; continuing anyway
+restoreCheckpointPart
+ does not implement checkpoints.
+Error allocation buffer for keymaster signature
+Encryption policy of
+Checkpoint restore failed even though checkpoint validation passed
+restoreCheckpoint
+supportsBlockCheckpoint
+Error finalizing keymaster signature transaction:
+system/extras/libfscrypt/fscrypt.cpp
+Failed to read checkpoint file
+Using scrypt with keymaster for cryptfs KDF
+Invalid encryption policy version:
+Failed to evict fscrypt key with ref
+NOT COMMITTING CHECKPOINT BECAUSE persist.vold.dont_commit_checkpoint IS 1
+fscrypt_vold_create_user_key for
+fscrypt_add_user_key_auth
+Failed to write checkpoint file
+Invalid key specifier size for v1 encryption policy:
+system/vold/FsCrypt.cpp
+Checkpoint
+Added fscrypt-provisioning key for
+isCheckpointing
+fscrypt-provisioning
+Adiantum must be both contents and filenames mode or neither, invalid options:
+Failed to find if checkpointing is needed. Assuming no.
+
+=== stock-surya-V14.0.1.0.SJGMIXM/vendor/bin/hw/vendor.qti.hardware.cryptfshw@1.0-service-qti ELF header ===
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x1000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          10056 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         11
+  Size of section headers:           64 (bytes)
+  Number of section headers:         25
+  Section header string table index: 23
+=== NEEDED ===
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbinder.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.qti.hardware.cryptfshw@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcryptfshwhidl.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+=== selected literal strings ===
+vendor.qti.hardware.cryptfshw@1.0.so
+libcryptfshwhidl.so
+Can't register instance of Cryptfshw, nullptr
+cryptfshw: svc service starting.
+Registered CryptfsHw HAL service success
+Can't create instance of Cryptfshw, nullptr
