@@ -368,3 +368,16 @@ bahwa sertifikat ada di kernel referensi dan signature audio valid; workflow
 juga memeriksa sertifikat tertanam di Image hasil build. Kecocokan kriptografis
 ini **tidak** memperbaiki 14 mismatch CRC `audio_apr.ko`, mismatch 4.14.117 vs
 4.14.190, maupun FBE/driver. Installer tetap tidak dapat dipakai untuk flash.
+
+Build [50080215516](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50080215516)
+(commit `110275ed7003dfe34ff581eecab8236620aead07`) sukses menghasilkan
+`Image.gz`, dan pemeriksaan CI menemukan tepat satu salinan DER sertifikat
+stok di dalam image yang dihasilkan. Audit `audio_apr.ko` pada build itu tetap
+menunjukkan 14 CRC berbeda dari 41; release build
+`4.14.117-perf-g110275ed7` juga tetap berbeda. Artifact tetap non-flashable.
+
+[Run 50081745615](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50081745615)
+memverifikasi ulang signature keempat modul tambahan menggunakan sertifikat yang
+sama, dan tes lokal pada payload audio yang diubah satu byte menghasilkan
+`CMS Verification failure` (exit 4), seperti yang diharapkan. Ini pengujian
+OpenSSL di host, **bukan** uji kernel keyring atau loader di perangkat.
