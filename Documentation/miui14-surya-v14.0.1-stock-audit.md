@@ -82,6 +82,26 @@ This is an initial static audit against the corrected dump, not proof of boot, e
   not been switched solely on the basis of the name; review with the upstream
   ARM64 changes and perform build and device testing before alignment.
 
+## Targeted configuration cross-check
+
+A 34-symbol subset transcribed from this dump's `bootRE/ikconfig` was compared
+with the generated `sdmsteppe-perf_defconfig` configuration after the alignment
+changes. Fourteen symbols differ in the sample: stock enables
+`ANDROID_BINDERFS`, `ARM64_SW_TTBR0_PAN`, `ARM64_TAGGED_ADDR_ABI`,
+`AW8624_HAPTIC_J20C`, `BLK_INLINE_ENCRYPTION`,
+`BLK_INLINE_ENCRYPTION_FALLBACK`, `FS_ENCRYPTION_INLINE_CRYPT`, `FS_VERITY`,
+`FS_VERITY_BUILTIN_SIGNATURES`, `INCREMENTAL_FS`, `MIUI_ZRAM_MEMORY_TRACKING`,
+`SCSI_UFS_CRYPTO` and `SCSI_UFS_CRYPTO_QTI`, while it disables
+`AW8624_HAPTIC`. Only the software PAN and the older AW8624 symbols are defined
+in the candidate generated config; the other stock symbol names are absent.
+Different names do not establish equivalence or lack of all equivalent
+functionality. This sample is **not** a complete configuration comparison.
+
+The stock configuration is from a different source generation, so enabling
+missing names cannot implement tagged-pointer ABI, wrapped-key ICE, verified
+files or stock vibrator semantics. Prioritize verifying or porting real
+implementations and their interfaces over blindly changing the defconfig.
+
 ## Reproducible complete configuration comparison
 
 `scripts/compare-kconfig.py` compares the full stock `bootRE/ikconfig` with a
