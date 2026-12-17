@@ -1,0 +1,5 @@
+Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab
+f187aa2cf0b362685021d6a9e2e363e480246ad7c41a4812c78ffe02197866d0  stock-surya-V14.0.1.0.SJGMIXM/system/system/bin/lmkd
+699d10da07992daa374679bdf688c03ca1904b52dc173662abcb8b9da669aebc  stock-surya-V14.0.1.0.SJGMIXM/system/system/etc/init/lmkd.rc
+dfca4348ee6aedff52d6af4415eb0d51d515ce64cdfebb995174205f72727f22  stock-surya-V14.0.1.0.SJGMIXM/system/system/build.prop
+2bf44edbed274dadcd5161c74c76090a99269f1361c429a6d0a8bfe1c231c134  stock-surya-V14.0.1.0.SJGMIXM/vendor/build.prop
