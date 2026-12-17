@@ -8,6 +8,12 @@ on:
       - tools/surya-audit/audit-module-layout.py
       - tools/surya-audit/test_audit_module_layout.py
   workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: 'Completed experimental build run ID to compare'
+        required: true
+        default: '50080215516'
+        type: string
 
 permissions:
   contents: read
@@ -25,7 +31,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: experimental-kernel-not-flashable
-          run-id: 50080215516
+          run-id: ${{ inputs.build_run_id || '50080215516' }}
           github-token: ${{ github.token }}
           path: audit
       - name: Prepare candidate autoconf from pinned build config
@@ -36,17 +42,35 @@ jobs:
           make O="$GITHUB_WORKSPACE/audit-config" ARCH=arm64 silentoldconfig
           cmp audit/kernel-build.config audit-config/.config
       - name: Reconstruct and check diagnostic CRCs
+        env:
+          BUILD_RUN_ID: ${{ inputs.build_run_id || '50080215516' }}
         run: |
           set -euxo pipefail
           python3 tools/surya-audit/extract-ikheaders.py \
             stock-surya-V14.0.1.0.SJGMIXM/boot/kernel "$RUNNER_TEMP/headers.tar.xz"
+          printf 'source build run: %s\n' "$BUILD_RUN_ID" > module-layout-report.txt
           python3 tools/surya-audit/audit-module-layout.py \
-            "$RUNNER_TEMP/headers.tar.xz" audit-config --show-types > module-layout-report.txt
+            "$RUNNER_TEMP/headers.tar.xz" audit-config --show-types --show-paths >> module-layout-report.txt
           cat module-layout-report.txt
-          grep -q '^stock reconstructed module_layout CRC: 6968ee15$' module-layout-report.txt
-          grep -q '^candidate reconstructed module_layout CRC: da49e3ca$' module-layout-report.txt
-          grep -q 'MISMATCH module_layout stock=6968ee15 built=da49e3ca' audit/module-abi-report.txt
-          echo '::warning::Both CRC reconstructions matched the pinned evidence; ABI and FBE remain blocked.'
+          python3 - <<'PYCODE'
+          import re
+          from pathlib import Path
+          diagnostic = Path('module-layout-report.txt').read_text()
+          evidence = Path('audit/module-abi-report.txt').read_text()
+          def find(pattern, text):
+              matches = re.findall(pattern, text, flags=re.MULTILINE)
+              if len(matches) != 1:
+                  raise SystemExit('Expected exactly one match for ' + pattern)
+              return matches[0].lower()
+          expected = find(r'^MISMATCH module_layout stock=([0-9a-f]{8}) built=[0-9a-f]{8}$', evidence)
+          built = find(r'^MISMATCH module_layout stock=[0-9a-f]{8} built=([0-9a-f]{8})$', evidence)
+          actual_stock = find(r'^stock reconstructed module_layout CRC: ([0-9a-f]{8})$', diagnostic)
+          actual_built = find(r'^candidate reconstructed module_layout CRC: ([0-9a-f]{8})$', diagnostic)
+          if (actual_stock, actual_built) != (expected, built):
+              raise SystemExit('Reconstructed CRCs do not match selected build evidence')
+          print('Both CRC reconstructions match selected build evidence.')
+          PYCODE
+          echo '::warning::CRC reconstructions match selected evidence; ABI and FBE remain blocked.'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

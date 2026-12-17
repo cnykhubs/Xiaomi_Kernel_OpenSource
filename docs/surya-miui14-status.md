@@ -633,3 +633,12 @@ audited rather than silently reusing an older artifact. A local audit of the
 PAN-enabled *generated config* still reports `RESULT: BLOCKED` for the same
 missing inline-crypto options and unvalidated wrapped-key/data compatibility;
 this is not yet a report from the in-progress full build.
+
+The module-layout workflow also accepts an explicitly selected completed build
+run ID. It checks both reconstructed CRCs against that build's saved ABI report
+rather than assuming the older candidate CRC, and includes reference paths in
+the uploaded diagnostic. It deliberately fails rather than interpreting the
+graph if the reconstruction does not match the selected evidence. This still
+uses the current checkout's candidate translation unit/headers, so a changed
+source tree may make the check fail for an older artifact; it cannot recreate
+an arbitrary historic build automatically.
