@@ -239,3 +239,16 @@ overlay itu benar-benar dipilih pada unit surya, tidak membuktikan firmware,
 regulator, penanganan panel atau perilaku J20C cocok, dan tidak berarti driver
 stok J20C sudah diport. Tidak ada DTS atau driver hardware diubah berdasarkan
 pemeriksaan terbatas ini.
+
+### Hasil audit aktual
+
+[Run 50069979105](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50069979105)
+(commit `6441cce5d0c9193ced512ce354940de0cb59a98d`) berhasil membangun
+`Image.gz`, menjalankan audit, dan mengunggah artifact non-flashable.
+Anotasi run menyatakan release build `4.14.117-perf-g6441cce5d`, sedangkan
+vermagic modul stok dimulai `4.14.190-perf-g9365b7d6fb08`. Dari 41 CRC impor
+`audio_apr.ko`, 27 cocok, **14 berbeda**, dan tidak ada yang hilang pada
+dump simbol build. Ini membuktikan mismatch pada sampel tersebut; mengubah
+LOCALVERSION saja tidak akan memperbaiki CRC. Laporan terperinci berada di
+artifact `experimental-kernel-not-flashable` pada run itu. Hasil tidak otomatis
+berlaku bagi semua modul lain, dan tanda tangan tidak diuji sebagai cocok.
