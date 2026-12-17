@@ -268,3 +268,14 @@ Workflow `Inspect stock module ABI report` hanya membaca ulang artifact run
 50069979105 untuk menampilkan nama 14 simbol CRC yang berbeda; ia tidak
 mengubah file kernel atau melakukan flash. Hasilnya merupakan audit terhadap
 satu modul dan tidak berarti seluruh modul vendor dapat digunakan.
+
+Audit terperinci [run 50077064793](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50077064793)
+menunjukkan CRC `module_layout` stok `6968ee15` berbeda dari build `da49e3ca`.
+Simbol lain yang berbeda mencakup registrasi platform/rpmsg, alokasi memori,
+dan pembacaan properti device tree. Ini bukan sekadar string vermagic: ABI
+modul berbeda pada struktur inti juga. Jangan menonaktifkan pemeriksaan modul
+atau memalsukan CRC untuk memaksa modul stok masuk.
+
+Parser audit memiliki lima tes otomatis untuk membaca CRC modul stok, kasus
+cocok/mismatch/missing, release yang berbeda, file ELF terpotong, dan entri
+simbol duplikat yang bertentangan. Tes tersebut tidak menggantikan uji runtime.

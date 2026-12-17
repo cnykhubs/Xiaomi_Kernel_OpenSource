@@ -5,6 +5,7 @@ on:
     branches: [arena/320d4019-xiaomi-kernel-opensource]
     paths:
       - .github/workflows/audit-existing-module-report.yml
+      - tools/surya-audit/**
   workflow_dispatch:
 
 permissions:
@@ -16,6 +17,9 @@ jobs:
     if: github.ref == 'refs/heads/arena/320d4019-xiaomi-kernel-opensource'
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
+      - name: Test ABI comparison tool
+        run: python3 tools/surya-audit/test_compare_modversions.py -v
       - name: Download existing build diagnostics
         uses: actions/download-artifact@v4
         with:
