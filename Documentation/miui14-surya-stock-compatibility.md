@@ -1,3 +1,8 @@
+> **Historical audit — wrong dump for the current target.** The user has
+> corrected the target to V14.0.1.0.SJGMIXM. Do not treat the fstab,
+> packaging, modules, or init findings below as facts about that ROM. See
+> [the corrected target audit](miui14-surya-v14.0.1-stock-audit.md).
+
 # Surya MIUI 14 stock compatibility audit
 
 This audit compares the source at `7a68d2621` (4.14.156 with partial
