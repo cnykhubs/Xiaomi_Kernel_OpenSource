@@ -418,3 +418,9 @@ not evidence that any particular path, encryption policy version, device-mapper
 format, or fallback actually runs on this device. The candidate's legacy
 fscrypt/dm-default-key implementation cannot be certified compatible from
 strings; actual runtime and on-disk policy remain unverified.
+
+The imported `vendor/lib64/libcryptfshwhidl.so` has HIDL implementation
+symbols for setKey, updateKey, clearKey and setIceParam and references
+`libcryptfshwcommon.so` (see `audit/surya-cryptfshwhidl-static.log`).
+Symbol presence alone does not link this interface to the specific wrapped-key
+path used by vold or prove its compatibility with the candidate kernel.

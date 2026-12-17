@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           base='https://gitlab.com/Android-Dumps/poco/surya/-/raw/47617823f73a3288ee5d42c611e0e22a339512ab'
           dest=stock-surya-V14.0.1.0.SJGMIXM
-          paths=('vendor/lib64/libcryptfshwhidl.so')
+          paths=('vendor/lib64/libcryptfshwcommon.so')
           for path in "${paths[@]}"; do
             test ! -e "$dest/$path"
             mkdir -p "$dest/$(dirname "$path")"
@@ -29,9 +29,9 @@ jobs:
             test "$(head -c4 "$dest/$path" | od -An -tx1 | tr -d ' \n')" = '7f454c46'
             test "$(stat -c%s "$dest/$path")" -lt 100000000
           done
-          { echo 'Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab'; sha256sum "${paths[@]/#/$dest/}"; } > "$dest/CRYPTFSHW-LIB-IMPORT-MANIFEST.txt"
+          { echo 'Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab'; sha256sum "${paths[@]/#/$dest/}"; } > "$dest/CRYPTFSHW-COMMON-IMPORT-MANIFEST.txt"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -f -- "$dest/CRYPTFSHW-LIB-IMPORT-MANIFEST.txt" "${paths[@]/#/$dest/}"
-          git commit -m 'Import stock cryptfshw library for audit'
+          git add -f -- "$dest/CRYPTFSHW-COMMON-IMPORT-MANIFEST.txt" "${paths[@]/#/$dest/}"
+          git commit -m 'Import stock cryptfshw common library for audit'
           git push origin HEAD:refs/heads/arena/4e725e92-xiaomi-kernel-opensource
