@@ -216,3 +216,11 @@ Port inline encryption rujukan LineageOS commit
 ini juga memiliki jalur ICE/PFK lama yang aktif. Memasukkan patch sebesar itu
 sebagai perubahan kecil tanpa audit coexistence dan uji data dapat merusak data
 terenkripsi; perubahan FBE belum diterapkan dan installer tetap diblokir.
+
+Run 50067360886 berhasil membangun Image.gz dengan binderfs, namun step audit
+ABI berakhir exit 1 sebelum menulis ringkasan/packing. Penyebab yang dapat
+dibuktikan dari workflow: shell Actions memakai `-e` dan skrip audit sengaja
+mengembalikan 1 untuk ketidakcocokan, sehingga `status=$?` tidak tercapai.
+Workflow sekarang menonaktifkan `-e` sementara pada pemanggilan audit, lalu
+melaporkan status sebagai diagnostik tanpa mengklaim modul kompatibel. Tidak
+ada rincian audit run tersebut yang dapat diverifikasi dari anotasinya.

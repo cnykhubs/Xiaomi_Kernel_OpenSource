@@ -79,11 +79,13 @@ jobs:
       - name: Compare stock module version CRCs (diagnostic only)
         run: |
           set -u
+          set +e
           python3 tools/surya-audit/compare-modversions.py \
             stock-surya-V14.0.1.0.SJGMIXM/vendor/lib/modules/audio_apr.ko \
             out/Module.symvers --kernel-release out/include/config/kernel.release \
             > module-abi-report.txt 2>&1
           status=$?
+          set -e
           cat module-abi-report.txt
           while IFS= read -r line; do
             case "$line" in
