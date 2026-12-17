@@ -56,6 +56,7 @@ jobs:
       - name: Check binderfs regressions
         run: |
           python3 tools/surya-audit/test_binderfs_minor_bounds.py -v
+          python3 tools/surya-audit/test_binderfs_control_failure.py -v
           python3 tools/surya-audit/test_binderfs_remount.py -v
       - name: Check defconfig input
         env:

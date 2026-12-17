@@ -748,3 +748,11 @@ the rejected-remount assertion; the fixed function passes. The harness does not
 exercise the actual parser, kernel VFS, locking races or a mounted binderfs.
 Full kernel build and runtime validation remain required. FBE/ABI blockers and
 the no-boot/no-flash decision remain unchanged.
+
+An additional host harness now compiles the actual binder-control creation
+function with stubbed kernel helpers, forces `d_alloc_name()` to fail, and checks
+that the minor is released and the lock is balanced; it also checks successful
+creation retains the ID and uses the corrected exclusive bound. The pre-fix
+function compiles but fails the leaked-ID assertion; the fixed function passes.
+This is controlled host fault simulation, **not** kernel fault injection,
+namespace stress testing, or proof that binderfs is runtime-safe.
