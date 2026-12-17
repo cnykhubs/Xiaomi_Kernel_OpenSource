@@ -85,6 +85,12 @@ jobs:
             > module-abi-report.txt 2>&1
           status=$?
           cat module-abi-report.txt
+          while IFS= read -r line; do
+            case "$line" in
+              'stock vermagic:'*|'built kernel release:'*|'release match:'*|'symbol CRCs:'*|'audit failed:'*)
+                echo "::notice::$line" ;;
+            esac
+          done < module-abi-report.txt
           if [ "$status" -eq 2 ]; then
             echo '::warning::Module ABI comparison could not be completed; see report.'
           elif [ "$status" -eq 1 ]; then
