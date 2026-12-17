@@ -5,6 +5,11 @@ on:
     branches: [arena/320d4019-xiaomi-kernel-opensource]
     paths:
       - .github/workflows/experimental-kernel.yml
+      - Makefile
+      - drivers/**
+      - block/**
+      - fs/**
+      - include/**
       - arch/arm64/configs/vendor/surya-miui14_defconfig
   workflow_dispatch:
     inputs:
