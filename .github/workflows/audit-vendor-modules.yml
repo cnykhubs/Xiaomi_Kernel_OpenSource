@@ -49,6 +49,17 @@ jobs:
           e78fb540f31f2ee2d09b9411454cc0492bb453f99d94bb6014cfc5aada04ef82  qca_cld3_wlan.ko
           SUMS
           )
+          for module in mi_memory.ko exfat.ko audio_platform.ko qca_cld3_wlan.ko; do
+            scripts/extract-module-sig.pl -s "stock-modules/$module" > "reports/$module.sig.der"
+            scripts/extract-module-sig.pl -0 "stock-modules/$module" > "stock-modules/$module.unsigned"
+            if ! openssl cms -verify -binary -inform DER -in "reports/$module.sig.der" \
+              -content "stock-modules/$module.unsigned" -certfile certs/surya-miui14-module.x509.pem \
+              -noverify -out /dev/null; then
+              echo "::error::Stock certificate did not verify signature of $module"
+              exit 1
+            fi
+          done
+          echo '::notice::Stock public certificate verified signatures of all four downloaded modules.'
           symvers=audit/out/Module.symvers
           release=audit/out/include/config/kernel.release
           if [ ! -s "$symvers" ] || [ ! -s "$release" ]; then
