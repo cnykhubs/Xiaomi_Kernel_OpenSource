@@ -403,3 +403,9 @@ ia mencetak blocker, tidak mengakses perangkat, dan tidak mensertifikasi
 keamanan. Test memastikan fstab ambigu ditolak dan status tetap BLOCKED untuk
 wrapped key meskipun pilihan config disamakan. Workflow audit membaca config
 artifact build yang dipin; hasil bukan uji dekripsi atau kelayakan flash.
+
+[Run 50084816209](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50084816209)
+berhasil menjalankan lima tes audit dan menghasilkan `RESULT: BLOCKED` pada
+config build 50080215516: dua opsi inline crypto stok tidak aktif/tersedia,
+wrapped key dan kompatibilitas data terenkripsi belum teruji. Keberhasilan job
+berarti pemeriksaan berjalan, **bukan** bahwa kernel aman untuk boot.
