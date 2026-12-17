@@ -1,0 +1,13 @@
+Subset for stock compatibility audit; not a complete ROM dump.
+Source: https://gitlab.com/Android-Dumps/poco/surya at 47617823f73a3288ee5d42c611e0e22a339512ab
+Selected paths:
+  bootRE/ikconfig
+  boot
+  bootdts
+  dtbo
+  dtbodts
+  vendor/lib/modules
+  vendor/etc/fstab.default
+  vendor/etc/init/hw/init.target.rc
+Missing selected paths:
+Files larger than 100000000 bytes (omitted):
