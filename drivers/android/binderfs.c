@@ -162,6 +162,11 @@ static int binderfs_binder_device_create(struct inode *ref_inode,
 	device->miscdev.minor = minor;
 	mutex_init(&device->context.context_mgr_node_lock);
 
+	/* The stock binderfs UAPI has 8-bit major and minor fields. */
+	if (userp && (MAJOR(binderfs_dev) > U8_MAX || minor > U8_MAX)) {
+		ret = -EOVERFLOW;
+		goto err;
+	}
 	req->major = MAJOR(binderfs_dev);
 	req->minor = minor;
 

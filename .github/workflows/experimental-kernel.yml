@@ -58,6 +58,7 @@ jobs:
           python3 tools/surya-audit/test_binderfs_minor_bounds.py -v
           python3 tools/surya-audit/test_binderfs_control_failure.py -v
           python3 tools/surya-audit/test_binderfs_remount.py -v
+          python3 tools/surya-audit/test_binderfs_uapi_bounds.py -v
           python3 tools/surya-audit/test_binder_log_lifetime.py -v
       - name: Check defconfig input
         env:

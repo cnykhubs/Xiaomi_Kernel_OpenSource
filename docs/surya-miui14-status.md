@@ -791,3 +791,22 @@ for an unterminated slot. This tests the lifetime fix in isolation, not the
 running kernel, concurrent transaction-log writers/readers, or device use.
 The full kernel build is tracked separately; FBE/ABI remain blocked and the
 installer remains deliberately non-flashable.
+
+### Binderfs: stock-compatible ioctl field overflow guard
+
+Both the stock embedded UAPI header and the candidate declare
+`binderfs_device.major` and `.minor` as `__u8`. The current allocator, however,
+can produce minors greater than 255, and the extended dynamic major range can
+also exceed 255. Previously, a successful `BINDER_CTL_ADD` ioctl could silently
+truncate either returned value. The candidate now rejects such a userspace
+request with `-EOVERFLOW` before copying the result or installing the device;
+the existing error path releases the ID and device resources. In-kernel default
+device creation (`userp == NULL`) is not subject to this return-value guard.
+
+This **does not change the stock UAPI structure or ioctl number**, but it does
+intentionally change behavior for unrepresentable values from truncated success
+to failure. It does not prove that the ROM never requests such values or that
+binderfs operates correctly on-device. Host tests compile the actual guard with
+stubs for 255/256 boundaries and check source ordering and cleanup; kernel
+ioctl, allocation pressure, and runtime behavior still need testing. The
+independent FBE and module-ABI blockers remain.
