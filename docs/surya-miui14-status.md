@@ -63,18 +63,18 @@ LMK lama off, dynamic debug off, PSI, task delay accounting, BPF JIT,
 writeback throttling, dm snapshot/BOW, dan zram writeback on. File config hasil
 `make` berhasil dihasilkan secara lokal; perbandingan dengan stock tersisa 233
 baris. `DEBUG_FS` tetap y pada config hasil resolusi karena dipilih dependensi;
-tidak dipaksa mati. Konfigurasi ini belum diuji di build penuh atau perangkat.
+tidak dipaksa mati. Konfigurasi ini telah menghasilkan Image.gz dalam build Actions, tetapi belum diuji di perangkat.
 Tidak ada penghapusan/perubahan DTS, driver atau fitur enkripsi dilakukan.
 
 ## Workflow dan keterbatasan
 
 `Experimental kernel build (not flashable)` menggunakan defconfig eksperimental
-sebagai default dan mencoba clang-14/GNU binutils Ubuntu. Ini bukan toolchain
-stok clang 10.0.7/binutils 2.27, dan belum terbukti cocok. Workflow hanya
+sebagai default, Proton clang 13 dan binutils AOSP 2.27. Ini bukan clang
+stok 10.0.7 dan kompatibilitas runtime belum terbukti. Workflow hanya
 membangun Image.gz, tidak membangun DTB/DTBO; ZIP AnyKernel3 yang dihasilkan
 sengaja menolak instalasi. Tidak menyertakan DTB dalam ZIP tidak membuktikan
 DTB stok tetap utuh. Perlu validasi partisi, AVB, DTB/DTBO, modul, ramdisk dan
-format boot sebelum membuat installer yang dapat mem-flash. Build belum diuji.
+format boot sebelum membuat installer yang dapat mem-flash.
 
 Workflow `Mirror selected stock boot images` sebelumnya gagal dengan `HTTP
 Error 429: Too Many Requests` dari GitLab, bahkan setelah retry. Referensi di
@@ -158,3 +158,23 @@ workflow berikutnya mencoba binutils AOSP yang dibundel pada commit
 `ld --version` toolchain ini melaporkan `binutils-2.27-bd24d23f`, sesuai string
 toolchain stok. Ini percobaan diagnosis, belum bukti error sudah selesai;
 KASLR dan MODVERSIONS tidak dimatikan untuk menyembunyikan error.
+
+## Hasil build yang terverifikasi
+
+Run [50050180540](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50050180540)
+pada commit `ad8437ad0979ed156b0749cb6b9cecb4c9d61f9c` selesai **success**:
+`make ... Image.gz` berhasil, kemudian artifact
+`experimental-kernel-not-flashable` dan `kernel-build-log` diunggah. Toolchain
+adalah Proton Clang 13 commit `9fb011b183fe7e69b04b873ef6533b4b077e3c5e`
+dan AOSP binutils 2.27 commit `5e030eafe024784a73cdf47e6936ac0dbfc763dc`.
+Ini build kernel Image.gz, bukan bukti build semua modul atau uji boot.
+Artifact Actions dapat kedaluwarsa; ZIP berisi DTB stok referensi dan skrip
+pemeriksaan device, tetapi sengaja menolak instalasi dan tidak memuat DTBO.
+
+Kendala yang belum terpecahkan: implementasi binderfs, inline encryption,
+driver touchscreen/haptic J20C serta kompatibilitas modul vendor belum diport
+dan divalidasi. Build yang sukses tidak menyelesaikan kendala tersebut. Port
+enkripsi dan pengujian image yang belum kompatibel dapat merusak/mengunci
+data; tidak aman menghasilkan installer fungsional atau menyarankan fastboot
+boot sekarang. Perubahan kode perangkat, signing, dan kompatibilitas firmware
+memerlukan audit dan uji dengan data cadangan yang sudah diverifikasi.
