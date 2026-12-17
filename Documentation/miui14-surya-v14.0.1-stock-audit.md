@@ -447,3 +447,17 @@ appended after it. Complete hashes and header fields are recorded in
 This does not rule out other encodings or prove the bootloader's selection of
 the separately dumped `boot/dtb.img` and overlays, nor does it make a
 candidate image safe to flash.
+
+### Stock module providers for candidate-missing names
+
+For the 69 consumer-symbol entries absent from the candidate vmlinux
+`Module.symvers`, `scripts/audit-stock-module-providers.py` searched the 39
+stock module ELF symbol tables for `__ksymtab_` definitions and compared
+provider names with the stock `modules.dep`. The complete result is
+`audit/surya-candidate-missing-stock-providers.tsv`: 63 entries have a stock
+module provider named in the consumer's `modules.dep`; six have none among
+the supplied stock modules (five consumed by `mi_memory.ko`, one by
+`wil6210.ko`). These counts are entries, not unique names. This is a
+**name-only** analysis: it does not compare provider CRCs, establish the
+exports of stock vmlinux, or establish candidate loadability. The existing
+module_layout CRC and signature blockers still apply to all 39 modules.

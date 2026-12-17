@@ -56,3 +56,5 @@ Sediakan source modul/kernel yang cocok, detail vold/keymaster, dan bukti DT ter
 - `libcryptfshwcommon.so` stock terimpor pada `3fc40cbf7`: simbol QSEECom create/update/wipe, ioctl dan string `/dev/icesdcc`, `/dev/qseecom`; keberadaan simbol/string tidak membuktikan jalur operasi wrapped key aktif atau kompatibilitas kernel.
 
 - Audit payload stock: 35.305.488 byte ARM64 Image terdekompresi, tidak ada magic FDT mentah dalam payload; 11 unit test lulus. Ini tidak membuktikan format yang diperlukan bootloader atau DT runtime.
+
+- Audit 69 entri CRC yang tidak ada pada candidate vmlinux: 63 memiliki nama ekspor pada modul stock dan provider tercatat pada modules.dep; 6 tanpa provider yang ditemukan di 39 modul stock (5 di mi_memory, 1 di wil6210). Ini hanya pencocokan nama, bukan bukti CRC cocok atau modul bisa dimuat. Bukti `audit/surya-candidate-missing-stock-providers.tsv`; 13 unit test lulus.
