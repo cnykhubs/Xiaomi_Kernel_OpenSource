@@ -756,3 +756,16 @@ creation retains the ID and uses the corrected exclusive bound. The pre-fix
 function compiles but fails the leaked-ID assertion; the fixed function passes.
 This is controlled host fault simulation, **not** kernel fault injection,
 namespace stress testing, or proof that binderfs is runtime-safe.
+
+Build [50100455307](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50100455307)
+successfully built the candidate containing all three binderfs fixes and ran
+the host regression checks, including the fault-simulation harness. Its stock
+audio module report remains 27/41 matching, 14 different, none missing, and
+its release is `4.14.117-perf-g9d1ca1395`. Module-layout diagnostic
+[50103465782](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50103465782)
+matched its reconstruction to that build's report. FBE audit
+[50103465635](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50103465635)
+used that same build config and returned `RESULT: BLOCKED`: the two stock
+inline-crypto options are missing, and wrapped-key and existing-data behavior
+remain unvalidated. CI success is not on-device validation; installer remains
+non-flashable and no candidate is approved for booting.
