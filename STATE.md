@@ -9,7 +9,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - [done] Build inkremental Proton Clang `Image.gz-dtb` berhasil (exit 0), log `audit/surya-build-5.log`; beberapa warning DTC tetap ada. Ini bukan bukti kompatibilitas atau keamanan flash.
 - [done] Diff config tekstual lengkap: 243 perbedaan (27 nilai berbeda, 175 absent di kandidat, 41 absent di stock), bukti `audit/surya-stock-config-diff.tsv`, config kandidat dan log. Tindak lanjut perilaku/ABI tetap perlu review, bukan dianggap cocok.
 - [blocked] DTB/DTBO: inventory stock (16 FDT) dan kandidat QRD/IDP dicatat, build DTBs sukses dengan warnings; percobaan fdtoverlay gagal `FDT_ERR_BADOVERLAY`, penyebab dan DT terpilih belum diketahui. Semantic diff dan uji kamera terhalang format/DT runtime; lihat `audit/surya-stock-dt-comparison.log`.
-- [doing] Sertifikat, vermagic, CRC dan dependency modul: audit biner stock; bangun ulang kandidat untuk `Module.symvers` dan sertifikat agar perbandingan CRC/signer dapat dilakukan. Lima file `target` berstatus modified tetap tidak disentuh dan harus dicatat sebagai batas reproducibility.
+- [blocked] Kompatibilitas modul: perbandingan stock vs candidate selesai, tetapi 39/39 `module_layout` CRC berbeda dan signer stock tidak dipercaya candidate build; signature stock valid dengan sertifikat publik stock. Perlu source/build modul dan kernel yang cocok, bukan force load. Bukti lengkap di `audit/` dan dokumentasi.
 - [blocked] Enkripsi `ice,wrappedkey`: perilaku vold/keymaster dan policy data perangkat belum terbukti; implementasi spekulatif berisiko kehilangan data. Analisis awal di dokumentasi audit.
 - [blocked] ABI tagged address, binderfs, fs-verity, incremental FS dan vibrator: perbedaan diketahui, tetapi implementasi/persyaratan userspace lengkap serta pengujian perangkat belum tersedia; lihat audit.
 - [blocked] Uji boot, unlock, driver, OTA dan suspend: perangkat yang dapat dipulihkan dan backup belum tersedia.
@@ -25,7 +25,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Bangun ulang kandidat dengan Proton Clang untuk `Module.symvers` dan sertifikat sambil menganalisis vermagic, signature dan CRC modul stock. DT semantic diff memerlukan pemahaman format overlay dan bukti pemilihan perangkat. Tinjau perbedaan config berdampak secara terpisah. Jangan flash atau format data tanpa backup dan persetujuan.
+Tinjau perbedaan config berdampak dan ABI userspace berdasarkan bukti dump; kompatibilitas modul memerlukan source/build yang cocok, DT semantic diff memerlukan format overlay dan bukti pemilihan perangkat. Jangan flash atau format data tanpa backup dan persetujuan.
 
 - Pemulihan workspace sesi: HEAD diselaraskan secara mixed dengan branch remote tanpa mengubah berkas; lima file di direktori bernama `target` berbeda dari HEAD dan tetap tidak disentuh. Jangan sertakan perubahan tersebut dalam commit audit tanpa pemeriksaan.
 - Tes `python3 -m unittest discover -s scripts/tests -v`: 3 lulus pada sesi audit ini.
@@ -36,6 +36,8 @@ Bangun ulang kandidat dengan Proton Clang untuk `Module.symvers` dan sertifikat 
 
 - `boot/kernel` stock satu gzip tanpa trailing bytes; `boot/dtb.img` mengandung 16 record FDT berurutan. Mencocokkan ID QRD/IDP bukan bukti pemilihan atau kompatibilitas. `audit/surya-dtbs-5.log` dan `audit/surya-stock-dt-comparison.log` merekam bukti/limitasi.
 
-- Inventaris 39 modul stock: semuanya vermagic `4.14.190-perf-g9365b7d6fb08`, `module_layout` CRC `0x6968ee15`, signature PKCS#7 SHA-512 issuer dan serial sama, tanpa sertifikat dalam PKCS#7; data bukan verifikasi signature. Metadata kandidat sementara dan CSV ada di dokumentasi audit. Build kandidat untuk CRC sedang berlangsung via process `build-kandidat-untuk-audit-modul-1b5563ae` PID 20334, log `audit/surya-abi-build.log`; jangan mulai build duplikat.
+- Inventaris 39 modul stock: semuanya vermagic `4.14.190-perf-g9365b7d6fb08`, `module_layout` CRC `0x6968ee15`, signature PKCS#7 SHA-512 issuer dan serial sama, tanpa sertifikat dalam PKCS#7; data bukan verifikasi signature. Metadata kandidat sementara dan CSV ada di dokumentasi audit. Build kandidat untuk CRC selesai sukses (exit 0), log `audit/surya-abi-build.log`; `module_layout` kandidat 0x984aa0ed tidak cocok dengan stock. Lima file `target` modified tidak disentuh dan target config n.
 
 - Sertifikat **publik** pada offset 29665024 dari kernel stock gzip terdekompresi SHA-256 DER `6e82206b05d6b7676b7245bda7c6960bf11de157ba036876459b9569d8500705`; 39/39 signature PKCS#7 stock diverifikasi dengannya (`audit/surya-stock-signature-verification.tsv`, tanpa verifikasi rantai trust), uji satu byte diubah gagal sebagaimana mestinya. Kandidat memakai sertifikat build berbeda; kompatibilitas trust dan CRC belum dipastikan.
+
+- Perbandingan 2.689 entri CRC stock ke vmlinux kandidat: 1.152 cocok, 1.468 berbeda, 69 tidak ada di symvers (sebagian mungkin diekspor modul stock). Bukti `audit/surya-stock-vs-candidate-crcs.tsv`. Signer kandidat berbeda, 39 verifikasi gagal terhadap kunci kandidat; jangan force-load.

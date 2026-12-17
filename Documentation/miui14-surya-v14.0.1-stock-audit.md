@@ -233,6 +233,44 @@ symbol CRCs still have to match, as do signature enforcement, exported
 symbols, dependencies and runtime semantics. Do not disable enforcement or
 force-load stock modules.
 
+## Candidate module ABI comparison: incompatibility confirmed
+
+A fresh Proton Clang candidate build completed with `BUILD_EXIT=0` in
+`audit/surya-abi-build.log`; candidate `Module.symvers` is preserved as
+`audit/surya-candidate-Module.symvers` and the compared config is byte-identical
+to `audit/surya-candidate.config`. Its release is
+`4.14.156-perf-g4ea06459d`. Five pre-existing working-tree changes beneath
+`drivers/{nvme/,}target` were present, but the generated config disables
+`NVME_TARGET` and `TARGET_CORE`; this is still a reproducibility limitation.
+The build image is temporary and is **not validated for flashing**.
+
+Every stock module carries `module_layout` CRC `0x6968ee15`; this candidate's
+`module_layout` CRC is `0x984aa0ed`. With `CONFIG_MODVERSIONS=y`,
+`kernel/module.c` checks that specific CRC before loading, so all 39 stock
+modules are expected to fail that check even if their signatures were trusted.
+This is independent of the release-string handling explained above.
+
+The full 2,689 stock version entries compared against the candidate's vmlinux
+exports give **1,152 matches, 1,468 mismatches and 69 absent from the candidate
+symvers** (`audit/surya-stock-vs-candidate-crcs.tsv`). Missing entries could be
+provided by other stock modules; they are not automatically missing runtime
+symbols. CRC equality is not proof of equivalent behavior, and the counts are
+module-symbol entries, not independent failures or distinct symbols. Reproduce
+with `scripts/compare-module-crcs.py`; 5 script tests pass.
+
+The new build's generated public signing certificate is saved as
+`audit/surya-candidate-build-signer.pem`. Its public key differs from the stock
+certificate, and verification of all 39 stock signatures against this
+certificate failed (`audit/surya-stock-signatures-vs-candidate-key.tsv`). The
+candidate enables `MODULE_SIG_FORCE`, has `SYSTEM_TRUSTED_KEYS=""`, and does
+not reserve an extra certificate slot; its checked-in signing path generates a
+new key per clean build. Therefore stock-signed modules are not accepted by
+this build's configured built-in trust as-is. Even importing the stock public
+certificate would not solve the independently confirmed `module_layout` and
+other CRC differences. Do not force-load modules, relax enforcement, or assume
+that re-signing changes their binary ABI. A compatible module source/build and
+safe device testing are still needed.
+
 ## Full generated configuration comparison
 
 The stock `bootRE/ikconfig` imported from dump commit
