@@ -455,3 +455,52 @@ not copying an isolated structure or enabling a missing config flag. The build
 run [50084815610](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50084815610)
 also completed successfully; a successful build does not remove these blockers.
 No flashable or safe-to-boot image is released, and the installer stays blocked.
+
+#### Reference-tree header triage (not an FBE port)
+
+The stock embedded headers also provide a way to evaluate a *candidate
+reference*, not to reconstruct missing stock implementations. The following
+comparison used eight files from `LineageOS/android_kernel_xiaomi_surya`,
+commit `1e8108ad1ad01d73738f49fe287dd521370fec73` (4.14.246), obtained
+through the GitHub contents API at that exact commit. After a simple comment
+removal and per-line whitespace trim, these six headers have identical text to
+the stock embedded headers:
+
+- `include/linux/blk-crypto.h`, `include/linux/keyslot-manager.h`
+- `include/linux/blk_types.h`, `include/linux/fscrypt.h`
+- `include/linux/bio.h`, `include/crypto/ice.h`
+
+`include/linux/blkdev.h` and `include/linux/module.h` differ. In particular,
+stock `blkdev.h` contains `turbo_write_dev` under `CONFIG_UFSTW`, which is `y`
+in the stock configuration; the reference header lacks this field. The
+reference `struct module` has `using_gplonly_symbols`, absent in the stock
+embedded header as well as this candidate source. Therefore blindly switching
+to, or wholesale copying from, that reference could introduce other ABI and
+storage mismatches. The reference remains useful for studying the broad
+inline-encryption architecture, but **matching header text is not evidence of
+matching C implementations, wrapped-key handling, binary layout, CRCs or safe
+access to existing encrypted data**. The normalizer is a lexical heuristic,
+not a C parser, and also ignores preprocessor evaluation.
+
+Reproduce without modifying the source tree (requires authenticated `gh` and
+`base64`):
+
+```bash
+set -o pipefail
+ref=1e8108ad1ad01d73738f49fe287dd521370fec73
+mkdir -p /tmp/surya-ref/include/{linux,crypto}
+for p in include/linux/blk-crypto.h include/linux/keyslot-manager.h \
+  include/linux/blk_types.h include/linux/blkdev.h include/linux/fscrypt.h \
+  include/linux/bio.h include/crypto/ice.h include/linux/module.h; do
+  gh api "repos/LineageOS/android_kernel_xiaomi_surya/contents/$p?ref=$ref" \
+    --jq '.content' | base64 -d > "/tmp/surya-ref/$p" || exit 1
+done
+python3 tools/surya-audit/compare-reference-headers.py \
+  /tmp/surya-headers-audit.tar.xz /tmp/surya-ref
+python3 tools/surya-audit/test_compare_reference_headers.py -v
+```
+
+The storage patch remains unapplied: the previously recorded `git apply --check`
+failure affects fscrypt, F2FS, block and UFS together. No safe data-preserving
+implementation or on-device test has yet been established; do not boot the
+candidate or treat this comparison as a readiness result.
