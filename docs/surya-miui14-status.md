@@ -563,3 +563,15 @@ This is not a real kernel build, and it does not establish whether enabling the
 option is safe or appropriate; it demonstrates that this single config change
 alone does not reproduce the stock module CRC. Other observed type differences
 and the independent FBE blocker remain.
+
+#### Candidate config alignment: software TTBR0 PAN
+
+The candidate defconfig now explicitly enables `CONFIG_ARM64_SW_TTBR0_PAN=y`,
+matching the stock ikconfig. This is an existing arm64 security feature in the
+Q source, not an imported driver or a change to FBE. It changes user-memory
+access and the kernel ABI, and has **not** been runtime-tested on this device.
+A local `defconfig` + `silentoldconfig` confirms the option resolves to `y`;
+the module-layout reconstruction is `049b4cb9`, still different from stock
+`6968ee15`. A full build and its module report must be checked separately. The
+change must not be interpreted as resolving any storage, module, hardware, or
+boot blocker; the installer remains deliberately disabled.
