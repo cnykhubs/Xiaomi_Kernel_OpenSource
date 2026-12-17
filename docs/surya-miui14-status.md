@@ -48,7 +48,8 @@ Perbedaan penting (kandidat -> stok):
   atau mengubahnya hanya berdasarkan satu simbol.
 * Stok memiliki `ANDROID_BINDERFS`, `BLK_INLINE_ENCRYPTION`,
   `TOUCHSCREEN_NT36xxx_HOSTDL_SPI_J20C`, dan `AW8624_HAPTIC_J20C`; simbol
-  Kconfig tersebut tidak ditemukan di source ini. Kandidat memakai varian
+  Kconfig tersebut tidak ditemukan di source awal. Binderfs kemudian diport
+  secara eksperimental; opsi lain masih tidak tersedia. Kandidat memakai varian
   touchscreen dan haptic berbeda. Ini potensi ketidakcocokan substantif,
   bukan sekadar perbedaan config.
 * Kedua config mengaktifkan `MODVERSIONS`, `MODULE_SIG_FORCE`, dan
@@ -101,8 +102,9 @@ modversions aarch64` dan memiliki trailer tanda tangan modul. Source ini
 memalsukan nomor versi tidak menjamin CRC `MODVERSIONS`, ABI atau kunci tanda
 tangan modul. Karena itu nomor versi tidak dipalsukan.
 
-Binderfs, inline encryption dan driver J20C tidak diimplementasikan hanya
-dengan menambah opsi config: kode Kconfig yang diperlukan tidak ada di tree.
+Binderfs, inline encryption dan driver J20C tidak dapat diimplementasikan hanya
+dengan menambah opsi config: kode Kconfig semula tidak ada di tree. Binderfs
+kemudian diport secara eksperimental seperti dijelaskan di bawah.
 Inline encryption yang salah berisiko merusak atau membuat data FBE tak dapat
 diakses. Sampai port lengkap dan validasi tersedia, installer tetap dinonaktifkan.
 
@@ -171,9 +173,9 @@ Ini build kernel Image.gz, bukan bukti build semua modul atau uji boot.
 Artifact Actions dapat kedaluwarsa; ZIP berisi DTB stok referensi dan skrip
 pemeriksaan device, tetapi sengaja menolak instalasi dan tidak memuat DTBO.
 
-Kendala yang belum terpecahkan: implementasi binderfs, inline encryption,
-driver touchscreen/haptic J20C serta kompatibilitas modul vendor belum diport
-dan divalidasi. Build yang sukses tidak menyelesaikan kendala tersebut. Port
+Kendala yang belum terpecahkan: port binderfs belum divalidasi saat runtime;
+inline encryption dan driver touchscreen/haptic J20C belum diport; kompatibilitas
+modul vendor juga belum terbukti. Build yang sukses tidak menyelesaikan kendala tersebut. Port
 enkripsi dan pengujian image yang belum kompatibel dapat merusak/mengunci
 data; tidak aman menghasilkan installer fungsional atau menyarankan fastboot
 boot sekarang. Perubahan kode perangkat, signing, dan kompatibilitas firmware
@@ -191,8 +193,10 @@ dependensi. `binder_alloc.c` tidak diganti karena perbedaannya bukan bagian
 yang diperlukan untuk referensi fungsi binderfs yang diperiksa. Perubahan
 `binder.c` juga membawa perbedaan binder lain dari tree tersebut; bukan sekadar
 menambahkan sebuah flag, dan memerlukan audit keamanan serta runtime. Config
-`CONFIG_ANDROID_BINDERFS=y` berhasil diresolusi Kconfig. Jangan anggap ini
-kompatibel/aman sebelum build dan pengujian lebih lanjut. FBE belum diport,
+`CONFIG_ANDROID_BINDERFS=y` berhasil diresolusi Kconfig. Build `Image.gz` pada
+commit `49db22cc0880f2258aa9e9740b4ef9e620ec2905` berhasil di
+[run 50066395129](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50066395129).
+Hasil ini belum membuktikan kompatibilitas atau keamanan runtime. FBE belum diport,
 installer tetap dinonaktifkan.
 
 ## Audit ABI modul berikutnya
