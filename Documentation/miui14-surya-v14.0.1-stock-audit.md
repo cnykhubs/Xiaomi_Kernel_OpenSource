@@ -424,3 +424,13 @@ symbols for setKey, updateKey, clearKey and setIceParam and references
 `libcryptfshwcommon.so` (see `audit/surya-cryptfshwhidl-static.log`).
 Symbol presence alone does not link this interface to the specific wrapped-key
 path used by vold or prove its compatibility with the candidate kernel.
+
+The pinned `vendor/lib64/libcryptfshwcommon.so` (manifest
+`CRYPTFSHW-COMMON-IMPORT-MANIFEST.txt`, evidence
+`audit/surya-cryptfshwcommon-static.log`) imports `QSEECom_create_key`,
+`QSEECom_update_key_user_info`, `QSEECom_wipe_key` and `ioctl`; it contains
+`/dev/icesdcc` and `/dev/qseecom` literals. Candidate and stock configs both
+set `CONFIG_QSEECOM=y`. Neither a device path nor a symbol establishes which
+branch is used for this UFS-backed device, the actual ioctl ABI, or whether
+file-encryption wrapped keys follow this HAL path. No data access or device
+modification was attempted.
