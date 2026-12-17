@@ -111,3 +111,12 @@ Build dicoba melalui workflow dengan Proton Clang dari commit
 Mesin lokal tidak memiliki clang, bc, header OpenSSL maupun cross compiler;
 `apt-get update` gagal mengakses deb.debian.org. Hasil build Actions harus
 dilihat dari run aktual, tidak diasumsikan sukses.
+
+Build run 50046561546 gagal dengan pesan asli:
+`Cannot use CONFIG_CC_STACKPROTECTOR_STRONG: -fstack-protector-strong not supported by compiler`.
+Diagnosis: uji compiler tersembunyi gagal karena clang menjalankan assembler
+host `as` untuk target arm64 (`as: unrecognized option '-EL'`), bukan karena
+opsi stack protector tidak didukung. Makefile hanya memberi `--prefix=` berupa
+direktori, sehingga clang memilih assembler tanpa prefix. Makefile kini
+menyertakan prefix CROSS_COMPILE pada argumen itu; uji assembler minimal
+berhasil dengan `aarch64-linux-gnu-as`. Proteksi stack tidak dimatikan.
