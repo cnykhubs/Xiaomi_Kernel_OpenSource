@@ -321,3 +321,23 @@ Run audit tambahan 50078556171 gagal saat mengambil `mi_memory.ko` dengan
 error asli `transform: short source buffer` dari `gh api` pada runner. Path
 artifact build terbukti benar. Pengunduhan binari diganti menjadi `curl` ke
 GitHub API dengan header raw; checksum tetap wajib cocok sebelum audit.
+
+### Hasil audit empat modul tambahan
+
+[Run 50078881485](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50078881485)
+berhasil memverifikasi checksum unduhan dan membandingkan dengan
+`Module.symvers` build `6441cce5d` (bukan build kernel baru):
+
+| Modul | Jumlah | Cocok | CRC berbeda | Tidak ada pada symvers build |
+| --- | ---: | ---: | ---: | ---: |
+| `mi_memory.ko` | 31 | 8 | 18 | 5 |
+| `exfat.ko` | 125 | 41 | 84 | 0 |
+| `audio_platform.ko` | 122 | 47 | 75 | 0 |
+| `qca_cld3_wlan.ko` | 409 | 200 | 209 | 0 |
+
+Keempatnya menunjukkan mismatch `module_layout` yang sama seperti sampel
+`audio_apr.ko`. Simbol yang tidak ada pada dump build bisa merupakan ekspor
+modul lain dan belum dapat disebut hilang dari seluruh sistem. Laporan lengkap
+tersedia sebagai artifact `extra-vendor-module-abi-reports`; kecocokan CRC
+sebagian bukan bukti validasi tanda tangan atau runtime. Lima tes parser juga
+lulus pada run tersebut. Tidak ada perubahan kode enkripsi atau flash dilakukan.
