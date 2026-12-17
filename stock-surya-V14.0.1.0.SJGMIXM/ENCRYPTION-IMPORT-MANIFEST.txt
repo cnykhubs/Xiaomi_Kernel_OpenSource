@@ -1,0 +1,3 @@
+Additional audit-only files; source commit 47617823f73a3288ee5d42c611e0e22a339512ab
+86142bfd7aaeb25808bcbd71143b841febd5605df3824957e6c0c6d6caf37b7f  stock-surya-V14.0.1.0.SJGMIXM/system/system/bin/vold
+81f90c594bcad20e87dab9b97e3bf16da1a37f891bd22f26c91645197b3aadbc  stock-surya-V14.0.1.0.SJGMIXM/vendor/bin/hw/vendor.qti.hardware.cryptfshw@1.0-service-qti
