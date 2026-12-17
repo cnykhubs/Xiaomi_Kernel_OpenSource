@@ -127,3 +127,23 @@ GCC host modern memakai `-fno-common`; lexer dan parser sama-sama mendefinisikan
 simbol. Lexer `.l` dan salinan shipped sekarang mendeklarasikannya `extern`,
 sementara parser tetap menjadi definisi tunggal. Ini hanya alat build host,
 bukan perubahan DTS.
+
+Template AnyKernel3 mencantumkan device `surya` dan `surya_in`, mengemas DTB
+referensi stok, dan tidak menyertakan image DTBO. Instalasi tetap sengaja
+ditolak sebelum fungsi patch/flash dipanggil: deteksi device bukan bukti ABI,
+FBE, format boot, atau keamanan data sudah benar. Tidak ada `dtbo.img` utuh
+yang direkonstruksi dari overlay.
+
+### Rencana tes setelah blocker diselesaikan
+
+Jangan tes image saat ini. Backup `boot` dan `dtbo` dari perangkat/firmware
+yang benar sebelum eksperimen; verifikasi nama partisi dan checksum. Bila akses
+root/recovery tersedia, baca partisi tersebut ke file dan salin keluar dari HP;
+jangan gunakan perintah tulis. Pastikan firmware cocok dan cara pemulihan
+tersedia. Setelah image boot sementara yang valid dan kompatibel tersedia,
+verifikasi apakah bootloader perangkat mendukung `fastboot boot <boot.img>`;
+itu memerlukan boot image lengkap, bukan `Image.gz` atau ZIP AnyKernel. Bahkan
+boot sementara masih dapat memodifikasi/migrasi data lewat Android dan bukan
+jaminan aman: gunakan backup teruji, dan jangan lanjut bila enkripsi atau
+pemulihan tidak pasti. Periksa log boot, modul, kamera, fingerprint, sensor,
+charging dan temperatur sebelum mempertimbangkan tindakan permanen.

@@ -7,6 +7,7 @@ on:
       - .github/workflows/experimental-kernel.yml
       - Makefile
       - scripts/**
+      - packaging/**
       - drivers/**
       - block/**
       - fs/**
@@ -74,7 +75,8 @@ jobs:
           git -C /tmp/anykernel3 checkout --detach 41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1
           rm -rf /tmp/anykernel3/.git
           cp out/arch/arm64/boot/Image.gz /tmp/anykernel3/Image.gz
-          printf '#!/sbin/sh\necho "Experimental package: installation disabled; boot layout and compatibility unverified."\nexit 1\n' > /tmp/anykernel3/anykernel.sh
+          cp stock-surya-V14.0.1.0.SJGMIXM/boot/dtb.img /tmp/anykernel3/dtb.img
+          cp packaging/surya-anykernel3/anykernel.sh /tmp/anykernel3/anykernel.sh
           chmod 755 /tmp/anykernel3/anykernel.sh
           (cd /tmp/anykernel3 && zip -qr "$GITHUB_WORKSPACE/AnyKernel3-NOT-FLASHABLE.zip" .)
           cp out/.config kernel-build.config
