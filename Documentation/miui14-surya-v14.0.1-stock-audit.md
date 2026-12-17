@@ -461,3 +461,19 @@ the supplied stock modules (five consumed by `mi_memory.ko`, one by
 **name-only** analysis: it does not compare provider CRCs, establish the
 exports of stock vmlinux, or establish candidate loadability. The existing
 module_layout CRC and signature blockers still apply to all 39 modules.
+
+### Cross-module CRC verification
+
+`scripts/compare-stock-module-providers.py` independently examines each
+stock module's defined `__ksymtab_` entries and corresponding absolute
+`__crc_` ELF symbols, then compares those CRC values to imports from the
+other supplied stock modules. It found 63 provider/consumer rows (49 unique
+symbols across 13 consumers), and **63/63 CRCs match**. Results are in
+`audit/surya-stock-module-provider-crcs.tsv`; these are exactly the 63
+stock-module-provider entries previously absent from candidate vmlinux
+`Module.symvers`. Two synthetic tests cover absolute CRC parsing and
+conflicting CRC rejection. This is evidence of consistency within this stock
+module subset, not proof of successful loading or matching the candidate
+kernel: the candidate rejects the common `module_layout` CRC and does not
+trust their stock signer. Stock vmlinux exports and runtime ordering were not
+verified by this comparison.
