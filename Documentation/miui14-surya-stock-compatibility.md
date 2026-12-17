@@ -4,11 +4,12 @@ This audit compares the source at `7a68d2621` (4.14.156 with partial
 4.14.157 backports) and `arch/arm64/configs/vendor/sdmsteppe-perf_defconfig`
 with the supplied **Surya Global V14.0.2.0.SJGMIXM, Android 12** dump. It
 is a static source review, not proof that a built kernel boots or can unlock
-existing data. No source or configuration changes are made by this audit.
+existing data. The device-mapper configuration change described below has not been built or device-tested.
 
 Stock inputs:
 
 * [boot/ramdisk/fstab.qcom](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/boot/ramdisk/fstab.qcom)
+* [bootRE/ikconfig](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/bootRE/ikconfig) (extracted stock configuration, reporting Linux/arm64 4.14.180)
 * [boot/img_info](https://www.gitgud.io/okbuddygsi-dumps/poco/surya/-/raw/surya_global-user-12-RKQ1.211019.001-V14.0.2.0.SJGMIXM-release-keys/boot/img_info)
 
 ## Findings
@@ -20,7 +21,7 @@ Stock inputs:
 | `/data`: `reserve_root=32768,resgid=1065,fsync_mode=nobarrier`, quota and filesystem checkpoint | The F2FS parser recognizes the first three options, including the `nobarrier` value. Defconfig enables F2FS and quota; F2FS has a `checkpoint=enable/disable` parser. | Source-level evidence only; the stock fs_mgr flags and checkpoint behavior must be tested end-to-end. |
 | `/system`, `/system_ext`, `/product`, `/vendor`: ext4, logical partitions and AVB | Defconfig enables ext4, device mapper and dm-verity/FEC. | Components exist; this does not verify first-stage partition creation, verity keys, device tree, or the built configuration. |
 | `/metadata`, `/cache`, `/vendor/dsp`, `/mnt/vendor/persist`: ext4; firmware and removable storage: vfat | Defconfig enables ext4 and vfat. | Filesystem drivers are configured; mount options, block nodes and security labels remain to be tested. |
-| Zram: `zramsize=50%,zram_backingdev_size=512M` | `CONFIG_ZRAM=y`; `CONFIG_ZRAM_WRITEBACK` is absent from the defconfig and its Kconfig default is `n`. | Backing-device writeback is likely unavailable with this defconfig; verify the generated `.config` and stock init/vold behavior before changing it. Zram itself is enabled. |
+| Zram: `zramsize=50%,zram_backingdev_size=512M` | `CONFIG_ZRAM=y`; `CONFIG_ZRAM_WRITEBACK` is absent from the defconfig and its Kconfig default is `n`. | Both stock `ikconfig` and the newly generated `.config` have `CONFIG_ZRAM_WRITEBACK` disabled, despite the fstab entry. Do not enable it merely based on fstab; stock init/vold behavior remains to be checked. |
 | UFS sysfs path includes `1d84000.ufshc`; USB controller command line is `a600000.dwc3` | Qualcomm UFS, UFS ICE and DWC3 MSM are enabled; `atoll.dtsi` and `atoll-usb.dtsi` contain corresponding controller addresses. | Address and configuration evidence only; the actual selected DTB/DTBO and driver operation are not validated. |
 | Boot image reports gzip, page size 4096 and offsets in `boot/img_info` | These are boot image packaging properties, not proof of the kernel's memory page size or DTB selection. | Preserve the stock packaging parameters when constructing an image; no image has been built or inspected. |
 
@@ -40,6 +41,38 @@ Stock inputs:
    including boot, first-stage mounts, AVB, `/data` unlock after reboot and
    credential changes, file I/O, checkpoint/OTA, USB and UFS. Never format
    `/data` as a compatibility test without explicit authorization.
+
+## Stock kernel configuration comparison
+
+The dump provides an extracted `bootRE/ikconfig`; this is stronger evidence than
+inferring options from fstab. Configuration symbols alone do not establish
+identical implementations or ABIs. The stock kernel is 4.14.180, not the
+4.14.156 base of this branch.
+
+* Stock has `CONFIG_DM_SNAPSHOT=y` and `CONFIG_DM_BOW=y`. Both implementations
+  exist in this tree, but were disabled in the generated configuration. The
+  `sdmsteppe-perf_defconfig` now requests both built-in. A fresh configuration
+  generation confirmed both plus their `DM_BUFIO` dependency. This aligns
+  availability of targets, **not** their behavior or on-disk compatibility;
+  no OTA or checkpoint test has been run.
+* Stock has `CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y`,
+  `CONFIG_SCSI_UFS_CRYPTO=y`, and `CONFIG_SCSI_UFS_CRYPTO_QTI=y`. This tree
+  uses a different legacy interface (`CONFIG_SCSI_UFS_QCOM_ICE=y`); the stock
+  symbols are not defined by its Kconfig. Renaming options cannot supply the
+  missing block-crypto/fscrypt functionality.
+* Stock has `CONFIG_FS_VERITY=y`, `CONFIG_FS_VERITY_BUILTIN_SIGNATURES=y`,
+  `CONFIG_INCREMENTAL_FS=y`, and `CONFIG_ANDROID_BINDERFS=y`. These Kconfig
+  symbols were not found in this source. Determine stock userspace use and
+  dependencies before a backport; absence is a compatibility risk, not proof of
+  an immediate boot failure. The legacy binder device list is configured.
+* Stock has `CONFIG_AW8624_HAPTIC_J20C=y` and `CONFIG_TARGET_PROJECT_J20C=y`;
+  these exact Kconfig symbols were not found in this source. The generated
+  configuration has `CONFIG_AW8624_HAPTIC=y`. Do not assume these are
+  interchangeable; compare stock DT, driver interfaces and vendor userspace.
+* Stock and generated configurations both have `CONFIG_ZRAM_WRITEBACK` off;
+  the fstab's `zram_backingdev_size` alone does not justify changing it.
+  Both have `CONFIG_QTI_PDC_SDMMAGPIE=y`, and both have `CONFIG_EXFAT_FS=m`.
+  Module binary/version compatibility remains unverified.
 
 Stock kernel binary and runtime logs have not been analyzed here. The fstab and
 image metadata are necessary evidence but cannot prove the ROM boots, or that
