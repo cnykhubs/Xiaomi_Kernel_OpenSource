@@ -114,12 +114,12 @@ static int binderfs_binder_device_create(struct inode *ref_inode,
 	bool use_reserve = true;
 #endif
 
-	/* Reserve new minor number for the new device. */
+	/* ida_simple_get() takes an exclusive upper bound. */
 	mutex_lock(&binderfs_minors_mutex);
 	if (++info->device_count <= info->mount_opts.max)
 		minor = ida_simple_get(&binderfs_minors, 0,
-				      use_reserve ? BINDERFS_MAX_MINOR + 1:
-						    BINDERFS_MAX_MINOR_CAPPED + 1,
+				      use_reserve ? BINDERFS_MAX_MINOR :
+						    BINDERFS_MAX_MINOR_CAPPED,
 				      GFP_KERNEL);
 	else
 		minor = -ENOSPC;
@@ -430,9 +430,10 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
 
 	/* Reserve a new minor number for the new device. */
 	mutex_lock(&binderfs_minors_mutex);
+	/* ida_simple_get() uses an exclusive upper bound. */
 	minor = ida_simple_get(&binderfs_minors, 0,
-			      use_reserve ? BINDERFS_MAX_MINOR  + 1:
-					    BINDERFS_MAX_MINOR_CAPPED + 1,
+			      use_reserve ? BINDERFS_MAX_MINOR :
+					    BINDERFS_MAX_MINOR_CAPPED,
 			      GFP_KERNEL);
 	mutex_unlock(&binderfs_minors_mutex);
 	if (minor < 0) {
@@ -453,8 +454,13 @@ static int binderfs_binder_ctl_create(struct super_block *sb)
 	device->miscdev.minor = minor;
 
 	dentry = d_alloc_name(root, "binder-control");
-	if (!dentry)
+	if (!dentry) {
+		/* The inode does not own the device yet, so release its ID here. */
+		mutex_lock(&binderfs_minors_mutex);
+		ida_remove(&binderfs_minors, minor);
+		mutex_unlock(&binderfs_minors_mutex);
 		goto out;
+	}
 
 	inode->i_private = device;
 	info->control_dentry = dentry;

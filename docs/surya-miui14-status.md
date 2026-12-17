@@ -703,3 +703,28 @@ blocked; do not boot the candidate against existing data.
 Inventory workflow [50097768297](https://github.com/cnykhubs/Xiaomi_Kernel_OpenSource/actions/runs/50097768297)
 completed its tests and produced the expected `BLOCKED` report. The successful
 workflow result means the inventory ran, not that the blocker was resolved.
+
+### Binderfs: IDA allocation boundary and failure cleanup fixes
+
+Audit of the experimental binderfs port found two local correctness bugs (the
+ported Lineage 19.1 version has the same code; this does not imply anything
+about stock Xiaomi binderfs):
+
+1. `ida_simple_get()`'s upper bound is **exclusive** in this source tree, but
+   both control and ordinary device allocations used `BINDERFS_MAX_MINOR + 1`.
+   That permits the ID `1 << MINORBITS`, outside the registered character
+   device range, when the allocator is exhausted. The capped non-initial IPC
+   namespace similarly used one of the four intended reserved IDs. Both
+   exclusive end arguments now omit `+ 1`.
+2. If `d_alloc_name()` fails after a binder-control minor is reserved, the
+   inode has not yet taken ownership via `i_private`, so `iput()` cannot free
+   that ID. The failure path now removes it under `binderfs_minors_mutex`
+   before freeing the device and inode.
+
+Four host-side regression checks inspect the two allocation sites, the IDA and
+registered-range contracts, the four-ID reserve boundary, and the cleanup path.
+They pass on the fix; inspection of the parent version found zero of the two
+allocation end expressions correct. These are **static checks**, not runtime,
+namespace-concurrency, fault-injection or security validation. A full build is
+required separately. Binderfs remains experimental, and none of these fixes
+resolves the FBE/ABI blockers or authorizes booting or flashing.

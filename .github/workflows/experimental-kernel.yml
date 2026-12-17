@@ -53,6 +53,8 @@ jobs:
           git -C /tmp/aosp-gcc checkout --detach FETCH_HEAD
       - name: Verify stock certificate and module signature
         run: tools/surya-audit/verify-stock-signature.sh
+      - name: Check binderfs minor allocation regressions
+        run: python3 tools/surya-audit/test_binderfs_minor_bounds.py -v
       - name: Check defconfig input
         env:
           DEFCONFIG: ${{ inputs.defconfig || 'vendor/surya-miui14_defconfig' }}
