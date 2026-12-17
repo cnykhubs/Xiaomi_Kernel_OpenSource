@@ -1,0 +1,47 @@
+name: Mirror selected stock boot images
+
+on:
+  push:
+    branches:
+      - arena/320d4019-xiaomi-kernel-opensource
+    paths:
+      - .github/workflows/mirror-stock.yml
+      - tools/stock-mirror/mirror.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-surya-stock-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/arena/320d4019-xiaomi-kernel-opensource'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/320d4019-xiaomi-kernel-opensource
+          fetch-depth: 1
+      - name: Download only selected images from the specified dump
+        run: python3 tools/stock-mirror/mirror.py
+      - name: Commit images and checksums to this branch
+        run: |
+          set -euxo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f stock-dump/V14.0.1.0.SJGMIXM/boot.img stock-dump/V14.0.1.0.SJGMIXM/manifest.json
+          for name in dtbo.img dtb.img vendor_boot.img; do
+            if [ -f "stock-dump/V14.0.1.0.SJGMIXM/$name" ]; then
+              git add -f "stock-dump/V14.0.1.0.SJGMIXM/$name"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo 'No stock image changes.'
+            exit 0
+          fi
+          git commit -m 'Mirror selected stock boot images'
+          git push origin HEAD:refs/heads/arena/320d4019-xiaomi-kernel-opensource
