@@ -238,6 +238,31 @@ these experiment outputs are **not established to match bootloader behavior**
 and must never be flashed. They can guide a carefully scoped structural
 comparison; the actual bootloader selection and applied tree remain unverified.
 
+### Raw structural diffs (diagnostic only)
+
+With the experimental exact-name overlay outputs described above and fresh
+candidate DTBs from `audit/surya-dt-comparison-build.log`, the complete raw
+node/property comparisons are:
+
+* `audit/surya-idp-experimental-fdt-diff.tsv`: 120 stock-only nodes, 3
+  candidate-only nodes, 2,547 stock-only properties, 881 candidate-only
+  properties, and 2,201 properties with different bytes.
+* `audit/surya-qrd-experimental-fdt-diff.tsv`: 130 stock-only nodes, 38
+  candidate-only nodes, 2,487 stock-only properties, 1,000 candidate-only
+  properties, and 2,049 properties with different bytes.
+
+`scripts/compare-fdt-structure.py` inventories exact paths and hashes raw
+property bytes; 3 synthetic tests cover absent/empty properties, changed data,
+and invalid/trailing input. **These counts are not counts of incompatible
+features**: phandle renumbering, byte representation, overlay reconstruction,
+and other build differences can change raw values without changing semantics.
+Both the selected board and the experimental merger's equivalence to the real
+bootloader remain unverified. In the reconstructed IDP tree the touchscreen
+and haptic nodes appear at `/soc/spi@0x880000/touchscreen` and
+`/soc/i2c@0x884000/haptic@5A`; neither appears in the standalone candidate IDP
+DTB. This observation cannot by itself predict the final device tree if a
+bootloader applies a separately supplied overlay.
+
 ## Touch and haptic DT representation
 
 The stock IDP overlay (`dtbodts/16_dtbdump_qcom,sdmmagpie-idp.dts`)

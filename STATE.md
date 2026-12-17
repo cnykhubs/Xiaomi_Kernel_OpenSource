@@ -9,7 +9,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 - [done] Build inkremental Proton Clang `Image.gz-dtb` berhasil (exit 0), log `audit/surya-build-5.log`; beberapa warning DTC tetap ada. Ini bukan bukti kompatibilitas atau keamanan flash.
 - [done] Diff config tekstual lengkap: 243 perbedaan (27 nilai berbeda, 175 absent di kandidat, 41 absent di stock), bukti `audit/surya-stock-config-diff.tsv`, config kandidat dan log.
 - [blocked] Penyelesaian semantik semua diff config: nama/ketiadaan simbol tidak membuktikan ekuivalensi; kebutuhan userspace untuk PSI, BPF JIT, USB, haptic dan lainnya serta uji perangkat belum tersedia. Jangan aktif/nonaktifkan secara spekulatif.
-- [doing] DTB/DTBO: fdtoverlay standar gagal karena pencocokan node tanpa unit-address memilih `qcom,dsi-display@0` untuk fixup `qcom,dsi-display`. Eksperimen libfdt exact-match menghasilkan output QRD/IDP, tetapi semantik belum divalidasi dan DT runtime terpilih belum diketahui; lanjutkan analisis struktur dengan hati-hati.
+- [blocked] DTB/DTBO: diff struktur byte diagnostik QRD/IDP lengkap di `audit/surya-*-experimental-fdt-diff.tsv`, tetapi output overlay hasil modifikasi eksperimental belum divalidasi terhadap bootloader dan DT terpilih belum diketahui. Perubahan phandle dapat muncul sebagai perbedaan palsu; uji perangkat dan semantic diff tetap terhalang.
 - [blocked] Kompatibilitas modul: perbandingan stock vs candidate selesai, tetapi 39/39 `module_layout` CRC berbeda dan signer stock tidak dipercaya candidate build; signature stock valid dengan sertifikat publik stock. Perlu source/build modul dan kernel yang cocok, bukan force load. Bukti lengkap di `audit/` dan dokumentasi.
 - [blocked] Enkripsi `ice,wrappedkey`: perilaku vold/keymaster dan policy data perangkat belum terbukti; implementasi spekulatif berisiko kehilangan data. Analisis awal di dokumentasi audit.
 - [blocked] ABI tagged address, binderfs, fs-verity, incremental FS dan vibrator: perbedaan diketahui, tetapi implementasi/persyaratan userspace lengkap serta pengujian perangkat belum tersedia; lihat audit.
@@ -26,7 +26,7 @@ Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/sury
 
 ## Langkah berikutnya
 
-Lanjutkan perbandingan struktur DT percobaan tanpa menganggapnya DT resmi; sediakan source modul/kernel yang cocok, detail vold/keymaster, dan bukti DT terpilih dari perangkat yang dapat dipulihkan. Lanjutkan perbedaan config, modul, enkripsi dan DT berdasarkan bukti tersebut; jangan mem-bypass signature/CRC. Jangan flash atau format data tanpa backup dan persetujuan.
+Sediakan source modul/kernel yang cocok, detail vold/keymaster, dan bukti DT terpilih dari perangkat yang dapat dipulihkan; validasi hasil diff DT percobaan terhadap bootloader sebenarnya. Lanjutkan perbedaan config, modul, enkripsi dan DT berdasarkan bukti tersebut; jangan mem-bypass signature/CRC. Jangan flash atau format data tanpa backup dan persetujuan.
 
 - Pemulihan workspace sesi: HEAD diselaraskan secara mixed dengan branch remote tanpa mengubah berkas; lima file di direktori bernama `target` berbeda dari HEAD dan tetap tidak disentuh. Jangan sertakan perubahan tersebut dalam commit audit tanpa pemeriksaan.
 - Tes `python3 -m unittest discover -s scripts/tests -v`: 3 lulus pada sesi audit ini.
@@ -48,3 +48,5 @@ Lanjutkan perbandingan struktur DT percobaan tanpa menganggapnya DT resmi; sedia
 - DT audit: overlay IDP stock berisi node Novatek dan AW8624; kandidat `touchscreen.dtsi`/`haptic.dtsi` memiliki sampel kompatibel/alamat/GPIO yang sama tetapi di-include `sdmmagpie-idp-overlay.dts`. DTB IDP dan QRD kandidat yang didekompilasi tidak mengandung dua compatible tersebut. Jangan anggap `Image.gz-dtb` memuat DTBO atau hardware bekerja. Pemilihan/apply overlay belum terbukti.
 
 - Diagnostik fdtoverlay di `audit/surya-fdtoverlay-diagnostic.log` dan patch alat eksperimen: fallback pencocokan nama tanpa unit-address membuat fixup `qcom,dsi-display` salah memilih sibling `qcom,dsi-display@0`. Eksperimen exact-match berhasil keluar 0 untuk QRD/IDP; ini bukan bukti ekuivalensi bootloader, jangan flash hasil eksperimen.
+
+- Diff FDT mentah eksperimental: IDP 5.752 dan QRD 5.704 entri perubahan node/properti, termasuk perbedaan akibat phandle; tidak setara 5.752/5.704 inkompatibilitas. Build DTBs ulang sukses, hash kandidat sama dengan audit sebelumnya; 8 unit test lulus.
