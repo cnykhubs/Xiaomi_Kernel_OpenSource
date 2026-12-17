@@ -120,3 +120,10 @@ opsi stack protector tidak didukung. Makefile hanya memberi `--prefix=` berupa
 direktori, sehingga clang memilih assembler tanpa prefix. Makefile kini
 menyertakan prefix CROSS_COMPILE pada argumen itu; uji assembler minimal
 berhasil dengan `aarch64-linux-gnu-as`. Proteksi stack tidak dimatikan.
+
+Build lokal dengan Proton selanjutnya mencapai host DTC dan gagal:
+`multiple definition of 'yylloc'; ... dtc-lexer.lex.o ... first defined here`.
+GCC host modern memakai `-fno-common`; lexer dan parser sama-sama mendefinisikan
+simbol. Lexer `.l` dan salinan shipped sekarang mendeklarasikannya `extern`,
+sementara parser tetap menjadi definisi tunggal. Ini hanya alat build host,
+bukan perubahan DTS.

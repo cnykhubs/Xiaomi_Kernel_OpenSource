@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/experimental-kernel.yml
       - Makefile
+      - scripts/**
       - drivers/**
       - block/**
       - fs/**
