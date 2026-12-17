@@ -1,0 +1,455 @@
+make[1]: Entering directory '/tmp/surya-miui-build'
+  CHK     include/config/kernel.release
+  GEN     ./Makefile
+  UPD     include/config/kernel.release
+  CHK     include/generated/uapi/linux/version.h
+  CHK     include/generated/utsrelease.h
+  UPD     include/generated/utsrelease.h
+  Using /home/user/Xiaomi_Kernel_OpenSource as source for kernel
+  CHK     scripts/mod/devicetable-offsets.h
+  CHK     include/generated/timeconst.h
+  CHK     include/generated/bounds.h
+  CHK     include/generated/asm-offsets.h
+  CALL    /home/user/Xiaomi_Kernel_OpenSource/scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.o
+  CC      kernel/sys.o
+  CC      kernel/trace/trace.o
+  CC      drivers/base/firmware_class.o
+  AR      kernel/trace/built-in.o
+  CC      kernel/module.o
+  AR      drivers/base/built-in.o
+  CHK     kernel/config_data.h
+  AR      kernel/built-in.o
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-atp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb
+  AR      drivers/built-in.o
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpiep-qrd.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sdmmagpie-external-codec-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@62ec0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@62ee0000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+arch/arm64/boot/dts/qcom/sdmmagpie-usbc-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/va-macro@62f20000
+  DTC     arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (reg_format): "reg" property in /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00 has invalid length (8 bytes) (#address-cells == 2, #size-cells == 1)
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/oledb@e000
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ab@de00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #address-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+arch/arm64/boot/dts/qcom/sdmmagpie-dual-display-idp.dtb: Warning (avoid_default_addr_size): Relying on default #size-cells value for /soc/qcom,spmi@c440000/qcom,pm6150l@5/qcom,amoled/ibb@dc00
+  GEN     .version
+  CHK     include/generated/compile.h
+  UPD     include/generated/compile.h
+  CC      init/version.o
+  AR      init/built-in.o
+  AR      built-in.o
+  LD      vmlinux.o
+  MODPOST vmlinux.o
+WARNING: EXPORT symbol "gsi_write_channel_scratch" [vmlinux] version generation failed, symbol will not be versioned.
+aarch64-linux-gnu-ld: drivers/platform/msm/gsi/gsi.o: relocation R_AARCH64_ABS32 against `__crc_gsi_write_channel_scratch' can not be used when making a shared object
+security/selinux/avc.o: in function `avc_denied':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/avc.c:985:(.text+0xf08): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `selinux_enforcing' defined in .bss.rtic section in security/selinux/hooks.o
+security/selinux/hooks.o: in function `selinux_set_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:729:(.text+0x444): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1498): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1728): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_nlmsg_perm':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:5161:(.text+0x1950): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `selinux_enforcing' defined in .bss.rtic section in security/selinux/hooks.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x1a28): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x23f8): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_get_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:608:(.text+0x26f4): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x2b50): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `selinux_sb_clone_mnt_opts':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:1012:(.text+0x2c5c): relocation truncated to fit: R_AARCH64_ADR_PREL_PG_HI21 against symbol `ss_initialized' defined in .bss.rtic section in security/selinux/ss/services.o
+security/selinux/hooks.o: in function `__inode_security_revalidate':
+/home/user/Xiaomi_Kernel_OpenSource/security/selinux/hooks.c:267:(.text+0x3008): additional relocation overflows omitted from the output
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_complete_clk_grant+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_complete_clk_grant+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_map_base+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_map_base+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_unmap_base+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_unmap_base+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_is_mcs_enabled+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_is_mcs_enabled+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_register_device+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_register_device+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_device_scratch+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_device_scratch+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_deregister_device+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_deregister_device+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_evt_ring+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_evt_ring+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_evt_ring_scratch+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_evt_ring_scratch+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_dealloc_evt_ring+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_dealloc_evt_ring+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_evt_ring_db_addr+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_evt_ring_db_addr+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_ring_evt_ring_db+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_ring_evt_ring_db+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_ring_ch_ring_db+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_ring_ch_ring_db+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_reset_evt_ring+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_reset_evt_ring+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_evt_ring_cfg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_evt_ring_cfg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_set_evt_ring_cfg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_set_evt_ring_cfg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_channel_scratch3_reg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_channel_scratch3_reg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_channel_scratch+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_channel_scratch+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_wdi3_channel_scratch2_reg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_write_wdi3_channel_scratch2_reg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_read_channel_scratch+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_read_channel_scratch+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_read_wdi3_channel_scratch2_reg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_read_wdi3_channel_scratch2_reg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_update_mhi_channel_scratch+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_update_mhi_channel_scratch+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_channel_db_addr+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_channel_db_addr+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_start_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_start_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_stop_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_stop_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_stop_db_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_stop_db_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_reset_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_reset_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_dealloc_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_dealloc_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_channel_info+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_query_channel_info+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_is_channel_empty+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_is_channel_empty+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_queue_xfer+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_queue_xfer+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_start_xfer+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_start_xfer+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_poll_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_poll_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_poll_n_channel+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_poll_n_channel+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_config_channel_mode+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_config_channel_mode+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_channel_cfg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_channel_cfg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_set_channel_cfg+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_set_channel_cfg+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_configure_regs+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_configure_regs+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_enable_fw+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_enable_fw+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_inst_ram_offset_and_size+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_get_inst_ram_offset_and_size+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_halt_channel_ee+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_halt_channel_ee+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_channel_ee+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_alloc_channel_ee+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_chk_intset_value+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_chk_intset_value+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_enable_flow_control_ee+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_enable_flow_control_ee+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_map_virtual_ch_to_per_ep+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_map_virtual_ch_to_per_ep+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_wdi3_write_evt_ring_db+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_wdi3_write_evt_ring_db+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_wdi3_dump_register+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(___ksymtab+gsi_wdi3_dump_register+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(.data+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(.data+0x28): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(.data+0x50): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x10): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x18): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x28): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x30): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x38): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x40): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x50): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x58): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x60): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x68): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x78): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x80): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x88): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x90): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xa0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xa8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xb0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xb8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xc8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xd0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xd8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xe0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xf0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0xf8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x100): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x108): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x118): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x120): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x128): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x130): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x140): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x148): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x150): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x158): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x168): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x170): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x178): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x180): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x190): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x198): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1a0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1c8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1f0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x1f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x208): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x210): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x218): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x220): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x230): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x238): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x240): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x248): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x258): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x260): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x268): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x270): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x280): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x288): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x290): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x298): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2b0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2d8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x2f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x300): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x308): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x310): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x320): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x328): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x330): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x338): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x348): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x350): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x358): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x360): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x370): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x378): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x380): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x388): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x398): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3a0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3b0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3c8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3d8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3f0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x3f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x400): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x410): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x418): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x420): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x428): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x438): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x440): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x448): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x450): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x460): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x468): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x470): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x478): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x488): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x490): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x498): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4a0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4b0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4c8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4d8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x4f0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x500): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x508): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x510): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x518): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x528): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x530): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x538): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x540): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x550): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x558): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x560): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x568): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x578): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x580): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x588): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x590): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5a0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5b0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5c8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5d8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5f0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x5f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x600): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x608): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x618): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x620): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x628): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x630): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x640): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x648): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x650): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x658): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x668): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x670): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x678): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x680): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x690): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x698): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6a0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6c8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6f0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x6f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x708): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x710): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x718): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x720): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x730): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x738): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x740): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x748): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x758): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x760): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x768): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x770): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x780): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x788): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x790): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x798): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7a8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7b0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7b8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7c0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7d0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7d8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7e0): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7e8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x7f8): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x800): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x808): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(__verbose+0x810): dangerous relocation: unsupported relocation
+drivers/platform/msm/gsi/gsi.o:(.initcall3.init+0x0): dangerous relocation: unsupported relocation
+make[1]: *** [/home/user/Xiaomi_Kernel_OpenSource/Makefile:1118: vmlinux] Error 1
+make[1]: Leaving directory '/tmp/surya-miui-build'
+make: *** [Makefile:146: sub-make] Error 2
+BUILD_EXIT=2
