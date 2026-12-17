@@ -35,3 +35,5 @@ Bangun ulang kandidat dengan Proton Clang untuk `Module.symvers` dan sertifikat 
 - Config kandidat diregenerasi dengan Proton Clang 13 commit `9fb011b183fe7e69b04b873ef6533b4b077e3c5e`; config dan diff disimpan di `audit/`. Kandidat baru belum dibuktikan identik dengan config output build sebelumnya.
 
 - `boot/kernel` stock satu gzip tanpa trailing bytes; `boot/dtb.img` mengandung 16 record FDT berurutan. Mencocokkan ID QRD/IDP bukan bukti pemilihan atau kompatibilitas. `audit/surya-dtbs-5.log` dan `audit/surya-stock-dt-comparison.log` merekam bukti/limitasi.
+
+- Inventaris 39 modul stock: semuanya vermagic `4.14.190-perf-g9365b7d6fb08`, `module_layout` CRC `0x6968ee15`, signature PKCS#7 SHA-512 issuer dan serial sama, tanpa sertifikat dalam PKCS#7; data bukan verifikasi signature. Metadata kandidat sementara dan CSV ada di dokumentasi audit. Build kandidat untuk CRC sedang berlangsung via process `build-kandidat-untuk-audit-modul-1b5563ae` PID 20334, log `audit/surya-abi-build.log`; jangan mulai build duplikat.
