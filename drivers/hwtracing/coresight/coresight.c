@@ -213,20 +213,24 @@ static int coresight_find_link_outport(struct coresight_device *csdev,
 
 static int coresight_enable_sink(struct coresight_device *csdev, u32 mode)
 {
+	bool first = !csdev->enable;
 	int ret;
 
-	if (!csdev->enable) {
-		if (sink_ops(csdev)->enable) {
-			coresight_enable_reg_clk(csdev);
-			ret = sink_ops(csdev)->enable(csdev, mode);
-			if (ret) {
-				coresight_disable_reg_clk(csdev);
+	/* Validate the mode even when another session already owns the sink. */
+	if (sink_ops(csdev)->enable) {
+		if (first) {
+			ret = coresight_enable_reg_clk(csdev);
+			if (ret)
 				return ret;
-			}
 		}
-		csdev->enable = true;
+		ret = sink_ops(csdev)->enable(csdev, mode);
+		if (ret) {
+			if (first)
+				coresight_disable_reg_clk(csdev);
+			return ret;
+		}
 	}
-
+	csdev->enable = true;
 	atomic_inc(csdev->refcnt);
 
 	return 0;
@@ -464,8 +468,14 @@ int coresight_enable_path(struct list_head *path, u32 mode)
 		switch (type) {
 		case CORESIGHT_DEV_TYPE_SINK:
 			ret = coresight_enable_sink(csdev, mode);
+			/*
+			 * Sink is the first component turned on. If we
+			 * failed to enable the sink, there are no components
+			 * that need disabling. Disabling the path here
+			 * would mean we could disrupt an existing session.
+			 */
 			if (ret)
-				goto err;
+				goto out;
 			break;
 		case CORESIGHT_DEV_TYPE_SOURCE:
 			/* sources are enabled from either sysFS or Perf */
