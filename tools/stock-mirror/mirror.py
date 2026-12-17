@@ -102,5 +102,9 @@ if __name__ == "__main__":
     try:
         run()
     except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
-        print("Stock mirror failed:", exc, file=sys.stderr)
+        message = "Stock mirror failed: " + str(exc)
+        print(message, file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print("::error::" + escaped, flush=True)
         sys.exit(1)
