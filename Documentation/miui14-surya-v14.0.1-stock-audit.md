@@ -221,6 +221,32 @@ compatibility remain blocked. Stock QRD overlay `__symbols__` uses the
 original `cam_sensor_rear/front_*` names, while this branch renamed the PM8009
 labels to avoid duplicate labels; impact depends on actual overlay handling.
 
+## Touch and haptic DT representation
+
+The stock IDP overlay (`dtbodts/16_dtbdump_qcom,sdmmagpie-idp.dts`)
+contains an enabled Novatek `novatek,NVT-ts-spi` node and an enabled haptic
+node with `awinic,aw8624_haptic` and `ti,drv2624` compatibles. Candidate
+`touchscreen.dtsi` uses the same Novatek compatible, reset/interrupt GPIO
+numbers 8/9, `swrst-n8-addr=0x3f0fe`, `spi-rd-fast-addr=0x3f310`, and SPI
+frequency 8 MHz; candidate `haptic.dtsi` has the same compatible strings and
+reset/interrupt GPIO numbers 63/26. These checks are a small property sample,
+not proof of equal pinctrl, firmware, calibration, driver behavior or even
+that IDP is the selected overlay.
+
+Both candidate source includes occur in `sdmmagpie-idp-overlay.dts`, not in
+`sdmmagpie-idp.dts`. A decompile of the freshly built candidate IDP and QRD
+standalone DTBs did **not** contain either the Novatek or AW8624 compatible
+string. The compared stock and candidate configs both leave
+`BUILD_ARM64_DT_OVERLAY` disabled; this config fact alone does not explain how
+the stock DTBO image was generated or selected. It does mean one must not
+assume the successful candidate `Image.gz-dtb` provides the stock overlay or
+those nodes. Whether an independently supplied overlay binds correctly to an
+appended DTB has not been demonstrated; the earlier `fdtoverlay` attempt
+failed. The stock `init.target.rc` names `cali_save`, absent in the candidate
+AW8624 source, and stock enables J20C-specific touchscreen and haptic symbols
+which are absent from this older source. These facts reinforce the need for
+runtime/device and driver-source verification, not speculative aliases.
+
 ## Stock module binary inventory (preliminary)
 
 All 39 imported stock `.ko` files were inspected as ELF64 and contain the
