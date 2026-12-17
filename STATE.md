@@ -1,0 +1,27 @@
+# Status kerja: kompatibilitas Surya MIUI 14
+
+Target: dump `V14.0.1.0.SJGMIXM` dari https://gitlab.com/Android-Dumps/poco/surya, defconfig `vendor/sdmsteppe-perf_defconfig`, Proton Clang. Jangan format userdata. Status ini tidak menyatakan kernel aman diflash.
+
+## Checklist
+
+- [done] Pastikan identitas dump, fstab, konfigurasi sebagian, daftar modul dan metadata boot; bukti ada di `Documentation/miui14-surya-v14.0.1-stock-audit.md`.
+- [done] Samakan opsi DM snapshot/BOW, ext4 ACL, zram writeback dan module force-unload yang didukung source dengan konfigurasi stock; generasi konfigurasi berhasil.
+- [doing] Build kernel dengan Proton Clang, simpan log dan catat hasil sebenarnya; atasi error yang dapat diselesaikan.
+- [todo] Bandingkan seluruh konfigurasi stock dan kandidat secara otomatis, bukan sampel.
+- [todo] Audit dan cocokkan DTB/DTBO yang dipilih perangkat terhadap dump.
+- [todo] Verifikasi sertifikat, vermagic, CRC simbol dan dependency modul stock terhadap kernel kandidat.
+- [todo] Audit dan implementasikan kompatibilitas enkripsi `ice,wrappedkey`, keymaster, vold, fscrypt dan storage, termasuk data yang sudah ada.
+- [todo] Audit ABI ARM64 tagged address, binderfs, fs-verity, incremental FS dan interface vibrator MIUI.
+- [todo] Uji boot, unlock, driver, OTA dan suspend pada perangkat yang dapat dipulihkan; belum ada perangkat yang terhubung.
+
+## Temuan dan batasan
+
+- Dump yang benar berbeda dari audit historis V14.0.2. Fstab target menggunakan `fileencryption=ice,wrappedkey`; policy on-disk dan API stok belum diverifikasi.
+- Source F2FS tidak mengenali opsi mount `inlinecrypt`; belum diketahui bagaimana fs_mgr ROM meneruskannya. Jangan tambahkan opsi no-op atau menurunkan enkripsi.
+- ROM memuat modul audio dan WLAN stock; konfigurasi kandidat menegakkan signature dan MODVERSIONS. Identitas signer dan ABI modul belum dibandingkan.
+- Source stock ikconfig bisa dilihat lewat fetch halaman, namun file lengkap dan biner stock belum tersedia lokal di workspace. Perbandingan 34 simbol hanyalah sampel.
+- Belum ada build sukses atau uji perangkat.
+
+## Langkah berikutnya
+
+Jalankan build bersih di output sementara dengan Proton Clang dan `sdmsteppe-perf_defconfig`, rekam hasil, perbaiki error konkret, lalu audit diff konfigurasi/DT/modul/ABI dengan bukti dari dump yang benar.
